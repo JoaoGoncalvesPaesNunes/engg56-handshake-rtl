@@ -1,0 +1,306 @@
+{
+  "checked_cases": 60,
+  "all_signal_references_valid": true,
+  "cases": [
+    {
+      "case": "001_reset_initial_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "002_capture_16_known_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "003_nominal_complete_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "004_input_valid_gaps_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "005_out_ready_long_low_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "006_backpressure_stability_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "007_clk_a_faster_s1_a6_b38_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "008_clk_b_faster_s1_a46_b6_p0_1",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "009_ratio_phase_sweep_s1_a14_b22_p3_5",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "010_reset_during_capture_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "011_reset_during_handshake_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "012_reset_during_output_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "013_counter_boundaries_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "014_rx_done_sticky_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "015_out_done_sticky_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "016_reject_extra_words_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "017_ordering_random_s1_a18_b28_p1_8",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "018_restart_after_reset_s1_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "019_ratio_phase_sweep_s1_a22_b14_p5_1",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "020_ratio_phase_sweep_s1_a20_b30_p0_0",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "021_reset_initial_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "022_capture_16_known_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "023_nominal_complete_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "024_input_valid_gaps_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "025_out_ready_long_low_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "026_backpressure_stability_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "027_clk_a_faster_s7_a6_b38_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "028_clk_b_faster_s7_a46_b6_p0_1",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "029_ratio_phase_sweep_s7_a14_b22_p3_5",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "030_reset_during_capture_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "031_reset_during_handshake_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "032_reset_during_output_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "033_counter_boundaries_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "034_rx_done_sticky_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "035_out_done_sticky_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "036_reject_extra_words_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "037_ordering_random_s7_a18_b28_p1_8",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "038_restart_after_reset_s7_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "039_ratio_phase_sweep_s7_a22_b14_p5_1",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "040_ratio_phase_sweep_s7_a20_b30_p0_0",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "041_reset_initial_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "042_capture_16_known_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "043_nominal_complete_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "044_input_valid_gaps_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "045_out_ready_long_low_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "046_backpressure_stability_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "047_clk_a_faster_s42_a6_b38_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "048_clk_b_faster_s42_a46_b6_p0_1",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "049_ratio_phase_sweep_s42_a14_b22_p3_5",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "050_reset_during_capture_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "051_reset_during_handshake_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "052_reset_during_output_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "053_counter_boundaries_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "054_rx_done_sticky_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "055_out_done_sticky_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "056_reject_extra_words_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "057_ordering_random_s42_a18_b28_p1_8",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "058_restart_after_reset_s42_a20_b30_p0_7",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "059_ratio_phase_sweep_s42_a22_b14_p5_1",
+      "configured_signals": 28,
+      "missing": []
+    },
+    {
+      "case": "060_ratio_phase_sweep_s42_a20_b30_p0_0",
+      "configured_signals": 28,
+      "missing": []
+    }
+  ]
+}

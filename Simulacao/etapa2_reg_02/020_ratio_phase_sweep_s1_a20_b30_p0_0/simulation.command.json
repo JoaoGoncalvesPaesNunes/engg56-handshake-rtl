@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/bin/simulacao.vvp",
+    "+CASE=ratio_phase_sweep",
+    "+SEED=1",
+    "+VCD=waveform.vcd",
+    "+A_HALF=10",
+    "+B_HALF=15",
+    "+PHASE_A=0",
+    "+PHASE_B=0"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/020_ratio_phase_sweep_s1_a20_b30_p0_0",
+  "utc": "2026-12-08T22:01:03.819514+00:00"
+}

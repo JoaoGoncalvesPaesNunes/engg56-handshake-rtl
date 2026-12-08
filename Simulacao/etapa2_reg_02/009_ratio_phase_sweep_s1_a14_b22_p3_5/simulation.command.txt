@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/bin/simulacao.vvp +CASE=ratio_phase_sweep +SEED=1 +VCD=waveform.vcd +A_HALF=7 +B_HALF=11 +PHASE_A=3 +PHASE_B=5

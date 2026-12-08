@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/bin/simulacao.vvp +CASE=ordering_random +SEED=42 +VCD=waveform.vcd +A_HALF=9 +B_HALF=14 +PHASE_A=1 +PHASE_B=8

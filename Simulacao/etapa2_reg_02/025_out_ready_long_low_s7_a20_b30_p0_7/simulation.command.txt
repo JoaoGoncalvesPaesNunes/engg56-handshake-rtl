@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/bin/simulacao.vvp +CASE=out_ready_long_low +SEED=7 +VCD=waveform.vcd +A_HALF=10 +B_HALF=15 +PHASE_A=0 +PHASE_B=7

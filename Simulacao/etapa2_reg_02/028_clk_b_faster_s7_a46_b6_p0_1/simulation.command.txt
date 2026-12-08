@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/bin/simulacao.vvp +CASE=clk_b_faster +SEED=7 +VCD=waveform.vcd +A_HALF=23 +B_HALF=3 +PHASE_A=0 +PHASE_B=1

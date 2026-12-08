@@ -1,0 +1,30 @@
+# Resultados novos são locais; a regressão final de referência é versionada.
+/Simulacao/*
+!/Simulacao/etapa2_reg_02/
+*.vvp
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Imagens de VM, arquivos compactados e materiais didáticos originais.
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+*.iso
+*.7z
+*.7z.*
+*.zip
+*.pdf
+*.pptx
+*.ppsx
+# Configuração local e credenciais.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/JOBS/
+/LOGS/EXECUCOES/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+flowchart LR
+  IN["DATA_IN / IN_VALID"] --> S
+  S --> IR["IN_READY"]
+  subgraph A["Domínio CLK_A: 20 ns nominal"]
+    S["u_sender: banco 16x16 + FSM + contadores"]
+    ACKS["u_ack_sync: 2 FF"] -->|ack_sync_a| S
+    RA["u_reset_a"] -->|reset_sender| S
+  end
+  subgraph B["Domínio CLK_B: 30 ns nominal"]
+    REQS["u_req_sync: 2 FF"] -->|req_sync_b| R
+    R["u_receiver: banco 16x16 + FSM + contadores"]
+    RB["u_reset_b"] -->|reset_receiver| R
+  end
+  S -->|req| REQS
+  R -->|ack| ACKS
+  S ==>|"data_link: 16 bits bundled-data"| R
+  RESET["RESET externo alto"] --> RA
+  RESET --> RB
+  RA --> ACKS
+  RB --> REQS
+  OR["OUT_READY"] --> R
+  R --> OUT["DATA_OUT / OUT_VALID / RX_DONE / OUT_DONE"]

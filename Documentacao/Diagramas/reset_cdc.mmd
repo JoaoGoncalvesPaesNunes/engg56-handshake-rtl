@@ -1,0 +1,17 @@
+flowchart LR
+  RESET["RESET alto externo"] --> RA1["reset A FF1"]
+  RESET --> RA2["reset A FF2"]
+  RESET --> RB1["reset B FF1"]
+  RESET --> RB2["reset B FF2"]
+  Z["Zero apos deassertion"] --> RA1
+  Z --> RB1
+  RA1 -->|CLK_A| RA2
+  RB1 -->|CLK_B| RB2
+  RA2 --> LA["reset_sender: FSM A e CDC ACK"]
+  RB2 --> LB["reset_receiver: FSM B e CDC REQ"]
+  REQ["REQ registrado em A"] --> RF1["REQ FF1 em B"]
+  RF1 --> RF2["REQ FF2 em B"]
+  RF2 --> FR["FSM Receiver"]
+  ACK["ACK registrado em B"] --> AF1["ACK FF1 em A"]
+  AF1 --> AF2["ACK FF2 em A"]
+  AF2 --> FS["FSM Sender"]

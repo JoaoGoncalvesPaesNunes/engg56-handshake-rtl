@@ -1,0 +1,44 @@
+PCID_GTKWAVE_TCL_INICIO
+DUMP=/media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/003_nominal_complete_s1_a20_b30_p0_7/waveform.vcd
+NUM_FACS=138
+CONFIG_TRACES=37
+TRACE_0=Clocks e reset
+TRACE_1=CLK_A
+TRACE_2=CLK_B
+TRACE_3=RESET
+TRACE_4=reset_sender
+TRACE_5=reset_receiver
+TRACE_6=Entrada e conclusao
+TRACE_7=IN_VALID
+TRACE_8=IN_READY
+TRACE_9=RX_DONE
+TRACE_10=OUT_DONE
+TRACE_11=Dados de entrada
+TRACE_12=DATA_IN[15:0]
+TRACE_13=Handshake CDC
+TRACE_14=req
+TRACE_15=req_sync_b
+TRACE_16=ack
+TRACE_17=ack_sync_a
+TRACE_18=sync_ff1
+TRACE_19=sync_ff2
+TRACE_20=sync_ff1
+TRACE_21=sync_ff2
+TRACE_22=Bundled data
+TRACE_23=data_link[15:0]
+TRACE_24=Saida externa
+TRACE_25=OUT_VALID
+TRACE_26=OUT_READY
+TRACE_27=Dados de saida
+TRACE_28=DATA_OUT[15:0]
+TRACE_29=Sender estados e contadores
+TRACE_30=state[2:0]
+TRACE_31=capture_count[4:0]
+TRACE_32=transfer_count[4:0]
+TRACE_33=Receiver estados e contadores
+TRACE_34=state[2:0]
+TRACE_35=receive_count[4:0]
+TRACE_36=output_count[4:0]
+MIN_TIME=0 MAX_TIME=6460001
+PCID_GTKWAVE_OK
+Exiting.

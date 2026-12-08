@@ -1,0 +1,40 @@
+# Adaptado do Makefile.simulation do professor: Icarus + vvp + GTKWave.
+# As execucoes e seus comandos sao preservados em Simulacao/<RUN_ID>.
+IVERILOG ?= iverilog
+VVP ?= vvp
+GTKWAVE ?= gtkwave
+PYTHON ?= python3
+PROJECT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+RUNNER := $(PROJECT_DIR)/Scripts/executar_simulacao.py
+CASE ?= nominal_complete
+SEED ?= 1
+SEEDS ?= 1,7,42
+RUN_ID ?=
+TIMEOUT ?= 120
+VCD ?=
+GTKW ?=
+COMMON = --project-dir "$(PROJECT_DIR)" --iverilog "$(IVERILOG)" --vvp "$(VVP)" --timeout "$(TIMEOUT)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+
+.DEFAULT_GOAL := help
+.PHONY: all help compile sim regression wave run
+
+help:
+	@echo "compile    - Compila os cinco RTL e o testbench; preserva logs"
+	@echo "sim        - Executa CASE=$(CASE), SEED=$(SEED), em RUN_ID novo"
+	@echo "regression - Todos os18 cenarios +variacoes de fase, SEEDS=$(SEEDS)"
+	@echo "wave       - Abre VCD e GTKW indicados explicitamente"
+	@echo "run        - Alias de sim; nao abre GUI automaticamente"
+	@echo "Exemplo: make -f Makefile.simulation regression RUN_ID=etapa2_01"
+	@echo "Resultados nunca sao removidos por este Makefile. Use sempre RUN_ID novo."
+
+all: sim
+compile:
+	$(PYTHON) "$(RUNNER)" $(COMMON) --compile-only
+sim:
+	$(PYTHON) "$(RUNNER)" $(COMMON) --cases "$(CASE)" --seed "$(SEED)"
+regression:
+	$(PYTHON) "$(RUNNER)" $(COMMON) --cases all --seeds "$(SEEDS)"
+wave:
+	@test -n "$(VCD)" -a -f "$(VCD)" || (echo "Informe VCD=arquivo existente"; exit 1)
+	$(GTKWAVE) "$(VCD)" $(if $(GTKW),"$(GTKW)",)
+run: sim

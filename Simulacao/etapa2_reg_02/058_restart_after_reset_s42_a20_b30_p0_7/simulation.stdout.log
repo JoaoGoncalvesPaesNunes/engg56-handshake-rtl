@@ -1,0 +1,6 @@
+VCD info: dumpfile waveform.vcd opened for output.
+TB_START CASE=restart_after_reset SEED=42 A_PERIOD_NS=20 B_PERIOD_NS=30 PHASE_A_NS=0 PHASE_B_NS=7
+RESET_CHECKS A=652 B=432 ASYNC=2
+PASS CASE=restart_after_reset SEED=42
+TB_RESULT {"case":"restart_after_reset","seed":42,"status":"PASS","accepted":16,"captured":16,"delivered":16,"req_rises":16,"ack_rises":16,"handshake_cycles":16,"sender_completed":16,"completed_transactions":2,"total_inputs":32,"total_captures":32,"total_outputs":32,"checks":9889,"stall_checks":0,"resets":2,"handshake_reset_phases":0,"output_reset_positions":0,"a_period_ns":20,"b_period_ns":30,"phase_a_ns":0,"phase_b_ns":7}
+/media/sf_TrabalhoFinal/SystemVerilog/tb_handshake.sv:353: $finish called at 13180001 (1ps)

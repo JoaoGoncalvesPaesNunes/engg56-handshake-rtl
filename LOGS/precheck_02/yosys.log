@@ -1,0 +1,1059 @@
+
+-- Running command `read_verilog -sv SystemVerilog/reset_sync.sv SystemVerilog/cdc_sync.sv SystemVerilog/sender.sv SystemVerilog/receiver.sv SystemVerilog/handshake_top.sv; hierarchy -check -top handshake_top; proc; opt; check -assert; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; stat; memory_map; opt; check -assert; select -assert-none t:$dlatch t:$adlatch t:$dlatchsr; stat; write_json LOGS/precheck_02/rtl_preliminar.json' --
+
+1. Executing Verilog-2005 frontend: SystemVerilog/reset_sync.sv
+Parsing SystemVerilog input from `SystemVerilog/reset_sync.sv' to AST representation.
+Generating RTLIL representation for module `\reset_sync'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: SystemVerilog/cdc_sync.sv
+Parsing SystemVerilog input from `SystemVerilog/cdc_sync.sv' to AST representation.
+Generating RTLIL representation for module `\cdc_sync'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: SystemVerilog/sender.sv
+Parsing SystemVerilog input from `SystemVerilog/sender.sv' to AST representation.
+Generating RTLIL representation for module `\sender'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: SystemVerilog/receiver.sv
+Parsing SystemVerilog input from `SystemVerilog/receiver.sv' to AST representation.
+Generating RTLIL representation for module `\receiver'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: SystemVerilog/handshake_top.sv
+Parsing SystemVerilog input from `SystemVerilog/handshake_top.sv' to AST representation.
+Generating RTLIL representation for module `\handshake_top'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \handshake_top
+Used module:     \receiver
+Used module:     \sender
+Used module:     \cdc_sync
+Used module:     \reset_sync
+
+6.2. Analyzing design hierarchy..
+Top module:  \handshake_top
+Used module:     \receiver
+Used module:     \sender
+Used module:     \cdc_sync
+Used module:     \reset_sync
+Removed 0 unused modules.
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$SystemVerilog/receiver.sv:79$60 in module receiver.
+Marked 1 switch rules as full_case in process $proc$SystemVerilog/receiver.sv:74$48 in module receiver.
+Marked 7 switch rules as full_case in process $proc$SystemVerilog/receiver.sv:33$37 in module receiver.
+Marked 2 switch rules as full_case in process $proc$SystemVerilog/sender.sv:79$27 in module sender.
+Marked 1 switch rules as full_case in process $proc$SystemVerilog/sender.sv:74$17 in module sender.
+Marked 8 switch rules as full_case in process $proc$SystemVerilog/sender.sv:31$4 in module sender.
+Marked 1 switch rules as full_case in process $proc$SystemVerilog/cdc_sync.sv:15$2 in module cdc_sync.
+Marked 1 switch rules as full_case in process $proc$SystemVerilog/reset_sync.sv:13$1 in module reset_sync.
+Removed a total of 0 dead cases.
+
+7.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 9 assignments to connections.
+
+7.4. Executing PROC_INIT pass (extract init attributes).
+
+7.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \RESET_B in `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+Found async reset \RESET_A in `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+Found async reset \RESET_SYNC in `\cdc_sync.$proc$SystemVerilog/cdc_sync.sv:15$2'.
+Found async reset \ASYNC_RESET in `\reset_sync.$proc$SystemVerilog/reset_sync.sv:13$1'.
+
+7.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~29 debug messages>
+
+7.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+     1/8: $0\state[2:0]
+     2/8: $0\output_count[4:0]
+     3/8: $0\receive_count[4:0]
+     4/8: $0\OUT_DONE[0:0]
+     5/8: $0\OUT_VALID[0:0]
+     6/8: $0\DATA_OUT[15:0]
+     7/8: $0\RX_DONE[0:0]
+     8/8: $0\ACK[0:0]
+Creating decoders for process `\receiver.$proc$SystemVerilog/receiver.sv:74$48'.
+     1/3: $1$memwr$\storage$SystemVerilog/receiver.sv:76$36_EN[15:0]$59
+     2/3: $1$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$58
+     3/3: $1$memwr$\storage$SystemVerilog/receiver.sv:76$36_ADDR[3:0]$57
+Creating decoders for process `\receiver.$proc$SystemVerilog/receiver.sv:33$37'.
+     1/7: $7\next_state[2:0]
+     2/7: $6\next_state[2:0]
+     3/7: $5\next_state[2:0]
+     4/7: $4\next_state[2:0]
+     5/7: $3\next_state[2:0]
+     6/7: $2\next_state[2:0]
+     7/7: $1\next_state[2:0]
+Creating decoders for process `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+     1/5: $0\state[2:0]
+     2/5: $0\transfer_count[4:0]
+     3/5: $0\capture_count[4:0]
+     4/5: $0\DATA_LINK[15:0]
+     5/5: $0\REQ[0:0]
+Creating decoders for process `\sender.$proc$SystemVerilog/sender.sv:74$17'.
+     1/3: $1$memwr$\storage$SystemVerilog/sender.sv:76$3_EN[15:0]$26
+     2/3: $1$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$25
+     3/3: $1$memwr$\storage$SystemVerilog/sender.sv:76$3_ADDR[3:0]$24
+Creating decoders for process `\sender.$proc$SystemVerilog/sender.sv:31$4'.
+     1/8: $7\next_state[2:0]
+     2/8: $6\next_state[2:0]
+     3/8: $5\next_state[2:0]
+     4/8: $4\next_state[2:0]
+     5/8: $3\next_state[2:0]
+     6/8: $2\next_state[2:0]
+     7/8: $1\next_state[2:0]
+     8/8: $1\IN_READY[0:0]
+Creating decoders for process `\cdc_sync.$proc$SystemVerilog/cdc_sync.sv:15$2'.
+     1/2: $0\sync_ff2[0:0]
+     2/2: $0\sync_ff1[0:0]
+Creating decoders for process `\reset_sync.$proc$SystemVerilog/reset_sync.sv:13$1'.
+     1/2: $0\reset_ff2[0:0]
+     2/2: $0\reset_ff1[0:0]
+
+7.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\receiver.\next_state' from process `\receiver.$proc$SystemVerilog/receiver.sv:33$37'.
+No latch inferred for signal `\sender.\IN_READY' from process `\sender.$proc$SystemVerilog/sender.sv:31$4'.
+No latch inferred for signal `\sender.\next_state' from process `\sender.$proc$SystemVerilog/sender.sv:31$4'.
+
+7.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\receiver.\state' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$346' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.\ACK' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$349' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.\RX_DONE' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$352' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.\DATA_OUT' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$355' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.\OUT_VALID' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$358' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.\OUT_DONE' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$361' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.\receive_count' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$364' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.\output_count' using process `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+  created $adff cell `$procdff$367' with positive edge clock and positive level reset.
+Creating register for signal `\receiver.$memwr$\storage$SystemVerilog/receiver.sv:76$36_ADDR' using process `\receiver.$proc$SystemVerilog/receiver.sv:74$48'.
+  created $dff cell `$procdff$368' with positive edge clock.
+Creating register for signal `\receiver.$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA' using process `\receiver.$proc$SystemVerilog/receiver.sv:74$48'.
+  created $dff cell `$procdff$369' with positive edge clock.
+Creating register for signal `\receiver.$memwr$\storage$SystemVerilog/receiver.sv:76$36_EN' using process `\receiver.$proc$SystemVerilog/receiver.sv:74$48'.
+  created $dff cell `$procdff$370' with positive edge clock.
+Creating register for signal `\sender.\REQ' using process `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+  created $adff cell `$procdff$373' with positive edge clock and positive level reset.
+Creating register for signal `\sender.\DATA_LINK' using process `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+  created $adff cell `$procdff$376' with positive edge clock and positive level reset.
+Creating register for signal `\sender.\state' using process `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+  created $adff cell `$procdff$379' with positive edge clock and positive level reset.
+Creating register for signal `\sender.\capture_count' using process `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+  created $adff cell `$procdff$382' with positive edge clock and positive level reset.
+Creating register for signal `\sender.\transfer_count' using process `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+  created $adff cell `$procdff$385' with positive edge clock and positive level reset.
+Creating register for signal `\sender.$memwr$\storage$SystemVerilog/sender.sv:76$3_ADDR' using process `\sender.$proc$SystemVerilog/sender.sv:74$17'.
+  created $dff cell `$procdff$386' with positive edge clock.
+Creating register for signal `\sender.$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA' using process `\sender.$proc$SystemVerilog/sender.sv:74$17'.
+  created $dff cell `$procdff$387' with positive edge clock.
+Creating register for signal `\sender.$memwr$\storage$SystemVerilog/sender.sv:76$3_EN' using process `\sender.$proc$SystemVerilog/sender.sv:74$17'.
+  created $dff cell `$procdff$388' with positive edge clock.
+Creating register for signal `\cdc_sync.\sync_ff1' using process `\cdc_sync.$proc$SystemVerilog/cdc_sync.sv:15$2'.
+  created $adff cell `$procdff$391' with positive edge clock and positive level reset.
+Creating register for signal `\cdc_sync.\sync_ff2' using process `\cdc_sync.$proc$SystemVerilog/cdc_sync.sv:15$2'.
+  created $adff cell `$procdff$394' with positive edge clock and positive level reset.
+Creating register for signal `\reset_sync.\reset_ff1' using process `\reset_sync.$proc$SystemVerilog/reset_sync.sv:13$1'.
+  created $adff cell `$procdff$397' with positive edge clock and positive level reset.
+Creating register for signal `\reset_sync.\reset_ff2' using process `\reset_sync.$proc$SystemVerilog/reset_sync.sv:13$1'.
+  created $adff cell `$procdff$400' with positive edge clock and positive level reset.
+
+7.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+Removing empty process `receiver.$proc$SystemVerilog/receiver.sv:79$60'.
+Found and cleaned up 1 empty switch in `\receiver.$proc$SystemVerilog/receiver.sv:74$48'.
+Removing empty process `receiver.$proc$SystemVerilog/receiver.sv:74$48'.
+Found and cleaned up 7 empty switches in `\receiver.$proc$SystemVerilog/receiver.sv:33$37'.
+Removing empty process `receiver.$proc$SystemVerilog/receiver.sv:33$37'.
+Found and cleaned up 5 empty switches in `\sender.$proc$SystemVerilog/sender.sv:79$27'.
+Removing empty process `sender.$proc$SystemVerilog/sender.sv:79$27'.
+Found and cleaned up 1 empty switch in `\sender.$proc$SystemVerilog/sender.sv:74$17'.
+Removing empty process `sender.$proc$SystemVerilog/sender.sv:74$17'.
+Found and cleaned up 8 empty switches in `\sender.$proc$SystemVerilog/sender.sv:31$4'.
+Removing empty process `sender.$proc$SystemVerilog/sender.sv:31$4'.
+Removing empty process `cdc_sync.$proc$SystemVerilog/cdc_sync.sv:15$2'.
+Removing empty process `reset_sync.$proc$SystemVerilog/reset_sync.sv:13$1'.
+Cleaned up 29 empty switches.
+
+7.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+<suppressed ~15 debug messages>
+Optimizing module sender.
+<suppressed ~12 debug messages>
+Optimizing module cdc_sync.
+<suppressed ~2 debug messages>
+Optimizing module reset_sync.
+<suppressed ~2 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+Optimizing module sender.
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 106 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Computing hashes of 76 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Computing hashes of 75 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+<suppressed ~93 debug messages>
+Finding identical cells in module `\sender'.
+Computing hashes of 76 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Computing hashes of 59 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+<suppressed ~51 debug messages>
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 48 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \handshake_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \receiver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$180.
+    dead port 2/2 on $mux $procmux$172.
+    dead port 2/2 on $mux $procmux$222.
+    dead port 2/2 on $mux $procmux$211.
+    dead port 2/2 on $mux $procmux$201.
+    dead port 2/2 on $mux $procmux$192.
+    dead port 1/2 on $mux $procmux$190.
+Running muxtree optimizer on module \sender..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$320.
+    dead port 2/2 on $mux $procmux$310.
+    dead port 2/2 on $mux $procmux$302.
+    dead port 2/2 on $mux $procmux$295.
+    dead port 1/2 on $mux $procmux$293.
+    dead port 2/2 on $mux $procmux$285.
+    dead port 1/2 on $mux $procmux$283.
+    dead port 1/2 on $mux $procmux$281.
+    dead port 2/2 on $mux $procmux$331.
+Running muxtree optimizer on module \cdc_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 16 multiplexer ports.
+<suppressed ~88 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \handshake_top.
+  Optimizing cells in module \receiver.
+    Consolidated identical input bits for $mux cell $procmux$159:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$procmux$159_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$159_Y [0]
+      New connections: $procmux$159_Y [15:1] = { $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] $procmux$159_Y [0] }
+    New ctrl vector for $pmux cell $procmux$111: { $procmux$227_CMP $procmux$228_CMP $auto$opt_reduce.cc:137:opt_pmux$404 $procmux$230_CMP }
+  Optimizing cells in module \receiver.
+  Optimizing cells in module \sender.
+    Consolidated identical input bits for $mux cell $procmux$266:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$procmux$266_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$266_Y [0]
+      New connections: $procmux$266_Y [15:1] = { $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] $procmux$266_Y [0] }
+  Optimizing cells in module \sender.
+  Optimizing cells in module \cdc_sync.
+  Optimizing cells in module \reset_sync.
+Performed a total of 3 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 69 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Finding identical cells in module `\sender'.
+Computing hashes of 50 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$358 ($adff) from module receiver (D = $procmux$111_Y, Q = \OUT_VALID).
+Adding EN signal on $procdff$367 ($adff) from module receiver (D = $procmux$79_Y, Q = \output_count).
+Adding EN signal on $procdff$355 ($adff) from module receiver (D = $procmux$130_Y, Q = \DATA_OUT).
+Adding EN signal on $procdff$361 ($adff) from module receiver (D = 1'1, Q = \OUT_DONE).
+Adding EN signal on $procdff$346 ($adff) from module receiver (D = $procmux$226_Y, Q = \state).
+Adding EN signal on $procdff$364 ($adff) from module receiver (D = $add$SystemVerilog/receiver.sv:97$62_Y, Q = \receive_count).
+Adding EN signal on $procdff$349 ($adff) from module receiver (D = $procmux$152_Y, Q = \ACK).
+Adding EN signal on $procdff$352 ($adff) from module receiver (D = 1'1, Q = \RX_DONE).
+Adding EN signal on $procdff$385 ($adff) from module sender (D = $add$SystemVerilog/sender.sv:111$35_Y, Q = \transfer_count).
+Adding EN signal on $procdff$373 ($adff) from module sender (D = $procmux$262_Y, Q = \REQ).
+Adding EN signal on $procdff$376 ($adff) from module sender (D = $memrd$\storage$SystemVerilog/sender.sv:98$31_DATA, Q = \DATA_LINK).
+Adding EN signal on $procdff$382 ($adff) from module sender (D = $add$SystemVerilog/sender.sv:93$29_Y, Q = \capture_count).
+Adding EN signal on $procdff$379 ($adff) from module sender (D = $procmux$335_Y, Q = \state).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \handshake_top..
+Finding unused cells or wires in module \receiver..
+Finding unused cells or wires in module \sender..
+Finding unused cells or wires in module \cdc_sync..
+Finding unused cells or wires in module \reset_sync..
+Removed 21 unused cells and 195 unused wires.
+<suppressed ~25 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+<suppressed ~3 debug messages>
+Optimizing module sender.
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \handshake_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \receiver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \sender..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cdc_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \handshake_top.
+  Optimizing cells in module \receiver.
+  Optimizing cells in module \sender.
+  Optimizing cells in module \cdc_sync.
+  Optimizing cells in module \reset_sync.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 80 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Computing hashes of 75 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\sender'.
+Computing hashes of 49 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Computing hashes of 48 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 6 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \handshake_top..
+Finding unused cells or wires in module \receiver..
+Finding unused cells or wires in module \sender..
+Finding unused cells or wires in module \cdc_sync..
+Finding unused cells or wires in module \reset_sync..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~2 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+Optimizing module sender.
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \handshake_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \receiver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \sender..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cdc_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \handshake_top.
+  Optimizing cells in module \receiver.
+  Optimizing cells in module \sender.
+  Optimizing cells in module \cdc_sync.
+  Optimizing cells in module \reset_sync.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 75 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Finding identical cells in module `\sender'.
+Computing hashes of 48 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \handshake_top..
+Finding unused cells or wires in module \receiver..
+Finding unused cells or wires in module \sender..
+Finding unused cells or wires in module \cdc_sync..
+Finding unused cells or wires in module \reset_sync..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+Optimizing module sender.
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module handshake_top...
+Checking module receiver...
+Checking module sender...
+Checking module cdc_sync...
+Checking module reset_sync...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== handshake_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+       63 wire bits
+       18 public wires
+       63 public wire bits
+       11 ports
+       41 port bits
+        6 submodules
+        2   cdc_sync
+        1   receiver
+        2   reset_sync
+        1   sender
+
+=== receiver ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       79 wires
+      279 wire bits
+       14 public wires
+       56 public wire bits
+       10 ports
+       40 port bits
+        1 memories
+      256 memory bits
+       75 cells
+        3   $add
+        8   $adffe
+        6   $eq
+        7   $logic_and
+        2   $logic_not
+        2   $lt
+        2   $memrd
+        1   $memwr_v2
+       20   $mux
+        8   $ne
+        2   $not
+        5   $pmux
+        7   $reduce_and
+        1   $reduce_bool
+        1   $reduce_or
+
+=== sender ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+      162 wire bits
+       12 public wires
+       54 public wire bits
+        8 ports
+       38 port bits
+        1 memories
+      256 memory bits
+       48 cells
+        2   $add
+        5   $adffe
+        6   $eq
+        7   $logic_and
+        3   $logic_not
+        3   $lt
+        1   $memrd
+        1   $memwr_v2
+       11   $mux
+        3   $ne
+        2   $pmux
+        4   $reduce_and
+
+=== cdc_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+        6 wire bits
+        6 public wires
+        6 public wire bits
+        4 ports
+        4 port bits
+        2 cells
+        2   $adff
+
+=== reset_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        5 wire bits
+        5 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $adff
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      131 handshake_top
+        2 cdc_sync
+       75 receiver
+        2 reset_sync
+       48 sender
+
+        +----------Count including submodules.
+        | 
+      171 wires
+      526 wire bits
+       66 public wires
+      195 public wire bits
+       43 ports
+      133 port bits
+        2 memories
+      512 memory bits
+        - processes
+      131 cells
+        5   $add
+        8   $adff
+       13   $adffe
+       12   $eq
+       14   $logic_and
+        5   $logic_not
+        5   $lt
+        3   $memrd
+        2   $memwr_v2
+       31   $mux
+       11   $ne
+        2   $not
+        7   $pmux
+       11   $reduce_and
+        1   $reduce_bool
+        1   $reduce_or
+        6 submodules
+        2   cdc_sync
+        1   receiver
+        2   reset_sync
+        1   sender
+
+11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \storage in module \receiver:
+  created 16 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 30 $mux cells.
+  write interface: 16 write mux blocks.
+Mapping memory \storage in module \sender:
+  created 16 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+<suppressed ~23 debug messages>
+Optimizing module sender.
+<suppressed ~8 debug messages>
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 163 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Finding identical cells in module `\sender'.
+Computing hashes of 137 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \handshake_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \receiver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \sender..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cdc_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~179 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \handshake_top.
+  Optimizing cells in module \receiver.
+  Optimizing cells in module \sender.
+  Optimizing cells in module \cdc_sync.
+  Optimizing cells in module \reset_sync.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 163 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Finding identical cells in module `\sender'.
+Computing hashes of 137 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \handshake_top..
+Finding unused cells or wires in module \receiver..
+Finding unused cells or wires in module \sender..
+Finding unused cells or wires in module \cdc_sync..
+Finding unused cells or wires in module \reset_sync..
+Removed 0 unused cells and 103 unused wires.
+<suppressed ~2 debug messages>
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+Optimizing module sender.
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \handshake_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \receiver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \sender..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cdc_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~179 debug messages>
+
+12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \handshake_top.
+  Optimizing cells in module \receiver.
+  Optimizing cells in module \sender.
+  Optimizing cells in module \cdc_sync.
+  Optimizing cells in module \reset_sync.
+Performed a total of 0 changes.
+
+12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 163 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Finding identical cells in module `\sender'.
+Computing hashes of 137 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 0 cells.
+
+12.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\storage[0]$480 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[0]).
+Adding EN signal on $memory\storage[1]$482 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[1]).
+Adding EN signal on $memory\storage[2]$484 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[2]).
+Adding EN signal on $memory\storage[3]$486 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[3]).
+Adding EN signal on $memory\storage[4]$488 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[4]).
+Adding EN signal on $memory\storage[5]$490 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[5]).
+Adding EN signal on $memory\storage[6]$492 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[6]).
+Adding EN signal on $memory\storage[7]$494 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[7]).
+Adding EN signal on $memory\storage[8]$496 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[8]).
+Adding EN signal on $memory\storage[9]$498 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[9]).
+Adding EN signal on $memory\storage[10]$500 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[10]).
+Adding EN signal on $memory\storage[11]$502 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[11]).
+Adding EN signal on $memory\storage[12]$504 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[12]).
+Adding EN signal on $memory\storage[13]$506 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[13]).
+Adding EN signal on $memory\storage[14]$508 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[14]).
+Adding EN signal on $memory\storage[15]$510 ($dff) from module receiver (D = $0$memwr$\storage$SystemVerilog/receiver.sv:76$36_DATA[15:0]$50, Q = \storage[15]).
+Adding EN signal on $memory\storage[0]$730 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[0]).
+Adding EN signal on $memory\storage[1]$732 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[1]).
+Adding EN signal on $memory\storage[2]$734 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[2]).
+Adding EN signal on $memory\storage[3]$736 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[3]).
+Adding EN signal on $memory\storage[4]$738 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[4]).
+Adding EN signal on $memory\storage[5]$740 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[5]).
+Adding EN signal on $memory\storage[6]$742 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[6]).
+Adding EN signal on $memory\storage[7]$744 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[7]).
+Adding EN signal on $memory\storage[8]$746 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[8]).
+Adding EN signal on $memory\storage[9]$748 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[9]).
+Adding EN signal on $memory\storage[10]$750 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[10]).
+Adding EN signal on $memory\storage[11]$752 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[11]).
+Adding EN signal on $memory\storage[12]$754 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[12]).
+Adding EN signal on $memory\storage[13]$756 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[13]).
+Adding EN signal on $memory\storage[14]$758 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[14]).
+Adding EN signal on $memory\storage[15]$760 ($dff) from module sender (D = $0$memwr$\storage$SystemVerilog/sender.sv:76$3_DATA[15:0]$19, Q = \storage[15]).
+
+12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \handshake_top..
+Finding unused cells or wires in module \receiver..
+Finding unused cells or wires in module \sender..
+Finding unused cells or wires in module \cdc_sync..
+Finding unused cells or wires in module \reset_sync..
+Removed 32 unused cells and 32 unused wires.
+<suppressed ~34 debug messages>
+
+12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+Optimizing module sender.
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \handshake_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \receiver..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \sender..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \cdc_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~83 debug messages>
+
+12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \handshake_top.
+  Optimizing cells in module \receiver.
+  Optimizing cells in module \sender.
+  Optimizing cells in module \cdc_sync.
+  Optimizing cells in module \reset_sync.
+Performed a total of 0 changes.
+
+12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\handshake_top'.
+Computing hashes of 6 cells of `\handshake_top'.
+Finding duplicate cells in `\handshake_top'.
+Finding identical cells in module `\receiver'.
+Computing hashes of 147 cells of `\receiver'.
+Finding duplicate cells in `\receiver'.
+Finding identical cells in module `\sender'.
+Computing hashes of 121 cells of `\sender'.
+Finding duplicate cells in `\sender'.
+Finding identical cells in module `\cdc_sync'.
+Computing hashes of 2 cells of `\cdc_sync'.
+Finding duplicate cells in `\cdc_sync'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Removed a total of 0 cells.
+
+12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \handshake_top..
+Finding unused cells or wires in module \receiver..
+Finding unused cells or wires in module \sender..
+Finding unused cells or wires in module \cdc_sync..
+Finding unused cells or wires in module \reset_sync..
+
+12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module handshake_top.
+Optimizing module receiver.
+Optimizing module sender.
+Optimizing module cdc_sync.
+Optimizing module reset_sync.
+
+12.23. Finished fast OPT passes. (There is nothing left to do.)
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module handshake_top...
+Checking module receiver...
+Checking module sender...
+Checking module cdc_sync...
+Checking module reset_sync...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== handshake_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+       63 wire bits
+       18 public wires
+       63 public wire bits
+       11 ports
+       41 port bits
+        6 submodules
+        2   cdc_sync
+        1   receiver
+        2   reset_sync
+        1   sender
+
+=== receiver ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      152 wires
+      787 wire bits
+       30 public wires
+      312 public wire bits
+       10 ports
+       40 port bits
+      147 cells
+        3   $add
+        8   $adffe
+       40   $and
+       16   $dffe
+        6   $eq
+        7   $logic_and
+        2   $logic_not
+        2   $lt
+       35   $mux
+        8   $ne
+        6   $not
+        5   $pmux
+        7   $reduce_and
+        1   $reduce_bool
+        1   $reduce_or
+
+=== sender ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      126 wires
+      686 wire bits
+       28 public wires
+      310 public wire bits
+        8 ports
+       38 port bits
+      121 cells
+        2   $add
+        5   $adffe
+       40   $and
+       16   $dffe
+        6   $eq
+        7   $logic_and
+        3   $logic_not
+        3   $lt
+       26   $mux
+        3   $ne
+        4   $not
+        2   $pmux
+        4   $reduce_and
+
+=== cdc_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+        6 wire bits
+        6 public wires
+        6 public wire bits
+        4 ports
+        4 port bits
+        2 cells
+        2   $adff
+
+=== reset_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        5 wire bits
+        5 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $adff
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      276 handshake_top
+        2 cdc_sync
+      147 receiver
+        2 reset_sync
+      121 sender
+
+        +----------Count including submodules.
+        | 
+      318 wires
+     1558 wire bits
+       98 public wires
+      707 public wire bits
+       43 ports
+      133 port bits
+        - memories
+        - memory bits
+        - processes
+      276 cells
+        5   $add
+        8   $adff
+       13   $adffe
+       80   $and
+       32   $dffe
+       12   $eq
+       14   $logic_and
+        5   $logic_not
+        5   $lt
+       61   $mux
+       11   $ne
+       10   $not
+        7   $pmux
+       11   $reduce_and
+        1   $reduce_bool
+        1   $reduce_or
+        6 submodules
+        2   cdc_sync
+        1   receiver
+        2   reset_sync
+        1   sender
+
+15. Executing JSON backend.

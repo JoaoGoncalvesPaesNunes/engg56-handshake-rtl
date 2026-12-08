@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/bin/simulacao.vvp",
+    "+CASE=rx_done_sticky",
+    "+SEED=1",
+    "+VCD=waveform.vcd",
+    "+A_HALF=10",
+    "+B_HALF=15",
+    "+PHASE_A=0",
+    "+PHASE_B=7"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/Simulacao/etapa2_reg_02/014_rx_done_sticky_s1_a20_b30_p0_7",
+  "utc": "2026-12-08T22:01:02.554120+00:00"
+}

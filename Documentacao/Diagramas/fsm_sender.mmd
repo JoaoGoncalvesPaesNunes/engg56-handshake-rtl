@@ -1,0 +1,16 @@
+stateDiagram-v2
+  [*] --> S_CAPTURE
+  S_CAPTURE --> S_CAPTURE: sem entrada aceita ou menos de 16
+  S_CAPTURE --> S_LOAD: 16a entrada aceita
+  S_LOAD --> S_ASSERT_REQ: DATA_LINK recebe storage[idx]
+  S_ASSERT_REQ --> S_WAIT_ACK_HIGH: REQ recebe 1
+  S_WAIT_ACK_HIGH --> S_WAIT_ACK_HIGH: ACK_SYNC=0
+  S_WAIT_ACK_HIGH --> S_WAIT_ACK_LOW: ACK_SYNC=1 / REQ recebe 0
+  S_WAIT_ACK_LOW --> S_WAIT_ACK_LOW: ACK_SYNC=1
+  S_WAIT_ACK_LOW --> S_LOAD: ACK_SYNC=0 e menos de 16 completas
+  S_WAIT_ACK_LOW --> S_DONE: ACK_SYNC=0 e 16 completas
+  S_DONE --> S_DONE: aguarda reset
+  note right of S_CAPTURE
+    RESET_A leva qualquer estado a S_CAPTURE.
+    Contadores e controles sao reinicializados.
+  end note

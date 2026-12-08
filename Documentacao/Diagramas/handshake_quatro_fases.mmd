@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  participant S as Sender (CLK_A)
+  participant Q as REQ 2FF (CLK_B)
+  participant R as Receiver (CLK_B)
+  participant K as ACK 2FF (CLK_A)
+  Note over S,R: Uma palavra; DATA_LINK permanece estavel por todo o ciclo
+  S->>R: S_LOAD registra DATA_LINK
+  Note over S: Uma borda A depois
+  S->>Q: REQ sobe
+  Q->>R: REQ sincronizado pelo segundo FF
+  Note over R: FSM entra em R_CAPTURE; captura na proxima borda B
+  R->>R: Grava uma palavra no banco
+  R->>K: ACK sobe
+  K->>S: ACK sincronizado sobe
+  S->>Q: REQ desce
+  Q->>R: REQ sincronizado desce
+  R->>K: ACK desce
+  K->>S: ACK sincronizado desce
+  Note over S: Conta handshake completo; pode carregar proxima palavra
+  Note over R: Na 16a palavra: ACK desce e RX_DONE sobe; saida preparada depois

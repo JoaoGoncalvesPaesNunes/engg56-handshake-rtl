@@ -1,0 +1,3 @@
+# Preserva os bytes efetivamente simulados, inclusive os finais de linha.
+# Os hashes dos seis SystemVerilog são os da regressão final preservada.
+* -text

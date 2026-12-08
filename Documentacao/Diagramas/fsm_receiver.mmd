@@ -1,0 +1,17 @@
+stateDiagram-v2
+  [*] --> R_WAIT_REQ
+  R_WAIT_REQ --> R_WAIT_REQ: REQ_SYNC=0
+  R_WAIT_REQ --> R_CAPTURE: REQ_SYNC=1 e receive_count menor que 16
+  R_CAPTURE --> R_WAIT_REQ_LOW: captura unica / ACK recebe 1
+  R_WAIT_REQ_LOW --> R_WAIT_REQ_LOW: REQ_SYNC=1
+  R_WAIT_REQ_LOW --> R_WAIT_REQ: REQ_SYNC=0 e menos de 16 recebidas / ACK recebe 0
+  R_WAIT_REQ_LOW --> R_PREP_OUTPUT: REQ_SYNC=0 e 16 recebidas / ACK recebe 0 e RX_DONE recebe 1
+  R_PREP_OUTPUT --> R_OUTPUT: DATA_OUT recebe storage[0] / OUT_VALID recebe 1
+  R_OUTPUT --> R_OUTPUT: sem aceitacao / dados e valid estaveis
+  R_OUTPUT --> R_OUTPUT: aceitacao antes da 16a / proxima palavra
+  R_OUTPUT --> R_DONE: 16a aceitacao / OUT_VALID recebe 0 e OUT_DONE recebe 1
+  R_DONE --> R_DONE: aguarda reset
+  note right of R_WAIT_REQ
+    RESET_B leva qualquer estado a R_WAIT_REQ.
+    Banco antigo fica invalido.
+  end note

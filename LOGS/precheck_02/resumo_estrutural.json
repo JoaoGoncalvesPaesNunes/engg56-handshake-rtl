@@ -1,0 +1,29 @@
+{
+  "scope": "proc/opt/check/memory_map; sem ABC e sem plataforma",
+  "generic_cells": {
+    "$adff": 8,
+    "$add": 5,
+    "$adffe": 13,
+    "$dffe": 32,
+    "$not": 10,
+    "$and": 80,
+    "$ne": 11,
+    "$reduce_bool": 1,
+    "$reduce_and": 11,
+    "$reduce_or": 1,
+    "$eq": 12,
+    "$logic_and": 14,
+    "$logic_not": 5,
+    "$lt": 5,
+    "$mux": 61,
+    "$pmux": 7
+  },
+  "sequential_bits_by_type": {
+    "$adff": 8,
+    "$adffe": 63,
+    "$dffe": 512
+  },
+  "total_sequential_bits": 583,
+  "latches_present": false,
+  "check_assert_passed": true
+}
