@@ -1,0 +1,182 @@
+{
+  "platform": "sky130hd",
+  "run_id": "joao_sky130hd_02",
+  "project_dir": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+  "work_home": "/home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd",
+  "start_utc": "2026-12-09T11:04:41.048172+00:00",
+  "inputs_before": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "8096cb76bf11b629b9ddfc2cb006437da963f5db326793c5f208d80408761ae5",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "650bc789a0117e504207adf852c6641f56891bc6b9d4152066a32d1de01390ae",
+    "SinteseFisica/sky130hd/config.mk": "541815663ffa03f9c92702b69a8c003d371d675786f2ca5c04c50650a43cd849",
+    "SinteseFisica/sky130hd/handshake_top.sdc": "0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a",
+    "SinteseFisica/sky130hd/io_constraints.tcl": "8771d978fa896a1594e055b9af076ffec8c475c7f38b11743e30ef956e4246c6"
+  },
+  "stages": [
+    {
+      "stage": "synth",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "synth",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=joao_sky130hd_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-09T11:04:41.122777+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-09T11:04:55.661137+00:00"
+    },
+    {
+      "stage": "floorplan",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "floorplan",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=joao_sky130hd_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-09T11:04:55.661803+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-09T11:05:06.240492+00:00"
+    },
+    {
+      "stage": "place",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "place",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=joao_sky130hd_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-09T11:05:06.241598+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-09T11:05:42.077360+00:00"
+    },
+    {
+      "stage": "cts",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "cts",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=joao_sky130hd_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-09T11:05:42.080099+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-09T11:05:48.089861+00:00"
+    },
+    {
+      "stage": "grt",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "grt",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=joao_sky130hd_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-09T11:05:48.090902+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-09T11:06:12.478760+00:00"
+    },
+    {
+      "stage": "route",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "route",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=joao_sky130hd_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-09T11:06:12.480380+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-09T11:09:05.366792+00:00"
+    },
+    {
+      "stage": "finish",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "finish",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=joao_sky130hd_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-09T11:09:05.368487+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-09T11:09:40.621456+00:00"
+    }
+  ],
+  "status": "PASS",
+  "inputs_after": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "8096cb76bf11b629b9ddfc2cb006437da963f5db326793c5f208d80408761ae5",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "650bc789a0117e504207adf852c6641f56891bc6b9d4152066a32d1de01390ae",
+    "SinteseFisica/sky130hd/config.mk": "541815663ffa03f9c92702b69a8c003d371d675786f2ca5c04c50650a43cd849",
+    "SinteseFisica/sky130hd/handshake_top.sdc": "0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a",
+    "SinteseFisica/sky130hd/io_constraints.tcl": "8771d978fa896a1594e055b9af076ffec8c475c7f38b11743e30ef956e4246c6"
+  },
+  "end_utc": "2026-12-09T11:09:40.665468+00:00",
+  "inputs_preserved": true
+}

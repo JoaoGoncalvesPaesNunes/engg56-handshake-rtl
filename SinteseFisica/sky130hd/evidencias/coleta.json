@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "utc": "2026-12-09T11:10:21.280824+00:00",
+  "platform": "sky130hd",
+  "design": "handshake_top",
+  "variant": "base",
+  "source_work_home": "/home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd",
+  "output_dir": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/EXPORTACOES/sky130hd_02",
+  "copied_files": 86,
+  "source_files_modified": false,
+  "duplicated_final_keys": 2,
+  "duplicated_route_keys": 2,
+  "final_metrics_sha256": "931b643622d77fd177b3eaf46df11052d9322a9187cf0a70a30a4821596e7bd0",
+  "final_gds_sha256": "4d2f764bb5574024bc8c68fc12be98fe9ac6a323229736720df3497e10597782",
+  "collector_sha256": "b8b7edc38777c4493e17b2740347b876e46512d9230e89ec91356aee3fac96e7",
+  "physical_signoff_claimed": false
+}

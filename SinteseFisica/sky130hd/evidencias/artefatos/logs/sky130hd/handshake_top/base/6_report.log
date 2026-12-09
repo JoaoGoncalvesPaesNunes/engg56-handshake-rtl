@@ -1,0 +1,96 @@
+OpenROAD 26Q4-518-gbc739caf43 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/6_1_fill.odb
+read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/6_1_fill.sdc
+source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/6_final.odb
+write_sdc -no_timestamp /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/6_final.sdc
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Elapsed time: 0:01.54[h:]min:sec. CPU time: user 1.41 sys 0.13 (100%). Peak memory: 29000KB.
+Global output passed lec test
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation handshake_top (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 6663 rc segments
+[INFO RCX-0439] Coupling Cap extraction handshake_top ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 59% of 13781 wires extracted
+[INFO RCX-0442] 100% of 13781 wires extracted
+[INFO RCX-0045] Extract 1277 nets, 7932 rsegs, 7932 caps, 11434 ccs
+[INFO RCX-0443] 1277 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 2.56e-03 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 7.22e-06 V
+Worstcase IR drop: 8.72e-05 V
+Percentage drop  : 0.00 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 2.56e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 6.19e-05 V
+Average voltage  : 6.64e-06 V
+Average IR drop  : 6.64e-06 V
+Worstcase IR drop: 6.19e-05 V
+Percentage drop  : 0.00 %
+######################################
+Cell type report:                       Count       Area
+  Fill cell                              6891   48186.21
+  Tap cell                                969    1212.41
+  Clock buffer                             75    1664.10
+  Timing Repair Buffer                     83     720.69
+  Inverter                                 10      37.54
+  Clock inverter                           40     477.96
+  Sequential cell                         587   17261.56
+  Multi-Input combinational cell          499    5261.30
+  Total                                  9154   74821.76
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 26636 um^2 36% utilization.
+source /media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02/SinteseFisica/comum/post_final.tcl
+PCID_CDC_FINAL_AUDIT_READ_ONLY no_clock_or_exception_redefinition=1
+PCID_CDC_ENDPOINTS ack_ff1_d count=1 names={u_ack_sync.sync_ff1$_DFF_PP0_/D}
+PCID_CDC_ENDPOINTS ack_ff1_q count=1 names={u_ack_sync.sync_ff1$_DFF_PP0_/Q}
+PCID_CDC_ENDPOINTS ack_ff2_d count=1 names={u_ack_sync.sync_ff2$_DFF_PP0_/D}
+PCID_CDC_ENDPOINTS ack_ff2_q count=1 names={u_ack_sync.sync_ff2$_DFF_PP0_/Q}
+PCID_CDC_ENDPOINTS data_link_cells count=16 names={u_sender.DATA_LINK[0]$_DFFE_PP0P_} {u_sender.DATA_LINK[11]$_DFFE_PP0P_} {u_sender.DATA_LINK[13]$_DFFE_PP0P_} {u_sender.DATA_LINK[15]$_DFFE_PP0P_} {u_sender.DATA_LINK[2]$_DFFE_PP0P_} {u_sender.DATA_LINK[4]$_DFFE_PP0P_} {u_sender.DATA_LINK[6]$_DFFE_PP0P_} {u_sender.DATA_LINK[8]$_DFFE_PP0P_} {u_sender.DATA_LINK[10]$_DFFE_PP0P_} {u_sender.DATA_LINK[12]$_DFFE_PP0P_} {u_sender.DATA_LINK[14]$_DFFE_PP0P_} {u_sender.DATA_LINK[1]$_DFFE_PP0P_} {u_sender.DATA_LINK[3]$_DFFE_PP0P_} {u_sender.DATA_LINK[5]$_DFFE_PP0P_} {u_sender.DATA_LINK[7]$_DFFE_PP0P_} {u_sender.DATA_LINK[9]$_DFFE_PP0P_}
+PCID_CDC_ENDPOINTS data_link_q count=16 names={u_sender.DATA_LINK[11]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[15]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[4]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[8]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[10]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[14]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[3]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[7]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[0]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[13]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[2]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[6]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[12]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[1]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[5]$_DFFE_PP0P_/Q} {u_sender.DATA_LINK[9]$_DFFE_PP0P_/Q}
+PCID_CDC_ENDPOINTS raw_reset_pins count=4 names={u_reset_a.reset_ff1$_DFF_PP1_/SET_B} {u_reset_b.reset_ff2$_DFF_PP1_/SET_B} {u_reset_b.reset_ff1$_DFF_PP1_/SET_B} {u_reset_a.reset_ff2$_DFF_PP1_/SET_B}
+PCID_CDC_ENDPOINTS receiver_storage_d count=256 names={u_receiver.storage[11][9]$_DFFE_PP_/D} {u_receiver.storage[7][9]$_DFFE_PP_/D} {u_receiver.storage[12][12]$_DFFE_PP_/D} {u_receiver.storage[8][12]$_DFFE_PP_/D} {u_receiver.storage[12][1]$_DFFE_PP_/D} {u_receiver.storage[8][1]$_DFFE_PP_/D} {u_receiver.storage[2][5]$_DFFE_PP_/D} {u_receiver.storage[12][5]$_DFFE_PP_/D} {u_receiver.storage[8][5]$_DFFE_PP_/D} {u_receiver.storage[2][9]$_DFFE_PP_/D} {u_receiver.storage[12][9]$_DFFE_PP_/D} {u_receiver.storage[8][9]$_DFFE_PP_/D} {u_receiver.storage[3][12]$_DFFE_PP_/D} {u_receiver.storage[13][12]$_DFFE_PP_/D} {u_receiver.storage[9][12]$_DFFE_PP_/D} {u_receiver.storage[3][1]$_DFFE_PP_/D} {u_receiver.storage[13][1]$_DFFE_PP_/D} {u_receiver.storage[9][1]$_DFFE_PP_/D} {u_receiver.storage[3][5]$_DFFE_PP_/D} {u_receiver.storage[13][5]$_DFFE_PP_/D} {u_receiver.storage[9][5]$_DFFE_PP_/D} {u_receiver.storage[3][9]$_DFFE_PP_/D} {u_receiver.storage[13][9]$_DFFE_PP_/D} {u_receiver.storage[9][9]$_DFFE_PP_/D} {u_receiver.storage[4][12]$_DFFE_PP_/D} {u_receiver.storage[14][12]$_DFFE_PP_/D} {u_receiver.storage[0][12]$_DFFE_PP_/D} {u_receiver.storage[4][1]$_DFFE_PP_/D} {u_receiver.storage[14][1]$_DFFE_PP_/D} {u_receiver.storage[0][1]$_DFFE_PP_/D} {u_receiver.storage[4][5]$_DFFE_PP_/D} {u_receiver.storage[14][5]$_DFFE_PP_/D} {u_receiver.storage[4][9]$_DFFE_PP_/D} {u_receiver.storage[14][9]$_DFFE_PP_/D} {u_receiver.storage[5][12]$_DFFE_PP_/D} {u_receiver.storage[15][12]$_DFFE_PP_/D} {u_receiver.storage[5][1]$_DFFE_PP_/D} {u_receiver.storage[15][1]$_DFFE_PP_/D} {u_receiver.storage[0][5]$_DFFE_PP_/D} {u_receiver.storage[5][5]$_DFFE_PP_/D} {u_receiver.storage[15][5]$_DFFE_PP_/D} {u_receiver.storage[0][9]$_DFFE_PP_/D} {u_receiver.storage[5][9]$_DFFE_PP_/D} {u_receiver.storage[15][9]$_DFFE_PP_/D} {u_receiver.storage[10][12]$_DFFE_PP_/D} {u_receiver.storage[6][12]$_DFFE_PP_/D} {u_receiver.storage[1][12]$_DFFE_PP_/D} {u_receiver.storage[10][1]$_DFFE_PP_/D} {u_receiver.storage[6][1]$_DFFE_PP_/D} {u_receiver.storage[1][1]$_DFFE_PP_/D} {u_receiver.storage[10][5]$_DFFE_PP_/D} {u_receiver.storage[6][5]$_DFFE_PP_/D} {u_receiver.storage[1][5]$_DFFE_PP_/D} {u_receiver.storage[10][9]$_DFFE_PP_/D} {u_receiver.storage[6][9]$_DFFE_PP_/D} {u_receiver.storage[1][9]$_DFFE_PP_/D} {u_receiver.storage[11][12]$_DFFE_PP_/D} {u_receiver.storage[7][12]$_DFFE_PP_/D} {u_receiver.storage[2][12]$_DFFE_PP_/D} {u_receiver.storage[11][1]$_DFFE_PP_/D} {u_receiver.storage[7][1]$_DFFE_PP_/D} {u_receiver.storage[2][1]$_DFFE_PP_/D} {u_receiver.storage[11][5]$_DFFE_PP_/D} {u_receiver.storage[7][5]$_DFFE_PP_/D} {u_receiver.storage[11][8]$_DFFE_PP_/D} {u_receiver.storage[7][8]$_DFFE_PP_/D} {u_receiver.storage[12][11]$_DFFE_PP_/D} {u_receiver.storage[8][11]$_DFFE_PP_/D} {u_receiver.storage[12][15]$_DFFE_PP_/D} {u_receiver.storage[8][15]$_DFFE_PP_/D} {u_receiver.storage[12][4]$_DFFE_PP_/D} {u_receiver.storage[8][4]$_DFFE_PP_/D} {u_receiver.storage[2][8]$_DFFE_PP_/D} {u_receiver.storage[12][8]$_DFFE_PP_/D} {u_receiver.storage[8][8]$_DFFE_PP_/D} {u_receiver.storage[3][11]$_DFFE_PP_/D} {u_receiver.storage[13][11]$_DFFE_PP_/D} {u_receiver.storage[9][11]$_DFFE_PP_/D} {u_receiver.storage[3][15]$_DFFE_PP_/D} {u_receiver.storage[13][15]$_DFFE_PP_/D} {u_receiver.storage[9][15]$_DFFE_PP_/D} {u_receiver.storage[3][4]$_DFFE_PP_/D} {u_receiver.storage[13][4]$_DFFE_PP_/D} {u_receiver.storage[9][4]$_DFFE_PP_/D} {u_receiver.storage[3][8]$_DFFE_PP_/D} {u_receiver.storage[13][8]$_DFFE_PP_/D} {u_receiver.storage[9][8]$_DFFE_PP_/D} {u_receiver.storage[4][11]$_DFFE_PP_/D} {u_receiver.storage[14][11]$_DFFE_PP_/D} {u_receiver.storage[0][11]$_DFFE_PP_/D} {u_receiver.storage[4][15]$_DFFE_PP_/D} {u_receiver.storage[14][15]$_DFFE_PP_/D} {u_receiver.storage[0][15]$_DFFE_PP_/D} {u_receiver.storage[4][4]$_DFFE_PP_/D} {u_receiver.storage[14][4]$_DFFE_PP_/D} {u_receiver.storage[0][4]$_DFFE_PP_/D} {u_receiver.storage[4][8]$_DFFE_PP_/D} {u_receiver.storage[14][8]$_DFFE_PP_/D} {u_receiver.storage[5][11]$_DFFE_PP_/D} {u_receiver.storage[15][11]$_DFFE_PP_/D} {u_receiver.storage[5][15]$_DFFE_PP_/D} {u_receiver.storage[15][15]$_DFFE_PP_/D} {FFE_PP_/D} {u_receiver.storage[5][4]$_DFFE_PP_/D} {u_receiver.storage[15][4]$_DFFE_PP_/D} {u_receiver.storage[0][8]$_DFFE_PP_/D} {u_receiver.storage[5][8]$_DFFE_PP_/D} {u_receiver.storage[15][8]$_DFFE_PP_/D} {u_receiver.storage[10][11]$_DFFE_PP_/D} {u_receiver.storage[6][11]$_DFFE_PP_/D} {u_receiver.storage[1][11]$_DFFE_PP_/D} {u_receiver.storage[10][15]$_DFFE_PP_/D} {u_receiver.storage[6][15]$_DFFE_PP_/D} {u_receiver.storage[1][15]$_DFFE_PP_/D} {u_receiver.storage[10][4]$_DFFE_PP_/D} {u_receiver.storage[6][4]$_DFFE_PP_/D} {u_receiver.storage[1][4]$_DFFE_PP_/D} {u_receiver.storage[10][8]$_DFFE_PP_/D} {u_receiver.storage[6][8]$_DFFE_PP_/D} {u_receiver.storage[1][8]$_DFFE_PP_/D} {u_receiver.storage[11][11]$_DFFE_PP_/D} {u_receiver.storage[7][11]$_DFFE_PP_/D} {u_receiver.storage[2][11]$_DFFE_PP_/D} {u_receiver.storage[11][15]$_DFFE_PP_/D} {u_receiver.storage[7][15]$_DFFE_PP_/D} {u_receiver.storage[2][15]$_DFFE_PP_/D} {u_receiver.storage[11][4]$_DFFE_PP_/D} {u_receiver.storage[7][4]$_DFFE_PP_/D} {u_receiver.storage[2][4]$_DFFE_PP_/D} {u_receiver.storage[7][7]$_DFFE_PP_/D} {u_receiver.storage[12][10]$_DFFE_PP_/D} {u_receiver.storage[8][10]$_DFFE_PP_/D} {u_receiver.storage[12][14]$_DFFE_PP_/D} {u_receiver.storage[8][14]$_DFFE_PP_/D} {u_receiver.storage[12][3]$_DFFE_PP_/D} {u_receiver.storage[8][3]$_DFFE_PP_/D} {u_receiver.storage[2][7]$_DFFE_PP_/D} {u_receiver.storage[12][7]$_DFFE_PP_/D} {u_receiver.storage[8][7]$_DFFE_PP_/D} {u_receiver.storage[3][10]$_DFFE_PP_/D} {u_receiver.storage[13][10]$_DFFE_PP_/D} {u_receiver.storage[9][10]$_DFFE_PP_/D} {u_receiver.storage[3][14]$_DFFE_PP_/D} {u_receiver.storage[13][14]$_DFFE_PP_/D} {u_receiver.storage[9][14]$_DFFE_PP_/D} {u_receiver.storage[3][3]$_DFFE_PP_/D} {u_receiver.storage[13][3]$_DFFE_PP_/D} {u_receiver.storage[9][3]$_DFFE_PP_/D} {u_receiver.storage[3][7]$_DFFE_PP_/D} {u_receiver.storage[13][7]$_DFFE_PP_/D} {u_receiver.storage[9][7]$_DFFE_PP_/D} {u_receiver.storage[4][10]$_DFFE_PP_/D} {u_receiver.storage[14][10]$_DFFE_PP_/D} {u_receiver.storage[0][10]$_DFFE_PP_/D} {u_receiver.storage[4][14]$_DFFE_PP_/D} {u_receiver.storage[14][14]$_DFFE_PP_/D} {u_receiver.storage[0][14]$_DFFE_PP_/D} {u_receiver.storage[4][3]$_DFFE_PP_/D} {u_receiver.storage[14][3]$_DFFE_PP_/D} {u_receiver.storage[0][3]$_DFFE_PP_/D} {u_receiver.storage[4][7]$_DFFE_PP_/D} {u_receiver.storage[14][7]$_DFFE_PP_/D} {u_receiver.storage[5][10]$_DFFE_PP_/D} {u_receiver.storage[15][10]$_DFFE_PP_/D} {u_receiver.storage[5][14]$_DFFE_PP_/D} {u_receiver.storage[15][14]$_DFFE_PP_/D} {u_receiver.storage[5][3]$_DFFE_PP_/D} {u_receiver.storage[15][3]$_DFFE_PP_/D} {u_receiver.storage[0][7]$_DFFE_PP_/D} {u_receiver.storage[5][7]$_DFFE_PP_/D} {u_receiver.storage[15][7]$_DFFE_PP_/D} {u_receiver.storage[10][10]$_DFFE_PP_/D} {u_receiver.storage[6][10]$_DFFE_PP_/D} {u_receiver.storage[1][10]$_DFFE_PP_/D} {u_receiver.storage[10][14]$_DFFE_PP_/D} {u_receiver.storage[6][14]$_DFFE_PP_/D} {u_receiver.storage[1][14]$_DFFE_PP_/D} {u_receiver.storage[10][3]$_DFFE_PP_/D} {u_receiver.storage[6][3]$_DFFE_PP_/D} {u_receiver.storage[1][3]$_DFFE_PP_/D} {u_receiver.storage[10][7]$_DFFE_PP_/D} {u_receiver.storage[6][7]$_DFFE_PP_/D} {u_receiver.storage[1][7]$_DFFE_PP_/D} {u_receiver.storage[11][10]$_DFFE_PP_/D} {u_receiver.storage[7][10]$_DFFE_PP_/D} {u_receiver.storage[2][10]$_DFFE_PP_/D} {u_receiver.storage[11][14]$_DFFE_PP_/D} {u_receiver.storage[7][14]$_DFFE_PP_/D} {u_receiver.storage[2][14]$_DFFE_PP_/D} {u_receiver.storage[11][3]$_DFFE_PP_/D} {u_receiver.storage[7][3]$_DFFE_PP_/D} {u_receiver.storage[2][3]$_DFFE_PP_/D} {u_receiver.storage[11][7]$_DFFE_PP_/D} {u_receiver.storage[12][0]$_DFFE_PP_/D} {u_receiver.storage[8][0]$_DFFE_PP_/D} {u_receiver.storage[12][13]$_DFFE_PP_/D} {u_receiver.storage[8][13]$_DFFE_PP_/D} {u_receiver.storage[12][2]$_DFFE_PP_/D} {u_receiver.storage[8][2]$_DFFE_PP_/D} {u_receiver.storage[2][6]$_DFFE_PP_/D} {u_receiver.storage[12][6]$_DFFE_PP_/D} {u_receiver.storage[8][6]$_DFFE_PP_/D} {u_receiver.storage[3][0]$_DFFE_PP_/D} {u_receiver.storage[13][0]$_DFFE_PP_/D} {u_receiver.storage[9][0]$_DFFE_PP_/D} {u_receiver.storage[3][13]$_DFFE_PP13]$_DFFE_PP_/D} {u_receiver.storage[13][13]$_DFFE_PP_/D} {u_receiver.storage[9][13]$_DFFE_PP_/D} {u_receiver.storage[3][2]$_DFFE_PP_/D} {u_receiver.storage[13][2]$_DFFE_PP_/D} {u_receiver.storage[9][2]$_DFFE_PP_/D} {u_receiver.storage[3][6]$_DFFE_PP_/D} {u_receiver.storage[13][6]$_DFFE_PP_/D} {u_receiver.storage[9][6]$_DFFE_PP_/D} {u_receiver.storage[4][0]$_DFFE_PP_/D} {u_receiver.storage[14][0]$_DFFE_PP_/D} {u_receiver.storage[0][0]$_DFFE_PP_/D} {u_receiver.storage[4][13]$_DFFE_PP_/D} {u_receiver.storage[14][13]$_DFFE_PP_/D} {u_receiver.storage[0][13]$_DFFE_PP_/D} {u_receiver.storage[4][2]$_DFFE_PP_/D} {u_receiver.storage[14][2]$_DFFE_PP_/D} {u_receiver.storage[0][2]$_DFFE_PP_/D} {u_receiver.storage[4][6]$_DFFE_PP_/D} {u_receiver.storage[14][6]$_DFFE_PP_/D} {u_receiver.storage[5][0]$_DFFE_PP_/D} {u_receiver.storage[15][0]$_DFFE_PP_/D} {u_receiver.storage[5][13]$_DFFE_PP_/D} {u_receiver.storage[15][13]$_DFFE_PP_/D} {u_receiver.storage[5][2]$_DFFE_PP_/D} {u_receiver.storage[15][2]$_DFFE_PP_/D} {u_receiver.storage[0][6]$_DFFE_PP_/D} {u_receiver.storage[5][6]$_DFFE_PP_/D} {u_receiver.storage[15][6]$_DFFE_PP_/D} {u_receiver.storage[10][0]$_DFFE_PP_/D} {u_receiver.storage[6][0]$_DFFE_PP_/D} {u_receiver.storage[1][0]$_DFFE_PP_/D} {u_receiver.storage[10][13]$_DFFE_PP_/D} {u_receiver.storage[6][13]$_DFFE_PP_/D} {u_receiver.storage[1][13]$_DFFE_PP_/D} {u_receiver.storage[10][2]$_DFFE_PP_/D} {u_receiver.storage[6][2]$_DFFE_PP_/D} {u_receiver.storage[1][2]$_DFFE_PP_/D} {u_receiver.storage[10][6]$_DFFE_PP_/D} {u_receiver.storage[6][6]$_DFFE_PP_/D} {u_receiver.storage[1][6]$_DFFE_PP_/D} {u_receiver.storage[11][0]$_DFFE_PP_/D} {u_receiver.storage[7][0]$_DFFE_PP_/D} {u_receiver.storage[2][0]$_DFFE_PP_/D} {u_receiver.storage[11][13]$_DFFE_PP_/D} {u_receiver.storage[7][13]$_DFFE_PP_/D} {u_receiver.storage[2][13]$_DFFE_PP_/D} {u_receiver.storage[11][2]$_DFFE_PP_/D} {u_receiver.storage[7][2]$_DFFE_PP_/D} {u_receiver.storage[2][2]$_DFFE_PP_/D} {u_receiver.storage[11][6]$_DFFE_PP_/D} {u_receiver.storage[7][6]$_DFFE_PP_/D}
+PCID_CDC_ENDPOINTS req_ff1_d count=1 names={u_req_sync.sync_ff1$_DFF_PP0_/D}
+PCID_CDC_ENDPOINTS req_ff1_q count=1 names={u_req_sync.sync_ff1$_DFF_PP0_/Q}
+PCID_CDC_ENDPOINTS req_ff2_d count=1 names={u_req_sync.sync_ff2$_DFF_PP0_/D}
+PCID_CDC_ENDPOINTS req_ff2_q count=1 names={u_req_sync.sync_ff2$_DFF_PP0_/Q}
+PCID_CDC_ENDPOINTS reset_a_ff1_d count=1 names={u_reset_a.reset_ff1$_DFF_PP1_/D}
+PCID_CDC_ENDPOINTS reset_a_ff1_q count=1 names={u_reset_a.reset_ff1$_DFF_PP1_/Q}
+PCID_CDC_ENDPOINTS reset_a_ff2_d count=1 names={u_reset_a.reset_ff2$_DFF_PP1_/D}
+PCID_CDC_ENDPOINTS reset_a_ff2_q count=1 names={u_reset_a.reset_ff2$_DFF_PP1_/Q}
+PCID_CDC_ENDPOINTS reset_b_ff1_d count=1 names={u_reset_b.reset_ff1$_DFF_PP1_/D}
+PCID_CDC_ENDPOINTS reset_b_ff1_q count=1 names={u_reset_b.reset_ff1$_DFF_PP1_/Q}
+PCID_CDC_ENDPOINTS reset_b_ff2_d count=1 names={u_reset_b.reset_ff2$_DFF_PP1_/D}
+PCID_CDC_ENDPOINTS reset_b_ff2_q count=1 names={u_reset_b.reset_ff2$_DFF_PP1_/Q}
+PCID_CDC_ENDPOINTS synchronizer_cells count=8 names={u_req_sync.sync_ff1$_DFF_PP0_} {u_reset_a.reset_ff1$_DFF_PP1_} {u_reset_b.reset_ff1$_DFF_PP1_} {u_ack_sync.sync_ff2$_DFF_PP0_} {u_req_sync.sync_ff2$_DFF_PP0_} {u_reset_a.reset_ff2$_DFF_PP1_} {u_reset_b.reset_ff2$_DFF_PP1_} {u_ack_sync.sync_ff1$_DFF_PP0_}
+PCID_CDC_FINAL_AUDIT_ENDPOINTS_OK report_dir=/home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base
+Took 6 seconds: source /media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02/SinteseFisica/comum/post_final.tcl
+Elapsed time: 0:25.26[h:]min:sec. CPU time: user 23.03 sys 2.25 (100%). Peak memory: 216292KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+6_report                             1        2     1.00       28 N/A

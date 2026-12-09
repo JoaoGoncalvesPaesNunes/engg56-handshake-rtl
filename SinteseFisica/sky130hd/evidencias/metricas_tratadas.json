@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "platform": "sky130hd",
+  "design": "handshake_top",
+  "variant": "base",
+  "units": {
+    "area": "um^2, convenção das métricas ORFS",
+    "power": "W, convenção das métricas ORFS",
+    "timing": "1ns",
+    "fmax": "Hz",
+    "capacitance": "1pF",
+    "resistance": "1kohm",
+    "voltage": "1v",
+    "current": "1mA",
+    "distance": "1um",
+    "platform_power": "1nW",
+    "platform_native": {
+      "timing": "1ns",
+      "capacitance": "1pF",
+      "resistance": "1kohm",
+      "voltage": "1v",
+      "current": "1mA",
+      "power": "1nW",
+      "distance": "1um"
+    },
+    "sources": {
+      "timing": {
+        "value": "1ns",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__time_units",
+        "status": "reported"
+      },
+      "capacitance": {
+        "value": "1pF",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__capacitance_units",
+        "status": "reported"
+      },
+      "resistance": {
+        "value": "1kohm",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__resistance_units",
+        "status": "reported"
+      },
+      "voltage": {
+        "value": "1v",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__voltage_units",
+        "status": "reported"
+      },
+      "current": {
+        "value": "1mA",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__current_units",
+        "status": "reported"
+      },
+      "power": {
+        "value": "1nW",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__power_units",
+        "status": "reported"
+      },
+      "distance": {
+        "value": "1um",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__distance_units",
+        "status": "reported"
+      }
+    },
+    "duplicated_unit_json_keys": [],
+    "note": "platform_native contém unidades UI/Liberty publicadas; power.*_w são métricas de API em W e os slacks de report_checks JSON são segundos internos, convertidos explicitamente para ns."
+  },
+  "timing": {
+    "setup": {
+      "worst_slack": 9.09761,
+      "wns": 0,
+      "tns": 0,
+      "reported_wns": null,
+      "wns_rule": "min(0, worst_slack); null se WS ausente",
+      "source_keys": {
+        "worst_slack": "finish__timing__setup__ws",
+        "tns": "finish__timing__setup__tns"
+      },
+      "unit": "1ns",
+      "unit_source": {
+        "value": "1ns",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__time_units",
+        "status": "reported"
+      }
+    },
+    "hold": {
+      "worst_slack": 0.291277,
+      "wns": 0,
+      "tns": 0,
+      "reported_wns": null,
+      "wns_rule": "min(0, worst_slack); null se WS ausente",
+      "source_keys": {
+        "worst_slack": "finish__timing__hold__ws",
+        "tns": "finish__timing__hold__tns"
+      },
+      "unit": "1ns",
+      "unit_source": {
+        "value": "1ns",
+        "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+        "key": "run__flow__platform__time_units",
+        "status": "reported"
+      }
+    },
+    "fmax_hz": 162962000.0,
+    "per_clock": {
+      "CLK_A": {
+        "raw_metrics": {
+          "finish__timing__fmax__clock:CLK_A": 162962000.0
+        },
+        "setup": {
+          "source": "timing_CLK_A_max.json",
+          "status": "parsed",
+          "schema_reference": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/search/ReportPath.cc",
+          "raw_slack_unit": "s (delayAsFloat interno de OpenSTA reportJson)",
+          "normalized_slack_unit": "ns",
+          "group_path_limit": 100000,
+          "worst_slack_ns": 13.86,
+          "wns_ns": 0.0,
+          "tns_ns": 0.0,
+          "json_slack_precision": {
+            "source": "timing_CLK_A_max.json",
+            "mantissa_fraction_digits": [
+              3
+            ],
+            "note": "Valores conservam o arredondamento do JSON; a conversão para ns não acrescenta precisão. O .rpt pode publicar mais casas.",
+            "worst_slack_half_print_quantum_ns": 0.005
+          },
+          "duplicated_json_keys": [],
+          "reported_checks": 547,
+          "endpoint_count": 547,
+          "negative_slack_endpoints": 0,
+          "group_path_limit_reached": false,
+          "worst_slack_seconds": 1.386e-08,
+          "wns_seconds": 0,
+          "observed_tns_seconds": 0,
+          "observed_tns_ns": 0.0,
+          "tns_definition": "soma min(0, pior slack por endpoint reportado); null se limite atingido",
+          "coverage_note": "hook solicita 1 pior path/endpoint, limite 100000; isto não prova que todos os endpoints do design estão restringidos",
+          "rpt_unit_crosscheck": {
+            "source": "timing_CLK_A_max.rpt",
+            "reported_rpt_unit": "1ns",
+            "unit_source": {
+              "value": "1ns",
+              "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+              "key": "run__flow__platform__time_units",
+              "status": "reported"
+            },
+            "worst_slack": 13.863585,
+            "worst_slack_ns": 13.863585,
+            "tolerance_ns": 0.005000500001,
+            "tolerance_basis": "soma das meias unidades das últimas casas impressas no JSON e RPT",
+            "status": "matched"
+          }
+        },
+        "hold": {
+          "source": "timing_CLK_A_min.json",
+          "status": "parsed",
+          "schema_reference": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/search/ReportPath.cc",
+          "raw_slack_unit": "s (delayAsFloat interno de OpenSTA reportJson)",
+          "normalized_slack_unit": "ns",
+          "group_path_limit": 100000,
+          "worst_slack_ns": 0.3069,
+          "wns_ns": 0.0,
+          "tns_ns": 0.0,
+          "json_slack_precision": {
+            "source": "timing_CLK_A_min.json",
+            "mantissa_fraction_digits": [
+              3
+            ],
+            "note": "Valores conservam o arredondamento do JSON; a conversão para ns não acrescenta precisão. O .rpt pode publicar mais casas.",
+            "worst_slack_half_print_quantum_ns": 5e-05
+          },
+          "duplicated_json_keys": [],
+          "reported_checks": 547,
+          "endpoint_count": 547,
+          "negative_slack_endpoints": 0,
+          "group_path_limit_reached": false,
+          "worst_slack_seconds": 3.069e-10,
+          "wns_seconds": 0,
+          "observed_tns_seconds": 0,
+          "observed_tns_ns": 0.0,
+          "tns_definition": "soma min(0, pior slack por endpoint reportado); null se limite atingido",
+          "coverage_note": "hook solicita 1 pior path/endpoint, limite 100000; isto não prova que todos os endpoints do design estão restringidos",
+          "rpt_unit_crosscheck": {
+            "source": "timing_CLK_A_min.rpt",
+            "reported_rpt_unit": "1ns",
+            "unit_source": {
+              "value": "1ns",
+              "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+              "key": "run__flow__platform__time_units",
+              "status": "reported"
+            },
+            "worst_slack": 0.306879,
+            "worst_slack_ns": 0.306879,
+            "tolerance_ns": 5.0500001000000004e-05,
+            "tolerance_basis": "soma das meias unidades das últimas casas impressas no JSON e RPT",
+            "status": "matched"
+          }
+        },
+        "fmax_hz": 162962000.0
+      },
+      "CLK_B": {
+        "raw_metrics": {
+          "finish__timing__fmax__clock:CLK_B": 129299000.0
+        },
+        "setup": {
+          "source": "timing_CLK_B_max.json",
+          "status": "parsed",
+          "schema_reference": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/search/ReportPath.cc",
+          "raw_slack_unit": "s (delayAsFloat interno de OpenSTA reportJson)",
+          "normalized_slack_unit": "ns",
+          "group_path_limit": 100000,
+          "worst_slack_ns": 22.27,
+          "wns_ns": 0.0,
+          "tns_ns": 0.0,
+          "json_slack_precision": {
+            "source": "timing_CLK_B_max.json",
+            "mantissa_fraction_digits": [
+              3
+            ],
+            "note": "Valores conservam o arredondamento do JSON; a conversão para ns não acrescenta precisão. O .rpt pode publicar mais casas.",
+            "worst_slack_half_print_quantum_ns": 0.005
+          },
+          "duplicated_json_keys": [],
+          "reported_checks": 312,
+          "endpoint_count": 312,
+          "negative_slack_endpoints": 0,
+          "group_path_limit_reached": false,
+          "worst_slack_seconds": 2.227e-08,
+          "wns_seconds": 0,
+          "observed_tns_seconds": 0,
+          "observed_tns_ns": 0.0,
+          "tns_definition": "soma min(0, pior slack por endpoint reportado); null se limite atingido",
+          "coverage_note": "hook solicita 1 pior path/endpoint, limite 100000; isto não prova que todos os endpoints do design estão restringidos",
+          "rpt_unit_crosscheck": {
+            "source": "timing_CLK_B_max.rpt",
+            "reported_rpt_unit": "1ns",
+            "unit_source": {
+              "value": "1ns",
+              "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+              "key": "run__flow__platform__time_units",
+              "status": "reported"
+            },
+            "worst_slack": 22.265963,
+            "worst_slack_ns": 22.265963,
+            "tolerance_ns": 0.005000500001,
+            "tolerance_basis": "soma das meias unidades das últimas casas impressas no JSON e RPT",
+            "status": "matched"
+          }
+        },
+        "hold": {
+          "source": "timing_CLK_B_min.json",
+          "status": "parsed",
+          "schema_reference": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/search/ReportPath.cc",
+          "raw_slack_unit": "s (delayAsFloat interno de OpenSTA reportJson)",
+          "normalized_slack_unit": "ns",
+          "group_path_limit": 100000,
+          "worst_slack_ns": 0.2913,
+          "wns_ns": 0.0,
+          "tns_ns": 0.0,
+          "json_slack_precision": {
+            "source": "timing_CLK_B_min.json",
+            "mantissa_fraction_digits": [
+              3
+            ],
+            "note": "Valores conservam o arredondamento do JSON; a conversão para ns não acrescenta precisão. O .rpt pode publicar mais casas.",
+            "worst_slack_half_print_quantum_ns": 5e-05
+          },
+          "duplicated_json_keys": [],
+          "reported_checks": 312,
+          "endpoint_count": 312,
+          "negative_slack_endpoints": 0,
+          "group_path_limit_reached": false,
+          "worst_slack_seconds": 2.913e-10,
+          "wns_seconds": 0,
+          "observed_tns_seconds": 0,
+          "observed_tns_ns": 0.0,
+          "tns_definition": "soma min(0, pior slack por endpoint reportado); null se limite atingido",
+          "coverage_note": "hook solicita 1 pior path/endpoint, limite 100000; isto não prova que todos os endpoints do design estão restringidos",
+          "rpt_unit_crosscheck": {
+            "source": "timing_CLK_B_min.rpt",
+            "reported_rpt_unit": "1ns",
+            "unit_source": {
+              "value": "1ns",
+              "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+              "key": "run__flow__platform__time_units",
+              "status": "reported"
+            },
+            "worst_slack": 0.291277,
+            "worst_slack_ns": 0.291277,
+            "tolerance_ns": 5.0500001000000004e-05,
+            "tolerance_basis": "soma das meias unidades das últimas casas impressas no JSON e RPT",
+            "status": "matched"
+          }
+        },
+        "fmax_hz": 129299000.0
+      }
+    },
+    "per_clock_policy": "Somente métricas com dimensão clock:; slacks globais não são atribuídos a clocks"
+  },
+  "area": {
+    "instance_area_um2": 26635.5,
+    "stdcell_area_um2": 26635.5,
+    "macro_area_um2": 0,
+    "core_area_um2": 74821.8,
+    "die_area_um2": 87273,
+    "utilization_fraction": 0.355987,
+    "stdcell_utilization_fraction": 0.355987,
+    "utilization_percent": 35.5987,
+    "source_keys": {
+      "instance_area_um2": "finish__design__instance__area",
+      "stdcell_area_um2": "finish__design__instance__area__stdcell",
+      "macro_area_um2": "finish__design__instance__area__macros",
+      "core_area_um2": "finish__design__core__area",
+      "die_area_um2": "finish__design__die__area",
+      "utilization_fraction": "finish__design__instance__utilization",
+      "stdcell_utilization_fraction": "finish__design__instance__utilization__stdcell"
+    },
+    "utilization_basis": "fração publicada no JSON ORFS; percentual = 100 × fração, sem recalcular pela área"
+  },
+  "counts": {
+    "total_instances": 9154,
+    "stdcell_instances": 2263,
+    "macros": 0,
+    "sequential_cells": 587,
+    "clock_buffers": 75,
+    "timing_repair_buffers": 83,
+    "fill_cells": 6891,
+    "tap_cells": 969,
+    "io": 43,
+    "nets": 1279
+  },
+  "power": {
+    "total_w": 0.00255776,
+    "internal_w": 0.00189491,
+    "switching_w": 0.000662843,
+    "leakage_w": 8.52336e-09,
+    "activity_provenance": "estimativa ORFS/OpenSTA com atividade padrão/não especificada; sem evidência VCD/SAIF coletada",
+    "post_activity_power_verified": false
+  },
+  "sdc": {
+    "source": "6_final.sdc",
+    "period_unit": "1ns",
+    "clocks": [
+      {
+        "name": "CLK_A",
+        "period": 20.0,
+        "period_expression": "20.0000",
+        "source_line": 8,
+        "command": "create_clock -name CLK_A -period 20.0000 [get_ports {CLK_A}]"
+      },
+      {
+        "name": "CLK_B",
+        "period": 30.0,
+        "period_expression": "30.0000",
+        "source_line": 13,
+        "command": "create_clock -name CLK_B -period 30.0000 [get_ports {CLK_B}]"
+      }
+    ],
+    "unresolved_commands": [],
+    "period_unit_source": {
+      "value": "1ns",
+      "source": "logs/sky130hd/handshake_top/base/2_1_floorplan.json",
+      "key": "run__flow__platform__time_units",
+      "status": "reported"
+    }
+  },
+  "routing": {
+    "drc_errors": 0,
+    "violating_antenna_nets": 0,
+    "violating_antenna_pins": 0,
+    "source": "logs/.../5_2_route.json, quando disponível"
+  },
+  "final_flow": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "cdc": {
+    "endpoint_counts": {
+      "ack_ff1_d": 1,
+      "ack_ff1_q": 1,
+      "ack_ff2_d": 1,
+      "ack_ff2_q": 1,
+      "data_link_cells": 16,
+      "data_link_q": 16,
+      "raw_reset_pins": 4,
+      "receiver_storage_d": 256,
+      "req_ff1_d": 1,
+      "req_ff1_q": 1,
+      "req_ff2_d": 1,
+      "req_ff2_q": 1,
+      "reset_a_ff1_d": 1,
+      "reset_a_ff1_q": 1,
+      "reset_a_ff2_d": 1,
+      "reset_a_ff2_q": 1,
+      "reset_b_ff1_d": 1,
+      "reset_b_ff1_q": 1,
+      "reset_b_ff2_d": 1,
+      "reset_b_ff2_q": 1,
+      "synchronizer_cells": 8
+    },
+    "source": "cdc_endpoints.json",
+    "duplicated_json_keys": [],
+    "interpretation": "contagens descobertas pelo hook; não equivale a signoff CDC"
+  },
+  "availability": {
+    "optional_files_absent": [
+      "reports/sky130hd/handshake_top/base/5_route_drc.json",
+      "logs/sky130hd/handshake_top/base/1_1_yosys_canonicalize.json",
+      "logs/sky130hd/handshake_top/base/1_2_yosys.json",
+      "logs/sky130hd/handshake_top/base/4_rsz_lec_check.json",
+      "logs/sky130hd/handshake_top/base/4_rsz_lec.json",
+      "logs/sky130hd/handshake_top/base/6_1_merge.json",
+      "logs/sky130hd/handshake_top/base/6_final_lec_check.json",
+      "logs/sky130hd/handshake_top/base/6_final_lec.json"
+    ],
+    "cdc_and_post_timing_files": [
+      "reports/sky130hd/handshake_top/base/cdc_ack_ff1_ff2.rpt",
+      "reports/sky130hd/handshake_top/base/cdc_bundled_max.rpt",
+      "reports/sky130hd/handshake_top/base/cdc_bundled_min.rpt",
+      "reports/sky130hd/handshake_top/base/cdc_endpoints.json",
+      "reports/sky130hd/handshake_top/base/cdc_recovery_removal.json",
+      "reports/sky130hd/handshake_top/base/cdc_recovery_removal.rpt",
+      "reports/sky130hd/handshake_top/base/cdc_req_ff1_ff2.rpt",
+      "reports/sky130hd/handshake_top/base/cdc_reset_a_ff1_ff2.rpt",
+      "reports/sky130hd/handshake_top/base/cdc_reset_b_ff1_ff2.rpt",
+      "reports/sky130hd/handshake_top/base/timing_CLK_A_max.json",
+      "reports/sky130hd/handshake_top/base/timing_CLK_A_max.rpt",
+      "reports/sky130hd/handshake_top/base/timing_CLK_A_min.json",
+      "reports/sky130hd/handshake_top/base/timing_CLK_A_min.rpt",
+      "reports/sky130hd/handshake_top/base/timing_CLK_B_max.json",
+      "reports/sky130hd/handshake_top/base/timing_CLK_B_max.rpt",
+      "reports/sky130hd/handshake_top/base/timing_CLK_B_min.json",
+      "reports/sky130hd/handshake_top/base/timing_CLK_B_min.rpt"
+    ]
+  },
+  "warnings": [
+    "WNS = min(0, worst slack); WS positivo não é WNS positivo.",
+    "Área/contagens usam a última ocorrência de cada chave JSON; duplicações estão registradas.",
+    "DRC de detailed routing não constitui signoff DRC/LVS de foundry.",
+    "Não foi inferida potência com atividade VCD/SAIF nem temporização por clock a partir de métricas globais."
+  ]
+}

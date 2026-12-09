@@ -4,7 +4,7 @@ Projeto acadêmico de circuitos integrados digitais da UFBA, disciplina ENGG56, 
 
 O RTL transfere um bloco de **16 palavras de 16 bits** entre Sender/CLK_A e Receiver/CLK_B usando REQ/ACK de quatro fases e bundled-data. As interfaces externas usam valid/ready. Há uma transação por reset, sincronizadores de dois FF para controles e liberação de reset independente por domínio.
 
-**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 cenários distintos, seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches. A implementação física Nangate45 foi concluída até o GDS; os resultados da Pessoa A estão em [SinteseFisica](SinteseFisica/README.md). A síntese lógica independente e o relatório técnico têm issues próprias.
+**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 cenários distintos, seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches. A implementação física de Nangate45 e Sky130HD foi concluída até o GDS; os resultados da Pessoa A estão em [SinteseFisica](SinteseFisica/README.md). A síntese lógica independente e o relatório técnico têm issues próprias.
 
 ## Obter o projeto
 
