@@ -1,0 +1,69 @@
+# Adaptado do fluxo físico do professor: cada alvo chama a etapa correspondente
+# do ORFS instalado, sem modificar o exemplo ou as plataformas tecnológicas.
+PHYSICAL_MAKEFILE := $(abspath $(lastword $(MAKEFILE_LIST)))
+PROJECT_DIR := $(patsubst %/,%,$(dir $(PHYSICAL_MAKEFILE)))
+
+PLATAFORMA ?= nangate45
+RUN_ID ?=
+NUM_CORES ?= 4
+FLOW_VARIANT ?= base
+ORFS_HOME ?= $(HOME)/OpenROAD-flow-scripts
+ORFS_FLOW ?= $(ORFS_HOME)/flow
+PHYSICAL_WORK_ROOT ?= $(HOME)/ENGG56_FISICA_JOAO
+
+# O diretório de escrita depende somente da raiz escolhida, execução e plataforma.
+# Para reiniciar com entradas diferentes, use um RUN_ID novo; não existe clean.
+CONFIG := $(PROJECT_DIR)/SinteseFisica/$(PLATAFORMA)/config.mk
+CONFIG_DIR := $(dir $(CONFIG))
+override WORK_HOME := $(abspath $(PHYSICAL_WORK_ROOT)/$(RUN_ID)/$(PLATAFORMA))
+RTL_FILES := $(addprefix $(PROJECT_DIR)/SystemVerilog/,reset_sync.sv cdc_sync.sv sender.sv receiver.sv handshake_top.sv)
+INPUT_FILES := $(PHYSICAL_MAKEFILE) $(CONFIG) $(CONFIG_DIR)handshake_top.sdc $(CONFIG_DIR)io_constraints.tcl $(RTL_FILES) $(sort $(wildcard $(PROJECT_DIR)/SinteseFisica/comum/*.tcl))
+RUN_RESULTS := $(WORK_HOME)/results/$(PLATAFORMA)/handshake_top/$(FLOW_VARIANT)
+RUN_LOGS := $(WORK_HOME)/logs/$(PLATAFORMA)/handshake_top/$(FLOW_VARIANT)
+
+.DEFAULT_GOAL := help
+.NOTPARALLEL:
+.PHONY: help check prepare all synth floorplan place cts grt route finish gui reports
+
+help:
+	@echo "Etapas: synth floorplan place cts grt route finish (all = finish)"
+	@echo "Uso: make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=execucao_01"
+	@echo "Plataformas: nangate45 ou sky130hd; NUM_CORES=4 por padrão."
+	@echo "PHYSICAL_WORK_ROOT=$(PHYSICAL_WORK_ROOT)"
+	@echo "Use o mesmo RUN_ID para avançar as etapas da mesma execução."
+	@echo "Entradas alteradas exigem RUN_ID novo; nenhum alvo remove resultados."
+	@echo "gui abre o layout final; reports mostra as métricas finais do ORFS."
+
+check:
+	@case "$(PLATAFORMA)" in nangate45|sky130hd) ;; *) echo "Erro: PLATAFORMA deve ser nangate45 ou sky130hd."; exit 1;; esac
+	@printf '%s\n' "$(RUN_ID)" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$$' || { echo "Erro: informe RUN_ID sem espaços, barras ou componentes de caminho."; exit 1; }
+	@printf '%s\n' "$(FLOW_VARIANT)" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$$' || { echo "Erro: FLOW_VARIANT inválido."; exit 1; }
+	@printf '%s\n' "$(NUM_CORES)" | grep -Eq '^[1-9][0-9]*$$' || { echo "Erro: NUM_CORES deve ser inteiro positivo."; exit 1; }
+	@test -f "$(ORFS_FLOW)/Makefile" || { echo "Erro: Makefile ORFS não encontrado em $(ORFS_FLOW)."; exit 1; }
+	@for file in $(foreach file,$(INPUT_FILES),"$(file)"); do test -f "$$file" || { echo "Erro: entrada não encontrada: $$file"; exit 1; }; done
+
+# O marcador fica somente no diretório de execução. Um resultado anterior sem
+# marcador deste wrapper é recusado; retomadas conferem todos os hashes de entrada.
+prepare: check
+	@set -eu; \
+	if [ -e "$(WORK_HOME)" ]; then \
+		test -f "$(WORK_HOME)/.pcid_inputs.sha256" || { echo "Erro: diretório de execução já existe sem marcador deste projeto."; exit 1; }; \
+		sha256sum $(foreach file,$(INPUT_FILES),"$(file)") | cmp -s - "$(WORK_HOME)/.pcid_inputs.sha256" || { echo "Erro: entradas alteradas. Preserve os resultados e escolha um RUN_ID novo."; exit 1; }; \
+	else \
+		mkdir -p "$(dir $(WORK_HOME))"; \
+		mkdir "$(WORK_HOME)"; \
+		sha256sum $(foreach file,$(INPUT_FILES),"$(file)") > "$(WORK_HOME)/.pcid_inputs.sha256"; \
+	fi
+
+all: finish
+
+synth floorplan place cts grt route finish: prepare
+	$(MAKE) -C "$(ORFS_FLOW)" DESIGN_CONFIG="$(CONFIG)" PLATFORM="$(PLATAFORMA)" WORK_HOME="$(WORK_HOME)" FLOW_VARIANT="$(FLOW_VARIANT)" NUM_CORES="$(NUM_CORES)" $@
+
+gui: check
+	@test -f "$(RUN_RESULTS)/6_final.odb" || { echo "Erro: layout final não encontrado para este RUN_ID."; exit 1; }
+	$(MAKE) -C "$(ORFS_FLOW)" DESIGN_CONFIG="$(CONFIG)" PLATFORM="$(PLATAFORMA)" WORK_HOME="$(WORK_HOME)" FLOW_VARIANT="$(FLOW_VARIANT)" NUM_CORES="$(NUM_CORES)" gui_final
+
+reports: check
+	@test -f "$(RUN_LOGS)/6_report.json" || { echo "Erro: métricas finais não encontradas para este RUN_ID."; exit 1; }
+	@cat "$(RUN_LOGS)/6_report.json"
