@@ -1,0 +1,28 @@
+OpenROAD 26Q4-518-gbc739caf43 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_1_place_gp_skip_io.odb
+read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
+source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+place_pins -hor_layers met3 -ver_layers met2
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0067] Restrict pins [ CLK_A DATA_IN[0] DATA_IN[10] DATA_IN[11] DATA_IN[12] ... ] to region 0.00u-295.42u at the BOTTOM edge.
+[INFO PPL-0067] Restrict pins [ RESET ] to region 0.00u-295.42u at the LEFT edge.
+[INFO PPL-0067] Restrict pins [ CLK_B DATA_OUT[0] DATA_OUT[10] DATA_OUT[11] DATA_OUT[12] ... ] to region 0.00u-295.42u at the RIGHT edge.
+[INFO PPL-0001] Number of available slots 1064
+[INFO PPL-0002] Number of I/O             41
+[INFO PPL-0003] Number of I/O w/sink      41
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 6445.14 um.
+Design area 23973 um^2 32% utilization.
+write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_2_place_iop.odb
+Elapsed time: 0:02.52[h:]min:sec. CPU time: user 2.23 sys 0.28 (99%). Peak memory: 108412KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+3_2_place_iop          .odb          2        3     1.00      105 e864baf60a

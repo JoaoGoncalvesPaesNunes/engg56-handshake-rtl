@@ -3,7 +3,7 @@
 O fluxo usa o OpenROAD-flow-scripts instalado na VM da disciplina e uma adaptação do Makefile físico do professor. Cada execução usa um diretório próprio fora do checkout.
 
 - [Nangate45: configuração, execução e resultados](nangate45/README.md) — issue #2.
-- Sky130HD — issue #3, entregue em PR separado que reutiliza o wrapper e as restrições comuns.
+- [Sky130HD: configuração, execução e resultados](sky130hd/README.md) — issue #3, reutilizando o wrapper e as restrições comuns.
 
 Na raiz do projeto, com a instalação ORFS disponível:
 
