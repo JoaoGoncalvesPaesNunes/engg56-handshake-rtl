@@ -4,7 +4,7 @@ Projeto acadêmico de circuitos integrados digitais da UFBA, disciplina ENGG56, 
 
 O RTL transfere um bloco de **16 palavras de 16 bits** entre Sender/CLK_A e Receiver/CLK_B usando REQ/ACK de quatro fases e bundled-data. As interfaces externas usam valid/ready. Há uma transação por reset, sincronizadores de dois FF para controles e liberação de reset independente por domínio.
 
-**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 cenários distintos, seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches; a implementação física e a síntese tecnológica detalhada ficam para as próximas etapas.
+**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 cenários distintos, seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches. A implementação física Nangate45 foi concluída até o GDS; os resultados da Pessoa A estão em [SinteseFisica](SinteseFisica/README.md). A síntese lógica independente e o relatório técnico têm issues próprias.
 
 ## Obter o projeto
 
@@ -56,7 +56,8 @@ Cada cenário tem VCD, configuração GTKWave, logs, comando e resultado JSON pr
 - `Documentacao/Diagramas/`: cinco diagramas Mermaid editáveis.
 - `Simulacao/etapa2_reg_02/`: 60 execuções finais preservadas, incluindo VCDs.
 - `LOGS/`: checagem Yosys preliminar, validação GTKWave e versões das ferramentas.
-- `SinteseLogica/` e `SinteseFisica/`: reservados às etapas futuras.
+- `SinteseLogica/`: síntese lógica independente, em issue própria.
+- `SinteseFisica/`: configurações, SDC, layouts e resultados da implementação física da Pessoa A.
 
 O [relatório de testes](Documentacao/RESULTADOS_TESTES.md) documenta 395.201 verificações procedurais e 63 transações completas nos 60 testes, incluindo reinícios e resets que abortam blocos parciais. Cada transação concluída foi conferida em 16 entradas, 16 capturas e 16 saídas, com ordem e conteúdo preservados.
 
@@ -66,7 +67,7 @@ Esta cópia mantém os fontes, as evidências finais e a documentação própria
 
 Os PDFs e apresentações originais do professor, a VM, executáveis compilados, credenciais e configurações locais do Windows não integram o repositório. Veja [referências da disciplina](Documentacao/Referencias/README.md). Os bytes dos RTL/TB foram preservados; a documentação recebeu ajustes de links e instruções para o GitHub.
 
-Simulação RTL não comprova ausência física de metastabilidade ou signoff CDC/STA. Os 583 bits sequenciais encontrados pelo Yosys são recursos genéricos, sem área/Fmax mapeados. A implementação física futura está prevista para Nangate45 e Sky130HD.
+Simulação RTL não comprova ausência física de metastabilidade ou signoff CDC/STA. Os 583 bits sequenciais encontrados pelo Yosys são recursos genéricos, sem área/Fmax mapeados. A implementação física usa Nangate45 e Sky130HD em PRs separados; consulte o índice de `SinteseFisica/` para o escopo já entregue nesta branch.
 
 ## Colaborar
 

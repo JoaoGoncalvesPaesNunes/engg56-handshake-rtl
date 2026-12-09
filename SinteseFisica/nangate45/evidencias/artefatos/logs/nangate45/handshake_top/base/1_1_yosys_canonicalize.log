@@ -1,0 +1,33 @@
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Using ABC speed script.
+1. Executing Liberty frontend: /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+2. Executing Liberty frontend: /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+3. Executing Verilog-2005 frontend: /media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02/SystemVerilog/reset_sync.sv
+4. Executing Verilog-2005 frontend: /media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02/SystemVerilog/cdc_sync.sv
+5. Executing Verilog-2005 frontend: /media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02/SystemVerilog/sender.sv
+6. Executing Verilog-2005 frontend: /media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02/SystemVerilog/receiver.sv
+7. Executing Verilog-2005 frontend: /media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02/SystemVerilog/handshake_top.sv
+8. Executing Verilog-2005 frontend: /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/cells_clkgate.v
+9. Executing HIERARCHY pass (managing design hierarchy).
+10. Executing AST frontend in derive mode using pre-parsed AST for module `\handshake_top'.
+10.1. Analyzing design hierarchy..
+10.2. Executing AST frontend in derive mode using pre-parsed AST for module `\receiver'.
+10.3. Executing AST frontend in derive mode using pre-parsed AST for module `\sender'.
+10.4. Executing AST frontend in derive mode using pre-parsed AST for module `\cdc_sync'.
+10.5. Executing AST frontend in derive mode using pre-parsed AST for module `\reset_sync'.
+10.6. Analyzing design hierarchy..
+10.7. Analyzing design hierarchy..
+11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Warning: Ignoring module cdc_sync because it contains processes (run 'proc' command first).
+Warning: Ignoring module sender because it contains processes (run 'proc' command first).
+Warning: Ignoring module receiver because it contains processes (run 'proc' command first).
+Warning: Ignoring module reset_sync because it contains processes (run 'proc' command first).
+12. Executing RTLIL backend.
+Warnings: 4 unique messages, 4 total
+End of script. Logfile hash: 0742f5cd25, time: 0.87s, user: 0.58s, system: 0.27s, MEM: 42.47 MB peak
+Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Time spent: 71% 4x read_liberty (0 sec), 13% 12x read_verilog (0 sec), ...
+Elapsed time: 0:00.95[h:]min:sec. CPU time: user 0.63 sys 0.31 (98%). Peak memory: 47056KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_1_yosys_canonicalize .rtlil        0        1     0.99       45 91a54be7e0

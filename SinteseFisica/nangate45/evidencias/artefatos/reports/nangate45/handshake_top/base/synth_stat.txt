@@ -1,0 +1,59 @@
+
+21. Printing statistics.
+
+=== handshake_top ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+     2547        -     2547        - wires
+     2577        -     2577        - wire bits
+      579        -      579        - public wires
+      609        -      609        - public wire bits
+       11        -       11        - ports
+       41        -       41        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+     1956 5.05E+03     1956 5.05E+03 cells
+        9    9.576        9    9.576   AND2_X1
+        4     5.32        4     5.32   AND3_X1
+        1    1.596        1    1.596   AND4_X1
+        7    7.448        7    7.448   AOI21_X1
+      100     79.8      100     79.8   BUF_X1
+        1     6.65        1     6.65   BUF_X16
+       17   18.088       17   18.088   BUF_X2
+        3    5.586        3    5.586   BUF_X4
+       11   38.038       11   38.038   BUF_X8
+       36   28.728       36   28.728   CLKBUF_X1
+       69   367.08       69   367.08   DFFR_X1
+        6    31.92        6    31.92   DFFS_X1
+      512 2.32E+03      512 2.32E+03   DFF_X1
+       13    34.58       13    34.58   HA_X1
+       24   12.768       24   12.768   INV_X1
+        1    0.532        1    0.532   LOGIC0_X1
+     1005  1871.31     1005  1871.31   MUX2_X1
+       44  105.336       44  105.336   MUX2_X2
+       15    11.97       15    11.97   NAND2_X1
+       21   22.344       21   22.344   NAND3_X1
+        5     6.65        5     6.65   NAND4_X1
+        7    5.586        7    5.586   NOR2_X1
+       16    21.28       16    21.28   NOR2_X2
+        1    1.064        1    1.064   NOR3_X1
+        1    1.862        1    1.862   NOR3_X2
+        4     5.32        4     5.32   NOR4_X1
+        3    3.192        3    3.192   OAI21_X1
+        1    1.862        1    1.862   OAI21_X2
+        1    1.596        1    1.596   OAI221_X1
+        6     7.98        6     7.98   OAI22_X1
+        1    1.064        1    1.064   OR2_X1
+        1     1.33        1     1.33   OR3_X1
+        5     7.98        5     7.98   XNOR2_X1
+        1     2.66        1     2.66   XNOR2_X2
+        4    6.384        4    6.384   XOR2_X1
+
+   Chip area for module '\handshake_top': 5049.744000
+     of which used for sequential elements: 2714.264000 (53.75%)
+

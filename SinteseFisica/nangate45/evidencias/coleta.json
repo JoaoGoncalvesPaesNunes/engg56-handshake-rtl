@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "utc": "2026-12-09T11:04:19.064556+00:00",
+  "platform": "nangate45",
+  "design": "handshake_top",
+  "variant": "base",
+  "source_work_home": "/home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45",
+  "output_dir": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/EXPORTACOES/nangate45_02",
+  "copied_files": 86,
+  "source_files_modified": false,
+  "duplicated_final_keys": 2,
+  "duplicated_route_keys": 2,
+  "final_metrics_sha256": "0a571992513b4f16821ac2f62d38fe9085713802353037677a0c7ce869242af4",
+  "final_gds_sha256": "4ecd91f0acbd8d432f236efae116b87068ea1ceb6a36321083231c6cedc9be52",
+  "collector_sha256": "b8b7edc38777c4493e17b2740347b876e46512d9230e89ec91356aee3fac96e7",
+  "physical_signoff_claimed": false
+}

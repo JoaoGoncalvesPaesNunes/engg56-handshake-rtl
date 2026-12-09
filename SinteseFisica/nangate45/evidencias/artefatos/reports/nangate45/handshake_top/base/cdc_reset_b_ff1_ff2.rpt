@@ -1,0 +1,76 @@
+Startpoint: u_reset_b.reset_ff1$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: u_reset_b.reset_ff2$_DFF_PP1_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: CLK_B
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_B (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_B (in)
+   0.035624    0.035624 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.050210    0.085834 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.042640    0.128473 ^ clkbuf_leaf_38_CLK_B/Z (CLKBUF_X3)
+   0.000518    0.128991 ^ u_reset_b.reset_ff1$_DFF_PP1_/CK (DFFS_X1)
+   0.085374    0.214365 v u_reset_b.reset_ff1$_DFF_PP1_/Q (DFFS_X1)
+   0.000014    0.214379 v u_reset_b.reset_ff2$_DFF_PP1_/D (DFFS_X1)
+               0.214379   data arrival time
+
+   0.000000    0.000000   clock CLK_B (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_B (in)
+   0.035624    0.035624 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.050210    0.085834 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.042640    0.128473 ^ clkbuf_leaf_38_CLK_B/Z (CLKBUF_X3)
+   0.000551    0.129024 ^ u_reset_b.reset_ff2$_DFF_PP1_/CK (DFFS_X1)
+   0.050000    0.179024   clock uncertainty
+   0.000000    0.179024   clock reconvergence pessimism
+   0.005048    0.184072   library hold time
+               0.184072   data required time
+-----------------------------------------------------------------
+               0.184072   data required time
+              -0.214379   data arrival time
+-----------------------------------------------------------------
+               0.030306   slack (MET)
+
+
+Startpoint: u_reset_b.reset_ff1$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_B)
+Endpoint: u_reset_b.reset_ff2$_DFF_PP1_
+          (rising edge-triggered flip-flop clocked by CLK_B)
+Path Group: CLK_B
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_B (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_B (in)
+   0.035624    0.035624 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.050210    0.085834 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.042640    0.128473 ^ clkbuf_leaf_38_CLK_B/Z (CLKBUF_X3)
+   0.000518    0.128991 ^ u_reset_b.reset_ff1$_DFF_PP1_/CK (DFFS_X1)
+   0.091747    0.220738 ^ u_reset_b.reset_ff1$_DFF_PP1_/Q (DFFS_X1)
+   0.000015    0.220753 ^ u_reset_b.reset_ff2$_DFF_PP1_/D (DFFS_X1)
+               0.220753   data arrival time
+
+  30.000000   30.000000   clock CLK_B (rise edge)
+   0.000000   30.000000   clock source latency
+   0.000000   30.000000 ^ CLK_B (in)
+   0.035623   30.035624 ^ clkbuf_0_CLK_B/Z (CLKBUF_X3)
+   0.050211   30.085833 ^ clkbuf_2_0__f_CLK_B/Z (CLKBUF_X3)
+   0.042640   30.128473 ^ clkbuf_leaf_38_CLK_B/Z (CLKBUF_X3)
+   0.000551   30.129025 ^ u_reset_b.reset_ff2$_DFF_PP1_/CK (DFFS_X1)
+  -0.100000   30.029026   clock uncertainty
+   0.000000   30.029026   clock reconvergence pessimism
+  -0.028932   30.000092   library setup time
+              30.000092   data required time
+-----------------------------------------------------------------
+              30.000092   data required time
+              -0.220753   data arrival time
+-----------------------------------------------------------------
+              29.779339   slack (MET)
+
+
