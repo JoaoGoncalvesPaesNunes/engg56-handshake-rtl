@@ -445,25 +445,24 @@ module tb_receiver;
     $dumpfile(vcd_path);
     $dumpvars(0,tb_receiver);
     check(seed>=0,"SEED deve ser não negativa");
-    case (case_name)
-      "reset_initial", "receive_consecutive", "req_held_high", "backpressure_varied",
-      "rx_done_sticky", "out_done_sticky", "reject_extra_req",
-      "reset_during_handshake", "reset_during_output", "restart_after_reset": begin end
-      default: fail("CASE desconhecido");
-    endcase
+    // Icarus/vvp 12.0: usar comparações de string como nos demais TBs;
+    // case com seletor string pode abortar o runtime antes do primeiro ciclo.
+    if (!(case_name=="reset_initial" || case_name=="receive_consecutive" ||
+          case_name=="req_held_high" || case_name=="backpressure_varied" ||
+          case_name=="rx_done_sticky" || case_name=="out_done_sticky" ||
+          case_name=="reject_extra_req" || case_name=="reset_during_handshake" ||
+          case_name=="reset_during_output" || case_name=="restart_after_reset"))
+      fail("CASE desconhecido");
     pulse_reset(-1);
-    case (case_name)
-      "reset_initial": begin
+    if (case_name=="reset_initial") begin
         repeat (5) @(negedge CLK_B);
         check(dut.state===3'd0 && ACK===0 && RX_DONE===0 && OUT_VALID===0,"Receiver não aguardou requisição após reset");
         complete_block(0);
-      end
-      "receive_consecutive": complete_block(0);
-      "req_held_high": begin
+    end else if (case_name=="receive_consecutive") complete_block(0);
+    else if (case_name=="req_held_high") begin
         complete_block(12);
         check(req_high_hold_checks>=128,"REQ prolongado não foi realmente exercitado");
-      end
-      "backpressure_varied": begin
+    end else if (case_name=="backpressure_varied") begin
         ready_enable=0;
         send_block(0);
         wait (OUT_VALID===1);
@@ -472,8 +471,7 @@ module tb_receiver;
         ready_mode=1; ready_enable=1;
         finish_output();
         check(stall_checks>=40 && ready_transitions>1,"Backpressure variado não foi exercitado");
-      end
-      "rx_done_sticky": begin
+    end else if (case_name=="rx_done_sticky") begin
         ready_enable=0;
         send_block(0);
         wait (OUT_VALID===1);
@@ -481,13 +479,11 @@ module tb_receiver;
         check(RX_DONE===1 && OUT_DONE===0 && delivered==0,"RX_DONE não persistiu enquanto a saída estava bloqueada");
         ready_enable=1;
         finish_output();
-      end
-      "out_done_sticky": begin
+    end else if (case_name=="out_done_sticky") begin
         complete_block(0);
         repeat (48) @(negedge CLK_B);
         check(OUT_DONE===1 && RX_DONE===1 && OUT_VALID===0 && delivered==16,"OUT_DONE não persistiu no estado terminal");
-      end
-      "reject_extra_req": begin
+    end else if (case_name=="reject_extra_req") begin
         ready_enable=0;
         send_block(0);
         wait (OUT_VALID===1);
@@ -496,17 +492,15 @@ module tb_receiver;
         finish_output();
         attempt_extra_request(2);
         check(extra_req_attempts==2,"Extras não foram tentadas durante saída e após R_DONE");
-      end
-      "reset_during_handshake": test_handshake_resets();
-      "reset_during_output": test_output_resets();
-      "restart_after_reset": begin
+    end else if (case_name=="reset_during_handshake") test_handshake_resets();
+    else if (case_name=="reset_during_output") test_output_resets();
+    else if (case_name=="restart_after_reset") begin
         complete_block(0);
         check(completed_transactions==1,"Primeiro bloco não foi concluído antes do novo reset");
         clean_reset();
         complete_block(0);
         check(completed_transactions==2,"Reinício não produziu duas transações completas");
-      end
-    endcase
+    end
     check(received==16 && delivered==16 && completed_transactions>=1,"CASE terminou sem uma transação completa final");
     check(states_visited==63,"Nem todos os seis estados reais do Receiver foram visitados");
     check(checks>0 && reset_async_checks>0,"Checagens/reset não foram exercitados");
