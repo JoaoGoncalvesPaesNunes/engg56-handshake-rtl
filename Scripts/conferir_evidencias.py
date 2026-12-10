@@ -31,7 +31,11 @@ def main():
     sources = read(RUN / 'fontes_antes.json')
     require(sources == read(RUN / 'fontes_depois.json'), 'Fontes mudaram durante a execução')
     for name, record in sources.items():
-        require(sha(ROOT / 'SystemVerilog' / name) == record['sha256'], 'Hash alterado: ' + name)
+        # O TB evolui nesta branch; a referencia de 2026-12-08 continua auditada
+        # contra seus bytes originais, sem alterar hashes ou resultados antigos.
+        source = (ROOT / 'Documentacao/Referencias/BaselineEtapa2' / name
+                  if name == 'tb_handshake.sv' else ROOT / 'SystemVerilog' / name)
+        require(sha(source) == record['sha256'], 'Hash alterado na referencia: ' + name)
     require((RUN / 'compile.stderr.log').stat().st_size == 0, 'Compilação possui stderr')
     for row in summary['results']:
         folder = RUN / row['label']
@@ -42,7 +46,8 @@ def main():
         messages = [line[10:] for line in (folder / 'simulation.stdout.log').read_text().splitlines() if line.startswith('TB_RESULT ')]
         require(bool(messages) and json.loads(messages[-1]) == row['metrics'], 'Log e métricas divergentes')
         require(all(row['metrics'][k] == 16 for k in ['accepted', 'captured', 'delivered', 'req_rises', 'ack_rises', 'handshake_cycles', 'sender_completed']), 'Contagens finais incorretas')
-    print('PASS: 6 fontes idênticos aos simulados; 60 resultados e hashes VCD conferidos; 18 cenários; 0 falhas/omissões.')
+    print('PASS: 5 RTL atuais e TB historico identicos aos simulados; 60 resultados e hashes VCD conferidos; 18 cenarios; 0 falhas/omissoes.')
+    print('O TB de integracao atual foi ampliado; seus resultados novos sao auditados separadamente.')
     print('Esta é uma conferência de evidências preservadas, sem nova simulação ou análise física.')
 
 
