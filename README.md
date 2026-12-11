@@ -6,6 +6,8 @@ O RTL transfere um bloco de **16 palavras de 16 bits** entre Sender/CLK_A e Rece
 
 **Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 cenários distintos, seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches; a implementação física e a síntese tecnológica detalhada ficam para as próximas etapas.
 
+**Verificação ampliada aprovada na VM:** 120 execuções, zero falhas, seeds 1/7/42 e 654.596 checagens procedurais. Sender: 9 cenários/27 execuções; Receiver: 10/30; integração: 19/63. Os 60 PASS históricos permanecem preservados e separados. Veja [metodologia e resultados](Documentacao/VERIFICACAO_FUNCIONAL.md) e a [matriz rastreável](Documentacao/Verificacao/unit_20261210_01/MATRIZ_TESTES.md).
+
 ## Obter o projeto
 
 ```bash
@@ -30,6 +32,20 @@ make -f Makefile.simulation regression RUN_ID=regressao_local_01 SEEDS=1,7,42
 
 Use sempre um RUN_ID novo: o runner recusa sobrescrever resultados. `run` é alias de `sim`; `wave` abre a GUI explicitamente. Os novos resultados ficam em `Simulacao/<RUN_ID>` e são ignorados pelo Git. Não há alvo `clean` destrutivo.
 
+Para os três níveis de verificação, sem abrir interfaces gráficas:
+
+```bash
+make -f Makefile.simulation test_sender RUN_ID=sender_local_01 SEEDS=1,7,42
+make -f Makefile.simulation test_receiver RUN_ID=receiver_local_01 SEEDS=1,7,42
+make -f Makefile.simulation test_integration RUN_ID=integracao_local_01 SEEDS=1,7,42
+make -f Makefile.simulation test_all RUN_ID=consolidada_local_01 SEEDS=1,7,42
+python3 Scripts/conferir_verificacao.py --run-id consolidada_local_01
+```
+
+As saídas ficam separadas em `Simulacao/Sender`, `Receiver`, `Integracao` e `Regressoes`. `test_all` produz resumo JSON e CSV; o conferidor valida fontes/logs/VCDs e gera a matriz rastreável. `TEST_CASE=nome` seleciona um cenário da suíte independente; `CASE` continua sendo a seleção dos comandos antigos. Os alvos `wave_sender`, `wave_receiver` e `wave_integration` abrem a onda aprovada mais recente, ou a execução indicada por `RUN_ID`.
+
+As evidências completas da ampliação estão nas quatro subpastas `unit_20261210_01`. Para auditá-las sem simular novamente, execute `python3 Scripts/conferir_verificacao.py --run-id unit_20261210_01 --output-dir /tmp/auditoria_NOVO_ID`. O diretório de saída deve ser novo. A matriz já publicada pode ser lida diretamente, sem gerar outra cópia.
+
 Para conferir os arquivos já publicados, sem simular novamente:
 
 ```bash
@@ -50,7 +66,9 @@ Cada cenário tem VCD, configuração GTKWave, logs, comando e resultado JSON pr
 
 ## Organização e documentação
 
-- `SystemVerilog/`: cinco módulos RTL e testbench autochecável.
+- `SystemVerilog/`: cinco módulos RTL e o testbench de integração no caminho histórico.
+- `SystemVerilog/Testbenches/`: `tb_sender.sv` e `tb_receiver.sv`, sem inclusão nas fontes de síntese.
+- `Configuracoes/GTKWave/`: sinais agrupados para as três verificações.
 - `Scripts/`: runner portátil e conferência das evidências.
 - `Documentacao/`: [arquitetura](Documentacao/ARQUITETURA.md), [interfaces](Documentacao/INTERFACES.md), FSMs, [reset e CDC](Documentacao/RESET_E_CDC.md), decisões e [matriz de requisitos](Documentacao/MATRIZ_REQUISITOS.md).
 - `Documentacao/Diagramas/`: cinco diagramas Mermaid editáveis.
@@ -64,7 +82,7 @@ O [relatório de testes](Documentacao/RESULTADOS_TESTES.md) documenta 395.201 ve
 
 Esta cópia mantém os fontes, as evidências finais e a documentação própria da Etapa 2. A entrega original completa foi preservada separadamente. O histórico anterior de 61 execuções e os logs de integração do Windows citados nos documentos pertencem à entrega original e não são republicados aqui. Os caminhos Linux presentes nos logs são registros do ambiente em que a execução ocorreu; o runner entregue resolve os caminhos relativamente ao checkout atual.
 
-Os PDFs e apresentações originais do professor, a VM, executáveis compilados, credenciais e configurações locais do Windows não integram o repositório. Veja [referências da disciplina](Documentacao/Referencias/README.md). Os bytes dos RTL/TB foram preservados; a documentação recebeu ajustes de links e instruções para o GitHub.
+Os PDFs e apresentações originais do professor, a VM, executáveis compilados, credenciais e configurações locais do Windows não integram o repositório. Veja [referências da disciplina](Documentacao/Referencias/README.md). Os cinco RTL e o TB histórico arquivado foram preservados. O TB de integração atual foi ampliado; suas novas evidências são independentes da referência antiga.
 
 Simulação RTL não comprova ausência física de metastabilidade ou signoff CDC/STA. Os 583 bits sequenciais encontrados pelo Yosys são recursos genéricos, sem área/Fmax mapeados. A implementação física futura está prevista para Nangate45 e Sky130HD.
 
