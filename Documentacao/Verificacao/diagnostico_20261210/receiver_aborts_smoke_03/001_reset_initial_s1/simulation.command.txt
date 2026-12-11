@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03/Simulacao/Receiver/smoke_03/bin/tb_receiver.vvp +CASE=reset_initial +SEED=1 +VCD=waveform.vcd

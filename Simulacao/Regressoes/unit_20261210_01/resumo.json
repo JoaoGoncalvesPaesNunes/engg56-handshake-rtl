@@ -1,0 +1,35 @@
+{
+  "run_id": "unit_20261210_01",
+  "start_utc": "2026-12-10T23:28:39.161955+00:00",
+  "status": "PASS",
+  "benches": {
+    "sender": {
+      "status": "PASS",
+      "passed": 27,
+      "failed": 0,
+      "distinct_scenarios": 9,
+      "executions": 27,
+      "summary": "Simulacao/Sender/unit_20261210_01/resumo.json"
+    },
+    "receiver": {
+      "status": "PASS",
+      "passed": 30,
+      "failed": 0,
+      "distinct_scenarios": 10,
+      "executions": 30,
+      "summary": "Simulacao/Receiver/unit_20261210_01/resumo.json"
+    },
+    "integration": {
+      "status": "PASS",
+      "passed": 63,
+      "failed": 0,
+      "distinct_scenarios": 19,
+      "executions": 63,
+      "summary": "Simulacao/Integracao/unit_20261210_01/resumo.json"
+    }
+  },
+  "passed": 120,
+  "failed": 0,
+  "automatic_checks": 654596,
+  "end_utc": "2026-12-10T23:29:07.409535+00:00"
+}

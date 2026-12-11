@@ -1,0 +1,10 @@
+{
+  "label": "26_compatibilidade_regression_legado",
+  "vm": "ASIC_ETAPA1",
+  "started_utc": "2026-12-11T11:17:00.110127+00:00",
+  "finished_utc": "2026-12-11T11:17:13.739189+00:00",
+  "vboxmanage_exit": 0,
+  "output_lines": 66,
+  "credential_transport": "stdin pipe only; no password in argv/job/log files",
+  "log": "C:\\PCID\\ETAPA_4_PESSOA_A\\LOGS\\EXECUCOES\\26_compatibilidade_regression_legado\\stdout_stderr.log"
+}

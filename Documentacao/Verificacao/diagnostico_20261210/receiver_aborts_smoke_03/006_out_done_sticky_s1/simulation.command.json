@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03/Simulacao/Receiver/smoke_03/bin/tb_receiver.vvp",
+    "+CASE=out_done_sticky",
+    "+SEED=1",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03/Simulacao/Receiver/smoke_03/006_out_done_sticky_s1",
+  "utc": "2026-12-10T23:25:57.901298+00:00"
+}

@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "purpose": "Controles negativos; nao sao falhas do RTL original nem execucoes da regressao final",
+  "original_sources_preserved": true,
+  "original_sha256": {
+    "sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402"
+  },
+  "results": [
+    {
+      "bench": "sender",
+      "injection": "DATA_LINK <= storage[transfer_count[3:0]] ^ 16'h0001;",
+      "original_rtl_sha256": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+      "mutant_sha256": "61b816333a94c1a134421c06c3e6fcb1c688627c3a93952929430e36b3d99799",
+      "compile": {
+        "start_utc": "2026-12-11T11:04:49.676600+00:00",
+        "end_utc": "2026-12-11T11:04:49.801666+00:00",
+        "exit_code": 0,
+        "timeout": false
+      },
+      "execution": {
+        "start_utc": "2026-12-11T11:04:49.806939+00:00",
+        "end_utc": "2026-12-11T11:04:49.845631+00:00",
+        "exit_code": 1,
+        "timeout": false
+      },
+      "expected": "FAIL do testbench e exit 1 por erro de dados injetado",
+      "metrics": {
+        "case": "capture_consecutive",
+        "seed": 1,
+        "status": "FAIL",
+        "accepted": 16,
+        "transferred": 0,
+        "checks": 152,
+        "completed_transactions": 0,
+        "states_visited": 7
+      },
+      "checker_detected_injection": true,
+      "status": "PASS"
+    },
+    {
+      "bench": "receiver",
+      "injection": "DATA_OUT <= storage[0] ^ 16'h0001;",
+      "original_rtl_sha256": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+      "mutant_sha256": "dbccaea7bfd80a1e54ef1a057f7e4d9380f7aab0e5dcdd11caf2b1220e48e7f9",
+      "compile": {
+        "start_utc": "2026-12-11T11:04:49.869567+00:00",
+        "end_utc": "2026-12-11T11:04:49.940512+00:00",
+        "exit_code": 0,
+        "timeout": false
+      },
+      "execution": {
+        "start_utc": "2026-12-11T11:04:49.945539+00:00",
+        "end_utc": "2026-12-11T11:04:50.121167+00:00",
+        "exit_code": 1,
+        "timeout": false
+      },
+      "expected": "FAIL do testbench e exit 1 por erro de dados injetado",
+      "metrics": {
+        "case": "receive_consecutive",
+        "seed": 1,
+        "status": "FAIL",
+        "received": 16,
+        "delivered": 0,
+        "completed_transactions": 0,
+        "checks": 1358,
+        "states_visited": 31,
+        "stall_checks": 0,
+        "resets": 1,
+        "transitions": 48,
+        "handshake_reset_phases": 0,
+        "output_reset_positions": 0,
+        "req_high_hold_checks": 0,
+        "extra_req_attempts": 0,
+        "req_rises": 16,
+        "handshake_cycles": 16,
+        "total_received": 16,
+        "total_delivered": 0,
+        "reset_async_checks": 1,
+        "ready_transitions": 1
+      },
+      "checker_detected_injection": true,
+      "status": "PASS"
+    }
+  ]
+}

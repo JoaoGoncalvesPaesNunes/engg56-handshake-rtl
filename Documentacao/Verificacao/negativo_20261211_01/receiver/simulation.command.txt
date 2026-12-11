@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/ControlesNegativos/negativo_20261211_01/receiver/controle.vvp +CASE=receive_consecutive +SEED=1 +VCD=waveform.vcd

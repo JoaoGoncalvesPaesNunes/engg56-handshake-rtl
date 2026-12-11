@@ -1,0 +1,8 @@
+VCD=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/004_backpressure_varied_s1/waveform.vcd
+GTKW=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/004_backpressure_varied_s1/waveform.gtkw
+OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/receiver_03
+RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.NWTSOJ
+BACKEND=wayland
+PS_REQUIRED=1
+PNG_OPTIONAL=1
+VISUAL_INSPECTION_REQUIRED=1

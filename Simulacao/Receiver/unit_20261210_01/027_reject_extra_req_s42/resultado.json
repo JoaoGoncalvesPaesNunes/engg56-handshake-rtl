@@ -1,0 +1,40 @@
+{
+  "bench": "receiver",
+  "label": "027_reject_extra_req_s42",
+  "case": "reject_extra_req",
+  "seed": 42,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:49.937925+00:00",
+    "end_utc": "2026-12-10T23:28:50.008391+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "reject_extra_req",
+    "seed": 42,
+    "status": "PASS",
+    "received": 16,
+    "delivered": 16,
+    "completed_transactions": 1,
+    "checks": 2630,
+    "states_visited": 63,
+    "stall_checks": 10,
+    "resets": 1,
+    "transitions": 50,
+    "handshake_reset_phases": 0,
+    "output_reset_positions": 0,
+    "req_high_hold_checks": 0,
+    "extra_req_attempts": 2,
+    "req_rises": 16,
+    "handshake_cycles": 16,
+    "total_received": 16,
+    "total_delivered": 16,
+    "reset_async_checks": 1,
+    "ready_transitions": 1
+  },
+  "vcd": "027_reject_extra_req_s42/waveform.vcd",
+  "gtkw": "027_reject_extra_req_s42/waveform.gtkw",
+  "vcd_bytes": 20431,
+  "vcd_sha256": "8a7395ab806b3654a142d30b6d26faf4e9104664a76f711e1ba070a5d74e9fc1"
+}

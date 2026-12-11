@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/bin/tb_sender.vvp",
+    "+CASE=hold_ack_high",
+    "+SEED=7",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/015_hold_ack_high_s7",
+  "utc": "2026-12-10T23:28:42.063110+00:00"
+}

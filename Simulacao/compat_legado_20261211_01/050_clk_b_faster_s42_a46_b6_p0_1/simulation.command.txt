@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/compat_legado_20261211_01/bin/simulacao.vvp +CASE=clk_b_faster +SEED=42 +VCD=waveform.vcd +A_HALF=23 +B_HALF=3 +PHASE_A=0 +PHASE_B=1

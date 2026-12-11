@@ -1,0 +1,6 @@
+{
+  "label": "20_controles_negativos_verificacao",
+  "timeout_ms": 120000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "command": "set -e\npython3 Scripts/validar_controles_negativos.py --output-dir Simulacao/ControlesNegativos/negativo_20261211_01\n"
+}

@@ -1,0 +1,570 @@
+$date
+	Fri Dec 11 08:04:49 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_sender $end
+$var wire 1 ! REQ $end
+$var wire 1 " IN_READY $end
+$var wire 16 # DATA_LINK [15:0] $end
+$var parameter 36 $ REQUIRED_TRANSITIONS $end
+$var parameter 32 % S_ASSERT_REQ $end
+$var parameter 32 & S_CAPTURE $end
+$var parameter 32 ' S_DONE $end
+$var parameter 32 ( S_LOAD $end
+$var parameter 32 ) S_WAIT_ACK_HIGH $end
+$var parameter 32 * S_WAIT_ACK_LOW $end
+$var reg 1 + ACK_SYNC $end
+$var reg 1 , CLK_A $end
+$var reg 16 - DATA_IN [15:0] $end
+$var reg 1 . IN_VALID $end
+$var reg 1 / RESET_A $end
+$var reg 32 0 input_rng [31:0] $end
+$var reg 16 1 locked_data [15:0] $end
+$var reg 36 2 transitions_visited [35:0] $end
+$var integer 32 3 accepted [31:0] $end
+$var integer 32 4 ack_count [31:0] $end
+$var integer 32 5 ack_high_delay_seen [31:0] $end
+$var integer 32 6 ack_low_delay_seen [31:0] $end
+$var integer 32 7 ack_model_state [31:0] $end
+$var integer 32 8 ack_model_wait [31:0] $end
+$var reg 1 9 bus_locked $end
+$var integer 32 : checks [31:0] $end
+$var integer 32 ; clock_edges [31:0] $end
+$var integer 32 < completed_transactions [31:0] $end
+$var reg 1 = configured $end
+$var integer 32 > epoch [31:0] $end
+$var reg 1 ? epoch_complete_counted $end
+$var integer 32 @ from_state [31:0] $end
+$var integer 32 A input_gap_cycles [31:0] $end
+$var integer 32 B k [31:0] $end
+$var integer 32 C launch_edge [31:0] $end
+$var integer 32 D model_request_index [31:0] $end
+$var integer 32 E protocol_phase [31:0] $end
+$var integer 32 F rejected_offers [31:0] $end
+$var integer 32 G request_count [31:0] $end
+$var integer 32 H reset_phase [31:0] $end
+$var integer 32 I reset_transfer_phase_mask [31:0] $end
+$var integer 32 J reset_transfer_phases [31:0] $end
+$var integer 32 K resets [31:0] $end
+$var integer 32 L seed [31:0] $end
+$var integer 32 M selected_high_delay [31:0] $end
+$var integer 32 N selected_low_delay [31:0] $end
+$var integer 32 O stability_checks [31:0] $end
+$var integer 32 P states_visited [31:0] $end
+$var integer 32 Q to_state [31:0] $end
+$var integer 32 R total_accepted [31:0] $end
+$var integer 32 S total_transferred [31:0] $end
+$var integer 32 T transferred [31:0] $end
+$var integer 32 U wait_ack_high_cycles [31:0] $end
+$var integer 32 V wait_ack_low_cycles [31:0] $end
+$scope function pattern $end
+$upscope $end
+$scope function rng_next $end
+$upscope $end
+$scope function state_name $end
+$upscope $end
+$scope module dut $end
+$var wire 1 + ACK_SYNC $end
+$var wire 1 , CLK_A $end
+$var wire 16 W DATA_IN [15:0] $end
+$var wire 1 . IN_VALID $end
+$var wire 1 / RESET_A $end
+$var reg 16 X DATA_LINK [15:0] $end
+$var reg 1 " IN_READY $end
+$var reg 1 ! REQ $end
+$var reg 5 Y capture_count [4:0] $end
+$var reg 3 Z next_state [2:0] $end
+$var reg 3 [ state [2:0] $end
+$var reg 5 \ transfer_count [4:0] $end
+$upscope $end
+$scope begin monitor_sender $end
+$var reg 1 ] old_ack $end
+$var reg 16 ^ old_input [15:0] $end
+$var reg 1 _ old_ready $end
+$var reg 1 ` old_valid $end
+$var integer 32 a expected_state [31:0] $end
+$var integer 32 b new_state [31:0] $end
+$var integer 32 c old_capture [31:0] $end
+$var integer 32 d old_state [31:0] $end
+$var integer 32 e old_transfer [31:0] $end
+$upscope $end
+$scope begin test_sequence $end
+$upscope $end
+$scope task check $end
+$upscope $end
+$scope task fail $end
+$upscope $end
+$scope task finish_transaction $end
+$upscope $end
+$scope task full_transaction $end
+$upscope $end
+$scope task offer_extras $end
+$upscope $end
+$scope task reset_epoch $end
+$upscope $end
+$scope task send_words $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 *
+b11 )
+b1 (
+b101 '
+b0 &
+b10 %
+b100010010000001000000100000010 $
+$end
+#0
+$dumpvars
+bx e
+bx d
+bx c
+bx b
+bx a
+x`
+x_
+bx ^
+x]
+bx \
+bx [
+b101 Z
+bx Y
+bx X
+b0 W
+b0 V
+b0 U
+b0 T
+b0 S
+b0 R
+bx Q
+b0 P
+b0 O
+b1 N
+b1 M
+b1 L
+b0 K
+b0 J
+b0 I
+bx H
+b0 G
+b0 F
+b0 E
+b0 D
+b11111111111111111111111111111111 C
+b100100 B
+b0 A
+bx @
+0?
+b0 >
+1=
+b0 <
+b0 ;
+b0 :
+09
+b0 8
+b0 7
+b0 6
+b0 5
+b0 4
+b0 3
+b0 2
+b0 1
+b10011010101111001101111011110 0
+0/
+0.
+b0 -
+0,
+0+
+bx #
+0"
+x!
+$end
+#123
+b0 #
+b0 X
+0!
+b0 \
+b0 Y
+b0 [
+b0 Z
+b1 >
+b1 K
+1/
+#133
+b11 :
+#10000
+b0 ^
+0]
+0_
+0`
+b0 e
+b0 c
+b0 d
+b1 ;
+1,
+#20000
+0,
+#30000
+b10 ;
+1,
+#40000
+0,
+#50000
+b11 ;
+1,
+#60000
+0,
+#60001
+1"
+0/
+#70000
+b0 a
+b1 A
+b101 :
+1_
+b100 ;
+1,
+#70001
+b1 2
+b1 P
+b1001 :
+b0 b
+#80000
+0,
+#80001
+b1010 :
+#90000
+b10 A
+b1100 :
+b101 ;
+1,
+#90001
+b10000 :
+#100000
+0,
+#100001
+1"
+b1101011010 -
+b1101011010 W
+1.
+b11100101101010010101001011001000 0
+#110000
+1"
+b1 Y
+b1 R
+b1 3
+b10011 :
+b1101011010 ^
+1`
+b110 ;
+1,
+#110001
+b11000 :
+#120000
+0,
+#120001
+b1111110010100101 -
+b1111110010100101 W
+b110001111101101001001100110000 0
+#130000
+1"
+b10 Y
+b10 R
+b10 3
+b11011 :
+b1111110010100101 ^
+b1 c
+b111 ;
+1,
+#130001
+b100000 :
+#140000
+0,
+#140001
+b1000001101011010 -
+b1000001101011010 W
+b10010001100011001011110111111000 0
+#150000
+1"
+b11 Y
+b11 R
+b11 3
+b100011 :
+b1000001101011010 ^
+b10 c
+b1000 ;
+1,
+#150001
+b101000 :
+#160000
+0,
+#160001
+b1101011011 -
+b1101011011 W
+b11000000010001000110001011000001 0
+#170000
+1"
+b100 Y
+b100 R
+b100 3
+b101011 :
+b1101011011 ^
+b11 c
+b1001 ;
+1,
+#170001
+b110000 :
+#180000
+0,
+#180001
+b1010011000000000 -
+b1010011000000000 W
+b11001111100100001111110100101111 0
+#190000
+1"
+b101 Y
+b101 R
+b101 3
+b110011 :
+b1010011000000000 ^
+b100 c
+b1010 ;
+1,
+#190001
+b111000 :
+#200000
+0,
+#200001
+b101100111111111 -
+b101100111111111 W
+b11010110100110111101001110010101 0
+#210000
+1"
+b110 Y
+b110 R
+b110 3
+b111011 :
+b101100111111111 ^
+b101 c
+b1011 ;
+1,
+#210001
+b1000000 :
+#220000
+0,
+#220001
+b1000101101110 -
+b1000101101110 W
+b110001110011011001100111000001 0
+#230000
+1"
+b111 Y
+b111 R
+b111 3
+b1000011 :
+b1000101101110 ^
+b110 c
+b1100 ;
+1,
+#230001
+b1001000 :
+#240000
+0,
+#240001
+b1111110110000110 -
+b1111110110000110 W
+b11011100010010101110111111011011 0
+#250000
+1"
+b1000 Y
+b1000 R
+b1000 3
+b1001011 :
+b1111110110000110 ^
+b111 c
+b1101 ;
+1,
+#250001
+b1010000 :
+#260000
+0,
+#260001
+b1110100101 -
+b1110100101 W
+b10110111100010000010111101100011 0
+#270000
+1"
+b1001 Y
+b1001 R
+b1001 3
+b1010011 :
+b1110100101 ^
+b1000 c
+b1110 ;
+1,
+#270001
+b1011000 :
+#280000
+0,
+#280001
+b1111110001011010 -
+b1111110001011010 W
+b11111110111001101101110001110001 0
+#290000
+1"
+b1010 Y
+b1010 R
+b1010 3
+b1011011 :
+b1111110001011010 ^
+b1001 c
+b1111 ;
+1,
+#290001
+b1100000 :
+#300000
+0,
+#300001
+b101011000001111 -
+b101011000001111 W
+b10001000011101010011011001100101 0
+#310000
+1"
+b1011 Y
+b1011 R
+b1011 3
+b1100011 :
+b101011000001111 ^
+b1010 c
+b10000 ;
+1,
+#310001
+b1101000 :
+#320000
+0,
+#320001
+b1010100111110000 -
+b1010100111110000 W
+b11111001100010011010011000011001 0
+#330000
+1"
+b1100 Y
+b1100 R
+b1100 3
+b1101011 :
+b1010100111110000 ^
+b1011 c
+b10001 ;
+1,
+#330001
+b1110000 :
+#340000
+0,
+#340001
+b111110010100101 -
+b111110010100101 W
+b1100100000101101111011100111100 0
+#350000
+1"
+b1101 Y
+b1101 R
+b1101 3
+b1110011 :
+b111110010100101 ^
+b1100 c
+b10010 ;
+1,
+#350001
+b1111000 :
+#360000
+0,
+#360001
+b1000001101011011 -
+b1000001101011011 W
+b11100100110101000110001011000100 0
+#370000
+1"
+b1110 Y
+b1110 R
+b1110 3
+b1111011 :
+b1000001101011011 ^
+b1101 c
+b10011 ;
+1,
+#370001
+b10000000 :
+#380000
+0,
+#380001
+b110001010101 -
+b110001010101 W
+b1111001000101100000011011000010 0
+#390000
+b1 Z
+1"
+b1111 Y
+b1111 R
+b1111 3
+b10000011 :
+b110001010101 ^
+b1110 c
+b10100 ;
+1,
+#390001
+b10001000 :
+#400000
+0,
+#400001
+b1111001110101010 -
+b1111001110101010 W
+b10000000000011010101111010000101 0
+#410000
+b10 Z
+0"
+b10000 Y
+b1 [
+b1 a
+b10000 R
+b10000 3
+b10001011 :
+b1111001110101010 ^
+b1111 c
+b10101 ;
+1,
+#410001
+b11 2
+b11 P
+b10010001 :
+b1 b
+#420000
+0,
+#420001
+b10 Z
+0.
+#430000
+b11 Z
+b1101011011 #
+b1101011011 X
+b10 [
+b10 a
+b10010011 :
+0_
+0`
+b10000 c
+b1 d
+b10110 ;
+1,
+#430001
+b10110 C
+b100000011 2
+b111 P
+b10011000 :
+b10 b

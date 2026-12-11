@@ -1,0 +1,157 @@
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gtk.vfs.Daemon' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gtk.vfs.Daemon'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.Shell.Screencast' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.6' (uid=1000 pid=37748 comm="/usr/libexec/gnome-shell-calendar-server" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.OnlineAccounts' requested by ':1.7' (uid=1000 pid=37760 comm="/usr/libexec/evolution-source-registry" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gnome.evolution.dataserver.Sources5'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.Shell.Notifications' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.evolution.dataserver.Calendar8' requested by ':1.6' (uid=1000 pid=37748 comm="/usr/libexec/gnome-shell-calendar-server" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gnome.Shell.CalendarServer'
+goa-daemon-Message: 08:13:55.065: goa-daemon version 3.50.4 starting
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.Identity' requested by ':1.11' (uid=1000 pid=37775 comm="/usr/libexec/goa-daemon" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gnome.evolution.dataserver.Calendar8'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gnome.evolution.dataserver.AddressBook10' requested by ':1.10' (uid=1000 pid=37785 comm="/usr/libexec/evolution-calendar-factory" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gnome.Shell.Notifications'
+
+(org.gnome.Shell.Screencast:37735): Gtk-WARNING **: 08:13:55.183: Failed to open display
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.gnome.Shell.Screencast' failed: Process org.gnome.Shell.Screencast exited with status 1
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gnome.evolution.dataserver.AddressBook10'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.portal.IBus' requested by ':1.15' (uid=1000 pid=37781 comm="ibus-daemon --panel disable" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.freedesktop.portal.IBus'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.19' (uid=1000 pid=37849 comm="/usr/libexec/ibus-extension-gtk3" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.portal.Documents' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.freedesktop.portal.Documents'
+Ignoring invalid max threads value 4294967295 > max (100000).
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.796: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.797: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37942): Gtk-WARNING **: 08:13:55.815: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.885: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.886: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37946): Gtk-WARNING **: 08:13:55.912: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.916: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.917: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.917: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37948): Gtk-WARNING **: 08:13:55.938: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.942: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.943: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.944: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37950): Gtk-WARNING **: 08:13:55.964: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.968: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.970: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:55.970: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37953): Gtk-WARNING **: 08:13:56.002: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.007: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.009: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.010: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37955): Gtk-WARNING **: 08:13:56.036: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.043: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.043: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.044: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37957): Gtk-WARNING **: 08:13:56.063: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.071: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.071: No skeleton to export
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37959): Gtk-WARNING **: 08:13:56.093: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37961): Gtk-WARNING **: 08:13:56.117: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.121: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.123: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.130: Failed connect to PipeWire: Couldn't connect to PipeWire
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.131: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37964): Gtk-WARNING **: 08:13:56.153: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.158: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.160: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.160: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37966): Gtk-WARNING **: 08:13:56.188: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.195: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.197: No skeleton to export
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.198: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.25' (uid=1000 pid=37914 comm="/usr/libexec/xdg-desktop-portal" label="unconfined")
+
+(xdg-desktop-portal-gtk:37968): Gtk-WARNING **: 08:13:56.218: cannot open display: 
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.222: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+
+(/usr/libexec/xdg-desktop-portal:37914): xdg-desktop-portal-WARNING **: 08:13:56.223: No skeleton to export
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.freedesktop.portal.Desktop'
+dbus-daemon[37684]: [session uid=1000 pid=37684] Activating service name='org.gtk.vfs.Metadata' requested by ':1.0' (uid=1000 pid=37686 comm="gnome-shell --wayland --headless --virtual-monitor" label="unconfined")
+dbus-daemon[37684]: [session uid=1000 pid=37684] Successfully activated service 'org.gtk.vfs.Metadata'
+A connection to the bus can't be made

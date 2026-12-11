@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/compat_legado_20261211_01/bin/simulacao.vvp",
+    "+CASE=ordering_random",
+    "+SEED=7",
+    "+VCD=waveform.vcd",
+    "+A_HALF=9",
+    "+B_HALF=14",
+    "+PHASE_A=1",
+    "+PHASE_B=8"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/compat_legado_20261211_01/038_ordering_random_s7_a18_b28_p1_8",
+  "utc": "2026-12-11T11:17:07.606736+00:00"
+}

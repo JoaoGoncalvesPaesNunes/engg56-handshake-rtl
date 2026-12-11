@@ -1,0 +1,18 @@
+PCID_GTKWAVE_CAPTURA_INICIO
+TCL_VERSION=8.6.14
+DUMP=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/003_nominal_complete_s1_a20_b30_p0_7/waveform.vcd
+DUMP_TYPE=VCD
+NUM_FACS=168
+TOTAL_TRACES=37
+DISPLAYED_SIGNALS=28
+DISPLAYED_SIGNAL_NAMES=tb_handshake.CLK_A tb_handshake.CLK_B tb_handshake.RESET tb_handshake.dut.reset_sender tb_handshake.dut.reset_receiver tb_handshake.IN_VALID tb_handshake.IN_READY tb_handshake.RX_DONE tb_handshake.OUT_DONE tb_handshake.DATA_IN[15:0] tb_handshake.dut.req tb_handshake.dut.req_sync_b tb_handshake.dut.ack tb_handshake.dut.ack_sync_a tb_handshake.dut.u_req_sync.sync_ff1 tb_handshake.dut.u_req_sync.sync_ff2 tb_handshake.dut.u_ack_sync.sync_ff1 tb_handshake.dut.u_ack_sync.sync_ff2 tb_handshake.dut.data_link[15:0] tb_handshake.OUT_VALID tb_handshake.OUT_READY tb_handshake.DATA_OUT[15:0] tb_handshake.dut.u_sender.state[2:0] tb_handshake.dut.u_sender.capture_count[4:0] tb_handshake.dut.u_sender.transfer_count[4:0] tb_handshake.dut.u_receiver.state[2:0] tb_handshake.dut.u_receiver.receive_count[4:0] tb_handshake.dut.u_receiver.output_count[4:0] 
+MIN_TIME=0
+MAX_TIME=6460001
+getFromEntry=0 sec
+getToEntry=6460001 ps
+PCID_GTKWAVE_PS_OK
+PS_BYTES=196765
+PCID_GTKWAVE_PNG_OK
+PNG_BYTES=108163
+PCID_GTKWAVE_OK
+Exiting.
