@@ -8,6 +8,8 @@ PR desta ampliação: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake
 Project existente: https://github.com/users/JoaoGoncalvesPaesNunes/projects/2
 Issue relacionada: #5. Esta ampliação complementa as figuras históricas do
 PR #11, sem duplicar Issues ou modificar a branch de outro integrante.
+Atualização publicada na issue: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/issues/5#issuecomment-7618853863
+Status do cartão #5 no Project: In Review, salvo e verificado em 11/12/2026.
 
 1. RESULTADO PRINCIPAL COMPROVADO
 
