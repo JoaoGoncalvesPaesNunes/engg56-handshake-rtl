@@ -4,7 +4,7 @@ Atualizado em 11/12/2026, no fuso America/Bahia.
 Repositório: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl
 Branch de trabalho: feature/unit-testbenches, criada a partir de main/d730696.
 Checkout no Windows: C:\PCID\GITHUB\engg56-handshake-rtl
-PR desta ampliação: ainda será criado; inserir o link após a publicação.
+PR desta ampliação: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/13
 Project existente: https://github.com/users/JoaoGoncalvesPaesNunes/projects/2
 Issue relacionada: #5. Esta ampliação complementa as figuras históricas do
 PR #11, sem duplicar Issues ou modificar a branch de outro integrante.
@@ -356,7 +356,7 @@ cobertura ou frequência mínima de operação.
 Esta revisão não realizou merge na main, fechamento automático de Issues
 ou alteração de branches dos colegas. Os PRs #9/#10, de implementação
 física, #11, de figuras, e #12, de síntese lógica, mantêm revisão própria.
-A URL do PR desta ampliação deverá ser inserida após sua criação.
+A branch e o PR #13 estão publicados para revisão; nenhum merge foi realizado.
 
 Este resumo cobre a verificação funcional ampliada. Não declara concluídos
 o trabalho inteiro, o relatório final, a integração dos PRs ou a entrega

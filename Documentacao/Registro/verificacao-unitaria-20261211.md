@@ -2,6 +2,8 @@
 
 Branch `feature/unit-testbenches`, base `main/d730696`.
 
+Pull Request: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/13
+
 O projeto tinha apenas o testbench completo. Foram adicionados testes isolados
 de Sender e Receiver e ampliados os monitores do TB integrado, preservando
 todos os cenarios antigos e os cinco RTL. O TB integrado continua em seu
