@@ -1,0 +1,57 @@
+{
+  "rule": "last_key_wins",
+  "final_metrics": {
+    "source": "logs/sky130hd/handshake_top/base/6_report.json",
+    "keys": [
+      {
+        "object_path": "$",
+        "key": "finish__design__instance__count",
+        "occurrences": 2,
+        "values": [
+          9154,
+          9154
+        ],
+        "selected_value": 9154,
+        "rule": "last_key_wins"
+      },
+      {
+        "object_path": "$",
+        "key": "finish__design__instance__area",
+        "occurrences": 2,
+        "values": [
+          74821.8,
+          26635.5
+        ],
+        "selected_value": 26635.5,
+        "rule": "last_key_wins"
+      }
+    ]
+  },
+  "route_metrics": {
+    "source": "logs/sky130hd/handshake_top/base/5_2_route.json",
+    "keys": [
+      {
+        "object_path": "$",
+        "key": "detailedroute__antenna__violating__nets",
+        "occurrences": 2,
+        "values": [
+          0,
+          0
+        ],
+        "selected_value": 0,
+        "rule": "last_key_wins"
+      },
+      {
+        "object_path": "$",
+        "key": "detailedroute__antenna__violating__pins",
+        "occurrences": 2,
+        "values": [
+          0,
+          0
+        ],
+        "selected_value": 0,
+        "rule": "last_key_wins"
+      }
+    ]
+  }
+}

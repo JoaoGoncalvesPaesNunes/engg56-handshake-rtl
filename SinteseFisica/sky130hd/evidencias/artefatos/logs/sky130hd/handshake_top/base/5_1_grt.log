@@ -1,0 +1,341 @@
+OpenROAD 26Q4-518-gbc739caf43 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/4_cts.odb
+read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/4_cts.sdc
+source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     441
+Number of vias:       29
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   handshake_top
+Die area:                 ( 0 0 ) ( 295420 295420 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     2263
+Number of terminals:      43
+Number of snets:          2
+Number of nets:           1277
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 94.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 69448.
+[INFO DRT-0033] mcon shape region query size = 49525.
+[INFO DRT-0033] met1 shape region query size = 15920.
+[INFO DRT-0033] via shape region query size = 5050.
+[INFO DRT-0033] met2 shape region query size = 3049.
+[INFO DRT-0033] via2 shape region query size = 4040.
+[INFO DRT-0033] met3 shape region query size = 3052.
+[INFO DRT-0033] via3 shape region query size = 4040.
+[INFO DRT-0033] met4 shape region query size = 1230.
+[INFO DRT-0033] via4 shape region query size = 200.
+[INFO DRT-0033] met5 shape region query size = 240.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 698 pins.
+[INFO DRT-0081]   Complete 94 unique inst patterns.
+[INFO DRT-0084]   Complete 1022 groups.
+#scanned instances     = 2263
+#unique  instances     = 94
+#stdCellGenAp          = 2894
+#stdCellValidPlanarAp  = 69
+#stdCellValidViaAp     = 1954
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 5012
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:52, elapsed time = 00:00:17, memory = 129.52 (MB), peak = 129.04 (MB)
+Took 17 seconds: pin_access
+global_route -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 14256
+[INFO GRT-0019] Found 66 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 45
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal      26697         20704          22.45%
+met2       Vertical        22962         17673          23.03%
+met3       Horizontal      16984         13332          21.50%
+met4       Vertical        11321          8076          28.66%
+met5       Horizontal       2567          1765          31.24%
+---------------------------------------------------------------
+
+[INFO GRT-0197] Via related to pin nodes: 8626
+[INFO GRT-0198] Via related Steiner nodes: 267
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 10987
+[INFO GRT-0112] Final usage 3D: 41184
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1             20704          3618           17.47%             0 /  0 /  0
+met2             17673          3978           22.51%             0 /  0 /  0
+met3             13332           298            2.24%             0 /  0 /  0
+met4              8076           329            4.07%             0 /  0 /  0
+met5              1765             0            0.00%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total            61550          8223           13.36%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 82944 um
+[INFO GRT-0014] Routed nets: 1269
+[INFO GRT-0303] Global routing runtime = 00:00:00
+estimate_parasitics -global_routing
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |      1330
+       10 |     +0.0% |       0 |       0 |             0 |      1320
+       20 |     +0.0% |       0 |       0 |             0 |      1310
+       30 |     +0.0% |       0 |       0 |             0 |      1300
+       40 |     +0.0% |       0 |       0 |             0 |      1290
+       50 |     +0.0% |       0 |       0 |             0 |      1280
+       60 |     +0.0% |       0 |       0 |             0 |      1270
+       70 |     +0.0% |       0 |       0 |             0 |      1260
+       80 |     +0.0% |       0 |       0 |             0 |      1250
+       90 |     +0.0% |       0 |       0 |             0 |      1240
+      100 |     +0.0% |       0 |       0 |             0 |      1230
+      110 |     +0.0% |       0 |       0 |             0 |      1220
+      120 |     +0.0% |       0 |       0 |             0 |      1210
+      130 |     +0.0% |       0 |       0 |             0 |      1200
+      140 |     +0.0% |       0 |       0 |             0 |      1190
+      150 |     +0.0% |       0 |       0 |             0 |      1180
+      160 |     +0.0% |       0 |       0 |             0 |      1170
+      170 |     +0.0% |       0 |       0 |             0 |      1160
+      180 |     +0.0% |       0 |       0 |             0 |      1150
+      190 |     +0.0% |       0 |       0 |             0 |      1140
+      200 |     +0.0% |       0 |       0 |             0 |      1130
+      210 |     +0.0% |       0 |       0 |             0 |      1120
+      220 |     +0.0% |       0 |       0 |             0 |      1110
+      230 |     +0.0% |       0 |       0 |             0 |      1100
+      240 |     +0.0% |       0 |       0 |             0 |      1090
+      250 |     +0.0% |       0 |       0 |             0 |      1080
+      260 |     +0.0% |       0 |       0 |             0 |      1070
+      270 |     +0.0% |       0 |       0 |             0 |      1060
+      280 |     +0.0% |       0 |       0 |             0 |      1050
+      290 |     +0.0% |       0 |       0 |             0 |      1040
+      300 |     +0.0% |       0 |       0 |             0 |      1030
+      310 |     +0.0% |       0 |       0 |             0 |      1020
+      320 |     +0.0% |       0 |       0 |             0 |      1010
+      330 |     +0.0% |       0 |       0 |             0 |      1000
+      340 |     +0.0% |       0 |       0 |             0 |       990
+      350 |     +0.0% |       0 |       0 |             0 |       980
+      360 |     +0.0% |       0 |       0 |             0 |       970
+      370 |     +0.0% |       0 |       0 |             0 |       960
+      380 |     +0.0% |       0 |       0 |             0 |       950
+      390 |     +0.0% |       0 |       0 |             0 |       940
+      400 |     +0.0% |       0 |       0 |             0 |       930
+      410 |     +0.0% |       0 |       0 |             0 |       920
+      420 |     +0.0% |       0 |       0 |             0 |       910
+      430 |     +0.0% |       0 |       0 |             0 |       900
+      440 |     +0.0% |       0 |       0 |             0 |       890
+      450 |     +0.0% |       0 |       0 |             0 |       880
+      460 |     +0.0% |       0 |       0 |             0 |       870
+[WARNING RSZ-0104] Net _0580_ only has one pin. Check if it is intended to be dangling.
+      470 |     +0.0% |       0 |       0 |             0 |       860
+[WARNING RSZ-0104] Net _0579_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0578_ only has one pin. Check if it is intended to be dangling.
+      480 |     +0.0% |       0 |       0 |             0 |       850
+[WARNING RSZ-0104] Net _0576_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0575_ only has one pin. Check if it is intended to be dangling.
+      490 |     +0.0% |       0 |       0 |             0 |       840
+      500 |     +0.0% |       0 |       0 |             0 |       830
+      510 |     +0.0% |       0 |       0 |             0 |       820
+      520 |     +0.0% |       0 |       0 |             0 |       810
+      530 |     +0.0% |       0 |       0 |             0 |       800
+      540 |     +0.0% |       0 |       0 |             0 |       790
+      550 |     +0.0% |       0 |       0 |             0 |       780
+[WARNING RSZ-0104] Net _0582_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0581_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0577_ only has one pin. Check if it is intended to be dangling.
+      560 |     +0.0% |       0 |       0 |             0 |       770
+      570 |     +0.0% |       0 |       0 |             0 |       760
+      580 |     +0.0% |       0 |       0 |             0 |       750
+      590 |     +0.0% |       0 |       0 |             0 |       740
+      600 |     +0.0% |       0 |       0 |             0 |       730
+      610 |     +0.0% |       0 |       0 |             0 |       720
+      620 |     +0.0% |       0 |       0 |             0 |       710
+      630 |     +0.0% |       0 |       0 |             0 |       700
+      640 |     +0.0% |       0 |       0 |             0 |       690
+      650 |     +0.0% |       0 |       0 |             0 |       680
+      660 |     +0.0% |       0 |       0 |             0 |       670
+      670 |     +0.0% |       0 |       0 |             0 |       660
+      680 |     +0.0% |       0 |       0 |             0 |       650
+      690 |     +0.0% |       0 |       0 |             0 |       640
+      700 |     +0.0% |       0 |       0 |             0 |       630
+      710 |     +0.0% |       0 |       0 |             0 |       620
+      720 |     +0.0% |       0 |       0 |             0 |       610
+      730 |     +0.0% |       0 |       0 |             0 |       600
+      740 |     +0.0% |       0 |       0 |             0 |       590
+      750 |     +0.0% |       0 |       0 |             0 |       580
+      760 |     +0.0% |       0 |       0 |             0 |       570
+      770 |     +0.0% |       0 |       0 |             0 |       560
+      780 |     +0.0% |       0 |       0 |             0 |       550
+      790 |     +0.0% |       0 |       0 |             0 |       540
+      800 |     +0.0% |       0 |       0 |             0 |       530
+      810 |     +0.0% |       0 |       0 |             0 |       520
+      820 |     +0.0% |       0 |       0 |             0 |       510
+      830 |     +0.0% |       0 |       0 |             0 |       500
+      840 |     +0.0% |       0 |       0 |             0 |       490
+      850 |     +0.0% |       0 |       0 |             0 |       480
+      860 |     +0.0% |       0 |       0 |             0 |       470
+      870 |     +0.0% |       0 |       0 |             0 |       460
+      880 |     +0.0% |       0 |       0 |             0 |       450
+      890 |     +0.0% |       0 |       0 |             0 |       440
+      900 |     +0.0% |       0 |       0 |             0 |       430
+      910 |     +0.0% |       0 |       0 |             0 |       420
+      920 |     +0.0% |       0 |       0 |             0 |       410
+      930 |     +0.0% |       0 |       0 |             0 |       400
+      940 |     +0.0% |       0 |       0 |             0 |       390
+      950 |     +0.0% |       0 |       0 |             0 |       380
+      960 |     +0.0% |       0 |       0 |             0 |       370
+      970 |     +0.0% |       0 |       0 |             0 |       360
+      980 |     +0.0% |       0 |       0 |             0 |       350
+      990 |     +0.0% |       0 |       0 |             0 |       340
+     1000 |     +0.0% |       0 |       0 |             0 |       330
+     1010 |     +0.0% |       0 |       0 |             0 |       320
+     1020 |     +0.0% |       0 |       0 |             0 |       310
+     1030 |     +0.0% |       0 |       0 |             0 |       300
+     1040 |     +0.0% |       0 |       0 |             0 |       290
+     1050 |     +0.0% |       0 |       0 |             0 |       280
+     1060 |     +0.0% |       0 |       0 |             0 |       270
+     1070 |     +0.0% |       0 |       0 |             0 |       260
+     1080 |     +0.0% |       0 |       0 |             0 |       250
+     1090 |     +0.0% |       0 |       0 |             0 |       240
+     1100 |     +0.0% |       0 |       0 |             0 |       230
+     1110 |     +0.0% |       0 |       0 |             0 |       220
+     1120 |     +0.0% |       0 |       0 |             0 |       210
+     1130 |     +0.0% |       0 |       0 |             0 |       200
+     1140 |     +0.0% |       0 |       0 |             0 |       190
+     1150 |     +0.0% |       0 |       0 |             0 |       180
+     1160 |     +0.0% |       0 |       0 |             0 |       170
+     1170 |     +0.0% |       0 |       0 |             0 |       160
+     1180 |     +0.0% |       0 |       0 |             0 |       150
+     1190 |     +0.0% |       0 |       0 |             0 |       140
+     1200 |     +0.0% |       0 |       0 |             0 |       130
+     1210 |     +0.0% |       0 |       0 |             0 |       120
+     1220 |     +0.0% |       0 |       0 |             0 |       110
+     1230 |     +0.0% |       0 |       0 |             0 |       100
+     1240 |     +0.0% |       0 |       0 |             0 |        90
+     1250 |     +0.0% |       0 |       0 |             0 |        80
+     1260 |     +0.0% |       0 |       0 |             0 |        70
+     1270 |     +0.0% |       0 |       0 |             0 |        60
+     1280 |     +0.0% |       0 |       0 |             0 |        50
+     1290 |     +0.0% |       0 |       0 |             0 |        40
+     1300 |     +0.0% |       0 |       0 |             0 |        30
+     1310 |     +0.0% |       0 |       0 |             0 |        20
+     1320 |     +0.0% |       0 |       0 |             0 |        10
+     1330 |     +0.0% |       0 |       0 |             0 |         0
+    final |     +0.0% |       0 |       0 |             0 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0504] Runtime: 0.44s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 38751.1 -> 38751.1 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.02s
+global_route -end_incremental -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics -global_routing
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 0.25s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.07s
+global_route -start_incremental
+detailed_placement -quiet
+[INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 38751.1 -> 38751.1 u (+0.0 %).
+[INFO DPL-0500] Runtime: 0.02s
+check_placement -verbose
+global_route -end_incremental -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_repair_timing.rpt
+estimate_parasitics -global_routing
+global_route -start_incremental
+global_route -end_incremental -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_recover_power.rpt
+Repair antennas...
+[INFO GRT-0012] Found 0 antenna violations.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Estimate parasitics...
+estimate_parasitics -global_routing
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 26636 um^2 36% utilization.
+[INFO FLW-0007] clock CLK_A period 20.000000
+[WARNING FLW-0010] more than one clock found. Skipping sdc update.
+[INFO FLW-0011] Path endpoint path count 1251
+write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/5_1_grt.odb
+write_sdc -no_timestamp /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/5_1_grt.sdc
+Elapsed time: 0:23.24[h:]min:sec. CPU time: user 53.61 sys 8.61 (267%). Peak memory: 288980KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+5_1_grt                .odb         23       62     2.68      282 952022f834
+5_1_grt                .sdc                                       ff6ea4e402

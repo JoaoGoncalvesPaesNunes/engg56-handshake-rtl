@@ -7,5 +7,8 @@ Foi seguido o padrão proposto por Celso na [branch docs/padrao-pr](https://gith
 | PR | Registro | Escopo | Autor |
 |---|---|---|---|
 | [#9](https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/9) | [09-nangate45.md](09-nangate45.md) | Issue #2, Nangate45 | João |
+| [#10](https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/10) | [10-sky130hd.md](10-sky130hd.md) | Issue #3, Sky130HD; depende de #9 | João |
 
 Os PRs precisam de revisão de outro integrante antes do merge. A conferência automatizada e a revisão técnica por agentes estão documentadas como tais e não substituem essa revisão do grupo.
+
+Ordem de integração: revisar e fazer merge do #9; depois alterar a base do #10 de `etapa4/nangate45` para `main`, revisar e fazer seu merge. As issues permanecem abertas até a integração dos PRs.
