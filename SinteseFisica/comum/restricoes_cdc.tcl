@@ -185,6 +185,11 @@ proc ::pcid_cdc::apply {} {
     # Somente as DUAS entradas D assincronas dos primeiros estagios de controle.
     set_false_path -to [dict get $endpoints req_ff1_d]
     set_false_path -to [dict get $endpoints ack_ff1_d]
+    # RESET e assincrono e nao pertence a nenhum dominio. O atraso de entrada e
+    # declarado so para o check_setup nao acusar porta sem set_input_delay; nao
+    # tem efeito de temporizacao, pois todos os caminhos de RESET estao no
+    # set_false_path abaixo.
+    set_input_delay -clock CLK_A 0.0 [get_ports RESET]
     # Ambos FF de reset recebem RESET cru no pino assincrono. Esta excecao e
     # distinta dos controles REQ/ACK e lista somente quatro pinos exatos.
     # Nao corta FF2 de reset -> resets funcionais: recovery/removal ficam ativos.
