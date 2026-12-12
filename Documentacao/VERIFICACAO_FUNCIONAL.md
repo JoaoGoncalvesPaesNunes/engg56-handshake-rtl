@@ -139,7 +139,7 @@ Critério final: `received == 16`, `delivered == 16`, pelo menos uma transação
 
 ## 6. Integração: circuito completo e CDC digital
 
-Fonte: [tb_handshake.sv](../SystemVerilog/tb_handshake.sv). DUT: [handshake_top.sv](../SystemVerilog/handshake_top.sv), com os cinco módulos RTL. A integração utiliza clocks independentes e conserva os **18 CASEs anteriores**. Acrescenta o cenário dirigido `reset_release_b_first`, totalizando **19 cenários distintos e 21 configurações por seed**, pois `ratio_phase_sweep` possui três combinações.
+Fonte: [tb_handshake.sv](../SystemVerilog/tb_handshake.sv). DUT: [handshake_top.sv](../SystemVerilog/handshake_top.sv), com os cinco módulos RTL. A integração utiliza clocks independentes e conserva os **18 CASEs anteriores**. Acrescenta o cenário dirigido `reset_release_b_first`, totalizando **19 nomes de CASE e 21 configurações por seed**, pois `ratio_phase_sweep` possui três combinações. **Nem todos os nomes correspondem a estímulos distintos:** comparando o VCD de cada execução (SHA-256 sem a linha `$date`, seeds 1, 7 e 42, reexecutadas na etapa de correção), as 21 configurações resultam em apenas **15 simulações distintas** por seed. `capture_16_known`, `nominal_complete`, `counter_boundaries`, `out_done_sticky` e `reject_extra_words` produzem o mesmo VCD (mesma transação completa, sem lacunas, mesmo clock); `out_ready_long_low`, `backpressure_stability` e `rx_done_sticky` produzem outro VCD idêntico entre si. Esses nomes funcionam como rótulos de requisito sobre o mesmo estímulo e não aumentam a cobertura de cenários.
 
 | CASE preservado ou novo | Objetivo |
 |---|---|
@@ -151,7 +151,7 @@ Fonte: [tb_handshake.sv](../SystemVerilog/tb_handshake.sv). DUT: [handshake_top.
 | `backpressure_stability` | Estabilidade de dados e validade sob espera. |
 | `clk_a_faster` | Domínio A mais rápido que B. |
 | `clk_b_faster` | Domínio B mais rápido que A. |
-| `ratio_phase_sweep` | Relações de períodos e fases distintas, incluindo bordas coincidentes na configuração própria. |
+| `ratio_phase_sweep` | Três configurações fixas de clock/fase (14/22 ns com fases 3/5; 22/14 ns com fases 5/1; 20/30 ns com fases 0/0), definidas em `SCENARIOS` de `Scripts/executar_simulacao.py`. Não há bordas de subida coincidentes (ver seção 9). |
 | `reset_during_capture` | Cancelamento de entrada parcial e recuperação. |
 | `reset_during_handshake` | Reset nas quatro subfases com pré-condições medidas na assertion real. |
 | `reset_during_output` | Reset na primeira palavra retida e após sete aceitações. |
@@ -163,13 +163,13 @@ Fonte: [tb_handshake.sv](../SystemVerilog/tb_handshake.sv). DUT: [handshake_top.
 | `restart_after_reset` | Duas transações completas em épocas diferentes. |
 | `reset_release_b_first` — novo | Domínio B libera reset enquanto A permanece retido; nenhum controle/flag fictício e posterior transação completa. |
 
-As configurações exercitam períodos A/B de 20/30, 6/38, 46/6, 14/22, 22/14 e 18/28 ns, além das fases selecionadas pelo runner. A configuração adicional 20/30 ns com fases 0/0 pertence ao sweep; ela não é um novo nome de CASE.
+Períodos e fases dos clocks são **fixos por configuração** (meio-período e fase inteiros em ns, tabela `SCENARIOS` em `Scripts/executar_simulacao.py`; a seed não os altera, apenas dados, `IN_VALID` e `OUT_READY`). Existem somente 7 pares (período A/B em ns, fase A/B em ns): 20/30 fases 0/7 (todos os CASEs que não aparecem abaixo, mais `reset_release_b_first`); 6/38 fases 0/7 (`clk_a_faster`); 46/6 fases 0/1 (`clk_b_faster`); 14/22 fases 3/5, 22/14 fases 5/1 e 20/30 fases 0/0 (as três de `ratio_phase_sweep`); 18/28 fases 1/8 (`ordering_random`). Portanto só há 6 pares de períodos distintos e 7 relações de fase; as três seeds repetem exatamente essas relações. Não há jitter, deriva de fase, clocks de mesma frequência nem coincidência de bordas de subida de CLK_A e CLK_B (em 20/30 com fases 0/0 coincidem apenas descidas, que o DUT não usa). Exploração de outras razões e fases: ver etapa de estresse (referência, sem compromisso de escopo neste documento).
 
 Os monitores ampliados observam a primeira e a segunda bordas locais da liberação de reset, as duas ordens dirigidas de liberação e os dois FF de REQ/ACK. Verificam também situações em que FF1 e FF2 diferem digitalmente, para que o uso funcional do segundo estágio seja exercitado, além das causas de mudança de REQ/ACK e da estabilidade do dado. Isso é verificação do comportamento lógico das cadeias, sem injetar resolução analógica de metastabilidade.
 
 Para cada transação concluída, são exigidas exatamente 16 entradas, 16 capturas internas, 16 saídas, 16 requisições, 16 reconhecimentos e 16 ciclos de handshake completos. RX_DONE/OUT_DONE não podem antecipar os eventos correspondentes. As épocas canceladas por reset são tratadas separadamente.
 
-**Resultado real da integração ampliada: 63/63 execuções aprovadas, zero falhas ou omissões e 461.822 verificações procedurais.** Os 19 CASEs e as 21 configurações foram executados para cada seed, com 66 transações completas. O cenário B-primeiro foi observado nas três seeds; as liberações dirigidas A-primeiro também foram exercitadas. As pré-condições reais de reset nas quatro subfases foram medidas 12 vezes, e as duas posições de reset na saída, seis vezes.
+**Resultado real da integração ampliada: 63/63 execuções aprovadas, zero falhas ou omissões e 461.822 verificações procedurais.** Os 19 CASEs e as 21 configurações foram executados para cada seed (15 simulações distintas por seed, ver seção 6), com 66 transações completas. O cenário B-primeiro foi observado nas três seeds; as liberações dirigidas A-primeiro também foram exercitadas. As pré-condições reais de reset nas quatro subfases foram medidas 12 vezes, e as duas posições de reset na saída, seis vezes.
 
 Os monitores registraram 45.216 checagens funcionais das cadeias CDC, 2.316 observações em que os estágios de REQ diferiam e 2.310 observações correspondentes de ACK. Essas diferenças são a propagação digital esperada dos dois FF, não eventos analógicos de metastabilidade. A integração registrou ainda 928 checagens de backpressure. Fonte: [resumo da integração](../Simulacao/Integracao/unit_20261210_01/resumo.json). As 60 execuções históricas continuam separadas e não entram nesses 63 resultados.
 
@@ -232,7 +232,7 @@ Os alvos anteriores `compile`, `sim`, `regression`, `wave` e `run` permanecem di
 
 **Estado das figuras:** as 120 execuções finais possuem VCD e configuração GTKWave, com hashes conferidos. O [índice das novas figuras](Figuras/VerificacaoFuncional/README.md) reúne três exportações reais do GTKWave (PS/PDF/PNG) e cinco gráficos derivados dos VCDs, identificados como tal. As exportações e os cinco gráficos foram inspecionados visualmente; isso não significa inspeção manual de todas as 120 ondas. A captura direta pelo backend Wayland teve regiões pretas ou zoom inicial inadequado; a figura recomendada vem do PS completo do próprio GTKWave, convertido por Ghostscript/Poppler, sem reconstrução dos sinais. As figuras da branch dos colegas no PR #11 não foram sobrescritas.
 
-Dois [controles negativos](Verificacao/negativo_20261211_01/resumo_controles.json) injetaram corrupção de um bit em cópias novas de Sender/Receiver. Ambos compilaram e provocaram `$fatal`/código 1 e `TB_RESULT FAIL` nos respectivos scoreboards, como esperado. Os hashes dos cinco RTL originais permaneceram iguais. Esses controles de eficácia do checker ficam separados das 120 execuções funcionais aprovadas e dos aborts de compatibilidade do desenvolvimento.
+Os controles negativos limitam-se a **duas inversões de um bit de dado (XOR 0x0001)**, uma em cópia do Sender e outra do Receiver, apenas nos testbenches unitários; não há mutantes de protocolo, de CDC/sincronizador ou de reset, nem na integração. Eles não demonstram a sensibilidade dos monitores de integração. Dois [controles negativos](Verificacao/negativo_20261211_01/resumo_controles.json) injetaram corrupção de um bit em cópias novas de Sender/Receiver. Ambos compilaram e provocaram `$fatal`/código 1 e `TB_RESULT FAIL` nos respectivos scoreboards, como esperado. Os hashes dos cinco RTL originais permaneceram iguais. Esses controles de eficácia do checker ficam separados das 120 execuções funcionais aprovadas e dos aborts de compatibilidade do desenvolvimento.
 
 ## 8. Resultados reais e auditoria da execução final
 
@@ -240,12 +240,12 @@ O run **`unit_20261210_01`** foi executado em 10/12/2026, de **23:28:39 a 23:29:
 
 | Suíte | Cenários distintos | Configurações por seed | Execuções | PASS | FAIL | Verificações procedurais |
 |---|---:|---:|---:|---:|---:|---:|
-| Sender | 9 | 9 | 27 | 27 | 0 | 62.085 |
+| Sender | 9 nomes (8 estímulos distintos) | 9 | 27 | 27 | 0 | 62.085 |
 | Receiver | 10 | 10 | 30 | 30 | 0 | 130.689 |
-| Integração ampliada | 19 | 21 | 63 | 63 | 0 | 461.822 |
-| Pacote completo | 38 pares suíte/cenário | 40 | **120** | **120** | **0** | **654.596** |
+| Integração ampliada | 19 nomes (15 estímulos distintos) | 21 | 63 | 63 | 0 | 461.822 |
+| Pacote completo | 38 pares suíte/nome de CASE (33 simulações distintas por seed) | 40 | **120** | **120** | **0** | **654.596** |
 
-Não houve cenários ignorados nas três suítes. Os nomes de CASE podem se repetir entre elas; os 38 representam pares distintos **suíte/cenário**, não 38 strings únicas. Configurações, transações completas, checagens procedurais e execuções também não são contagens intercambiáveis. As 654.596 checagens são avaliações repetidas dos monitores, não 654.596 testes independentes ou um percentual de cobertura.
+Não houve cenários ignorados nas três suítes. Os nomes de CASE podem se repetir entre elas; os 38 representam pares distintos **suíte/nome de CASE**, não 38 strings únicas nem 38 estímulos diferentes: por seed, as 40 configurações geram 33 simulações distintas (Sender 8 de 9, Receiver 10 de 10, integração 15 de 21; no Sender, `reset_initial` e `capture_consecutive` têm o mesmo VCD). Os 120 PASS e as 654.596 checagens continuam corretos como contagem de execuções; o que não vale é lê-los como 120 cenários independentes. Configurações, transações completas, checagens procedurais e execuções também não são contagens intercambiáveis. As 654.596 checagens são avaliações repetidas dos monitores, não 654.596 testes independentes ou um percentual de cobertura.
 
 | Registro da execução real | Resultado conferido |
 |---|---|
@@ -298,6 +298,16 @@ Os dez aborts são registrados como falhas reais de execução do ambiente de te
 Também houve falha de comunicação com a VM: pelo menos quatro tentativas/sessões de Guest Control não conseguiram prosseguir enquanto o boot estava congelado. Um cold boot com desligamento forçado foi autorizado pelo usuário e recuperou a comunicação, permitindo a execução final. Essas tentativas de controle da VM não são execuções de cenários `vvp` e não foram acrescentadas às tentativas da tabela. Nenhum banco ou módulo RTL foi modificado para resolver o problema de ambiente.
 
 ## 9. Limitações e relação com a implementação física
+
+Limitações da verificação, declaradas explicitamente:
+
+- **Clocks e fases (fixos).** Períodos e fases são constantes por configuração (seção 6); não há jitter, deriva, frequências iguais nem bordas de subida coincidentes. A ausência de falhas nessas 7 relações não prova robustez para as demais. Ver etapa de estresse (referência apenas).
+- **Instante de reset fixo.** Assertion em `negedge CLK_A` + 0,123 ns e liberação em `negedge CLK_A` + 0,271 ns, sempre relativos a CLK_A; o instante não é sorteado em relação a CLK_B, não há pulso de reset mais curto que um período de clock, e `IN_VALID` é zerado antes de cada reset (IN_VALID ativo durante/através da liberação não é testado).
+- **Sincronizadores ideais.** O testbench modela REQ/ACK com propagação exata de dois ciclos e a exige (`sync_ff1`/`sync_ff2`); não há injeção de latência de ±1 ciclo que emule resolução de metastabilidade, e o testbench atual rejeitaria esse modelo.
+- **Oráculo parcialmente caixa-branca.** Parte das checagens espelha a implementação: a tabela de próximo estado e a fórmula de `IN_READY` do Sender, a codificação dos estados 0..5 e referências hierárquicas (`u_req_sync.sync_ff1/ff2`, `u_reset_a.reset_ff1` etc.). Um erro de interpretação da especificação repetido no RTL passaria também no testbench; uma refatoração legítima (one-hot, renomeação) o quebraria; e ele não roda sobre a netlist pós-síntese. Em um mutante de sincronizador com 1 FF, somente a checagem estrutural (e não o scoreboard de dados nem o monitor de protocolo) acusou a falha.
+- **Controles negativos mínimos.** Apenas duas inversões de dado (seção 7); sem mutantes de protocolo, CDC ou reset no artefato.
+- **Sem cobertura funcional nem SVA.** Não há covergroups, `cover`, SVA nem code coverage; as máscaras de estado/transição dos testbenches unitários são contadores manuais, e a integração não tem máscaras equivalentes das FSMs. As 654.596 checagens medem repetição de verificações, não cobertura.
+- **Contagem de cenários.** Ver seção 8: 15 de 21 configurações da integração são simulações distintas.
 
 O scoreboard e os monitores verificam o modelo digital nos cenários executados. Não há prova exaustiva de todas as sequências, falhas físicas ou combinações de estímulo. Máscaras de estados e contadores de transição indicam observações específicas; não são percentuais gerais de code coverage, toggle coverage ou fechamento formal de cobertura.
 

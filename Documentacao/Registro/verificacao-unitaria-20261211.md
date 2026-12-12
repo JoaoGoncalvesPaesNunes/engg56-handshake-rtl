@@ -18,8 +18,8 @@ caminho historico; os unitarios estao em `SystemVerilog/Testbenches`.
 |---|---:|---:|---:|
 | Sender | 9 | 27 | 62.085 |
 | Receiver | 10 | 30 | 130.689 |
-| Integracao | 19 | 63 | 461.822 |
-| Total | 38 pares suite/cenario | 120 | 654.596 |
+| Integracao | 19 nomes (15 estimulos distintos) | 63 | 461.822 |
+| Total | 38 pares suite/nome de CASE (33 simulacoes distintas por seed) | 120 | 654.596 |
 
 Seeds 1/7/42; zero falhas na regressao final `unit_20261210_01`. As tres
 compilacoes tiveram stderr vazio. O conferidor validou fontes atuais,
