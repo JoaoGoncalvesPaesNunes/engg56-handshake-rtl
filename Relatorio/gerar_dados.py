@@ -168,7 +168,7 @@ def tabela_comparativa():
         L.append("  \\midrule")
         L.append(f"  \\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{t}}}}} \\\\")
 
-    L.append("\\begingroup\\footnotesize\\renewcommand{\\arraystretch}{1.05}")
+    L.append("\\begingroup\\small\\renewcommand{\\arraystretch}{1.1}")
     L.append("\\begin{tabularx}{\\linewidth}{@{}>{\\raggedright\\arraybackslash}Xrrr@{}}")
     L.append("  \\toprule")
     L.append("  Grandeza & Nangate45 & Sky130HD & Razão S/N \\\\")
