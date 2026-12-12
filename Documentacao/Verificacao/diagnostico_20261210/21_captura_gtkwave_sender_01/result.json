@@ -1,0 +1,10 @@
+{
+  "label": "21_captura_gtkwave_sender_01",
+  "vm": "ASIC_ETAPA1",
+  "started_utc": "2026-12-11T11:07:21.896562+00:00",
+  "finished_utc": "2026-12-11T11:07:30.038917+00:00",
+  "vboxmanage_exit": 0,
+  "output_lines": 1,
+  "credential_transport": "stdin pipe only; no password in argv/job/log files",
+  "log": "C:\\PCID\\ETAPA_4_PESSOA_A\\LOGS\\EXECUCOES\\21_captura_gtkwave_sender_01\\stdout_stderr.log"
+}

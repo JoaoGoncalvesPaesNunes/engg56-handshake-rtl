@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/bin/simulacao.vvp",
+    "+CASE=clk_b_faster",
+    "+SEED=42",
+    "+VCD=waveform.vcd",
+    "+A_HALF=23",
+    "+B_HALF=3",
+    "+PHASE_A=0",
+    "+PHASE_B=1"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/050_clk_b_faster_s42_a46_b6_p0_1",
+  "utc": "2026-12-10T23:29:03.811222+00:00"
+}

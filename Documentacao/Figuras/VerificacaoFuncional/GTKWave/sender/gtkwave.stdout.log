@@ -1,0 +1,18 @@
+PCID_GTKWAVE_CAPTURA_INICIO
+TCL_VERSION=8.6.14
+DUMP=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/005_ack_delay_sweep_s1/waveform.vcd
+DUMP_TYPE=VCD
+NUM_FACS=75
+TOTAL_TRACES=11
+DISPLAYED_SIGNALS=11
+DISPLAYED_SIGNAL_NAMES=tb_sender.CLK_A tb_sender.RESET_A tb_sender.IN_VALID tb_sender.IN_READY tb_sender.REQ tb_sender.ACK_SYNC tb_sender.DATA_IN[15:0] tb_sender.DATA_LINK[15:0] tb_sender.dut.state[2:0] tb_sender.dut.capture_count[4:0] tb_sender.dut.transfer_count[4:0] 
+MIN_TIME=0
+MAX_TIME=3660001
+getFromEntry=0 sec
+getToEntry=3660001 ps
+PCID_GTKWAVE_PS_OK
+PS_BYTES=79126
+PCID_GTKWAVE_PNG_OK
+PNG_BYTES=19462
+PCID_GTKWAVE_OK
+Exiting.

@@ -1,0 +1,8 @@
+VCD=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/005_ack_delay_sweep_s1/waveform.vcd
+GTKW=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/005_ack_delay_sweep_s1/waveform.gtkw
+OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/sender_03
+RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.plDI2F
+BACKEND=wayland
+PS_REQUIRED=1
+PNG_OPTIONAL=1
+VISUAL_INSPECTION_REQUIRED=1

@@ -1,0 +1,6 @@
+{
+  "label": "23_capturas_gtkwave_legiveis",
+  "timeout_ms": 360000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "command": "set -e\nbash -n Scripts/capturar_ondas_gtkwave.sh\nbash -n Scripts/renderizar_exportacao_gtkwave.sh\nbash Scripts/capturar_ondas_gtkwave.sh Simulacao/Sender/unit_20261210_01/005_ack_delay_sweep_s1/waveform.vcd Simulacao/Sender/unit_20261210_01/005_ack_delay_sweep_s1/waveform.gtkw Simulacao/CapturasGTKWave/sender_02\nbash Scripts/capturar_ondas_gtkwave.sh Simulacao/Receiver/unit_20261210_01/004_backpressure_varied_s1/waveform.vcd Simulacao/Receiver/unit_20261210_01/004_backpressure_varied_s1/waveform.gtkw Simulacao/CapturasGTKWave/receiver_02\nbash Scripts/capturar_ondas_gtkwave.sh Simulacao/Integracao/unit_20261210_01/003_nominal_complete_s1_a20_b30_p0_7/waveform.vcd Simulacao/Integracao/unit_20261210_01/003_nominal_complete_s1_a20_b30_p0_7/waveform.gtkw Simulacao/CapturasGTKWave/integration_02\nfor bench in sender receiver integration; do\n  d=\"Simulacao/CapturasGTKWave/${bench}_02\"\n  bash Scripts/renderizar_exportacao_gtkwave.sh \"$d/waveform.ps\" \"$d/waveform_from_ps\" > \"$d/render.sha256\"\ndone\n"
+}

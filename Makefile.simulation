@@ -6,6 +6,7 @@ GTKWAVE ?= gtkwave
 PYTHON ?= python3
 PROJECT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 RUNNER := $(PROJECT_DIR)/Scripts/executar_simulacao.py
+VERIFY := $(PROJECT_DIR)/Scripts/executar_verificacao.py
 CASE ?= nominal_complete
 SEED ?= 1
 SEEDS ?= 1,7,42
@@ -13,15 +14,20 @@ RUN_ID ?=
 TIMEOUT ?= 120
 VCD ?=
 GTKW ?=
+TEST_CASE ?= all
 COMMON = --project-dir "$(PROJECT_DIR)" --iverilog "$(IVERILOG)" --vvp "$(VVP)" --timeout "$(TIMEOUT)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+VERIFY_COMMON = $(COMMON) --cases "$(TEST_CASE)" --seeds "$(SEEDS)"
 
 .DEFAULT_GOAL := help
-.PHONY: all help compile sim regression wave run
+.PHONY: all help compile sim regression wave run test_sender test_receiver test_integration test_all wave_sender wave_receiver wave_integration
 
 help:
 	@echo "compile    - Compila os cinco RTL e o testbench; preserva logs"
 	@echo "sim        - Executa CASE=$(CASE), SEED=$(SEED), em RUN_ID novo"
-	@echo "regression - Todos os18 cenarios +variacoes de fase, SEEDS=$(SEEDS)"
+	@echo "regression - 18 cenarios preservados + reset B primeiro; SEEDS=$(SEEDS)"
+	@echo "test_sender/test_receiver/test_integration - Suites independentes; TEST_CASE=all"
+	@echo "test_all   - Tres testbenches, logs/VCDs separados e resumo consolidado"
+	@echo "wave_sender/wave_receiver/wave_integration - Abre onda aprovada recente (ou RUN_ID)"
 	@echo "wave       - Abre VCD e GTKW indicados explicitamente"
 	@echo "run        - Alias de sim; nao abre GUI automaticamente"
 	@echo "Exemplo: make -f Makefile.simulation regression RUN_ID=etapa2_01"
@@ -38,3 +44,18 @@ wave:
 	@test -n "$(VCD)" -a -f "$(VCD)" || (echo "Informe VCD=arquivo existente"; exit 1)
 	$(GTKWAVE) "$(VCD)" $(if $(GTKW),"$(GTKW)",)
 run: sim
+
+test_sender:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench sender
+test_receiver:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench receiver
+test_integration:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench integration
+test_all:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench all
+wave_sender:
+	$(PYTHON) "$(VERIFY)" --project-dir "$(PROJECT_DIR)" --wave sender --gtkwave "$(GTKWAVE)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+wave_receiver:
+	$(PYTHON) "$(VERIFY)" --project-dir "$(PROJECT_DIR)" --wave receiver --gtkwave "$(GTKWAVE)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+wave_integration:
+	$(PYTHON) "$(VERIFY)" --project-dir "$(PROJECT_DIR)" --wave integration --gtkwave "$(GTKWAVE)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)

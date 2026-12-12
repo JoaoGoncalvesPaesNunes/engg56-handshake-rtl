@@ -1,0 +1,10 @@
+{
+  "label": "24_captura_zoom_pos_resize",
+  "vm": "ASIC_ETAPA1",
+  "started_utc": "2026-12-11T11:12:51.102916+00:00",
+  "finished_utc": "2026-12-11T11:12:56.408521+00:00",
+  "vboxmanage_exit": 0,
+  "output_lines": 1,
+  "credential_transport": "stdin pipe only; no password in argv/job/log files",
+  "log": "C:\\PCID\\ETAPA_4_PESSOA_A\\LOGS\\EXECUCOES\\24_captura_zoom_pos_resize\\stdout_stderr.log"
+}

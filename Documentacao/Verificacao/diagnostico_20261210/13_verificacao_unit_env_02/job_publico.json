@@ -1,0 +1,6 @@
+{
+  "label": "13_verificacao_unit_env_02",
+  "timeout_ms": 120000,
+  "cwd": "/home/asic",
+  "command": "set -e\nprintf 'ENVIRONMENT\\n'\ndate -u\ncommand -v iverilog vvp gtkwave make python3\niverilog -V 2>&1 | head -n 3\nvvp -V 2>&1 | head -n 2\npython3 --version\ndf -h /home/asic /media/sf_TrabalhoFinal\npgrep -a -u asic '^(Xorg|Xwayland|gnome-shell|gtkwave)$' || true\nls -ld /media/sf_TrabalhoFinal\n"
+}

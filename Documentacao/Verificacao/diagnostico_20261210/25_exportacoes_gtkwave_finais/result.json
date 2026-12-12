@@ -1,0 +1,10 @@
+{
+  "label": "25_exportacoes_gtkwave_finais",
+  "vm": "ASIC_ETAPA1",
+  "started_utc": "2026-12-11T11:13:47.993101+00:00",
+  "finished_utc": "2026-12-11T11:14:05.108434+00:00",
+  "vboxmanage_exit": 0,
+  "output_lines": 2,
+  "credential_transport": "stdin pipe only; no password in argv/job/log files",
+  "log": "C:\\PCID\\ETAPA_4_PESSOA_A\\LOGS\\EXECUCOES\\25_exportacoes_gtkwave_finais\\stdout_stderr.log"
+}

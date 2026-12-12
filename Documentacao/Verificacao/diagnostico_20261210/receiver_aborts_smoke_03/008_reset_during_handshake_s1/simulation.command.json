@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03/Simulacao/Receiver/smoke_03/bin/tb_receiver.vvp",
+    "+CASE=reset_during_handshake",
+    "+SEED=1",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03/Simulacao/Receiver/smoke_03/008_reset_during_handshake_s1",
+  "utc": "2026-12-10T23:26:00.909901+00:00"
+}

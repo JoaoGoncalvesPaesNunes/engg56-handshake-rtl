@@ -1,5 +1,7 @@
 # Plano de verificação funcional
 
+O plano histórico abaixo foi preservado. A organização atual acrescenta testes unitários de Sender/Receiver e amplia a integração, conforme [VERIFICACAO_FUNCIONAL.md](VERIFICACAO_FUNCIONAL.md). Os 18 CASEs originais continuam na regressão ampliada.
+
 A verificação utiliza `tb_handshake.sv`, autochecável e reproduzível, com clocks independentes, scoreboard de palavras aceitas, monitores de protocolo e timeout. Fontes: [Enunciado](Referencias/README.md#enunciado), p.3 §5/Etapa2; pedido atual §§7–9; contrato de integração. Este documento conserva o plano e os identificadores dos cenários. A execução final ocorreu: 60 aprovações, nenhuma reprovação ou omissão; resultados e comandos reais estão em `RESULTADOS_TESTES.md` e `../Simulacao/etapa2_reg_02`.
 
 ## Modelo de referência e amostragem

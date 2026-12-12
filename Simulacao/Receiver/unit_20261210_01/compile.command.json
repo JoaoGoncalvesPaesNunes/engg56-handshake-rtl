@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_receiver",
+    "-o",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/bin/tb_receiver.vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/receiver.sv",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/Testbenches/tb_receiver.sv"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "utc": "2026-12-10T23:28:44.776464+00:00"
+}

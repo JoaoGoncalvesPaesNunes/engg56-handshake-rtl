@@ -1,0 +1,147 @@
+Thu Dec 10 11:28:38 PM UTC 2026
+Linux ASIC 7.0.0-42-generic #42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Oct 19 14:43:01 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+Icarus Verilog version 12.0 (stable) ()
+
+Copyright (c) 2000-2021 Stephen Williams (steve@icarus.com)
+Icarus Verilog runtime version 12.0 (stable) ()
+
+Python 3.12.3
+GNU Make 4.3
+gtkwave	3.3.116-1build2
+python3 "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Scripts/executar_verificacao.py" --project-dir "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04" --iverilog "iverilog" --vvp "vvp" --timeout "120" --run-id "unit_20261210_01" --cases "all" --seeds "1,7,42" --bench all
+PASS sender 001_reset_initial_s1
+PASS sender 002_capture_consecutive_s1
+PASS sender 003_capture_valid_gaps_s1
+PASS sender 004_reject_extra_word_s1
+PASS sender 005_ack_delay_sweep_s1
+PASS sender 006_hold_ack_high_s1
+PASS sender 007_reset_during_capture_s1
+PASS sender 008_reset_during_transfer_s1
+PASS sender 009_restart_after_reset_s1
+PASS sender 010_reset_initial_s7
+PASS sender 011_capture_consecutive_s7
+PASS sender 012_capture_valid_gaps_s7
+PASS sender 013_reject_extra_word_s7
+PASS sender 014_ack_delay_sweep_s7
+PASS sender 015_hold_ack_high_s7
+PASS sender 016_reset_during_capture_s7
+PASS sender 017_reset_during_transfer_s7
+PASS sender 018_restart_after_reset_s7
+PASS sender 019_reset_initial_s42
+PASS sender 020_capture_consecutive_s42
+PASS sender 021_capture_valid_gaps_s42
+PASS sender 022_reject_extra_word_s42
+PASS sender 023_ack_delay_sweep_s42
+PASS sender 024_hold_ack_high_s42
+PASS sender 025_reset_during_capture_s42
+PASS sender 026_reset_during_transfer_s42
+PASS sender 027_restart_after_reset_s42
+PASS receiver 001_reset_initial_s1
+PASS receiver 002_receive_consecutive_s1
+PASS receiver 003_req_held_high_s1
+PASS receiver 004_backpressure_varied_s1
+PASS receiver 005_rx_done_sticky_s1
+PASS receiver 006_out_done_sticky_s1
+PASS receiver 007_reject_extra_req_s1
+PASS receiver 008_reset_during_handshake_s1
+PASS receiver 009_reset_during_output_s1
+PASS receiver 010_restart_after_reset_s1
+PASS receiver 011_reset_initial_s7
+PASS receiver 012_receive_consecutive_s7
+PASS receiver 013_req_held_high_s7
+PASS receiver 014_backpressure_varied_s7
+PASS receiver 015_rx_done_sticky_s7
+PASS receiver 016_out_done_sticky_s7
+PASS receiver 017_reject_extra_req_s7
+PASS receiver 018_reset_during_handshake_s7
+PASS receiver 019_reset_during_output_s7
+PASS receiver 020_restart_after_reset_s7
+PASS receiver 021_reset_initial_s42
+PASS receiver 022_receive_consecutive_s42
+PASS receiver 023_req_held_high_s42
+PASS receiver 024_backpressure_varied_s42
+PASS receiver 025_rx_done_sticky_s42
+PASS receiver 026_out_done_sticky_s42
+PASS receiver 027_reject_extra_req_s42
+PASS receiver 028_reset_during_handshake_s42
+PASS receiver 029_reset_during_output_s42
+PASS receiver 030_restart_after_reset_s42
+CONSOLIDATED_RESULT {"run_id": "unit_20261210_01", "start_utc": "2026-12-10T23:28:39.161955+00:00", "status": "PASS", "benches": {"sender": {"status": "PASS", "passed": 27, "failed": 0, "distinct_scenarios": 9, "executions": 27, "summary": "Simulacao/Sender/unit_20261210_01/resumo.json"}, "receiver": {"status": "PASS", "passed": 30, "failed": 0, "distinct_scenarios": 10, "executions": 30, "summary": "Simulacao/Receiver/unit_20261210_01/resumo.json"}, "integration": {"status": "PASS", "passed": 63, "failed": 0, "distinct_scenarios": 19, "executions": 63, "summary": "Simulacao/Integracao/unit_20261210_01/resumo.json"}}, "passed": 120, "failed": 0, "automatic_checks": 654596, "end_utc": "2026-12-10T23:29:07.409535+00:00"}
+{
+  "status": "PASS",
+  "run_id": "unit_20261210_01",
+  "benches": {
+    "sender": {
+      "scenarios": 9,
+      "scenario_names": [
+        "ack_delay_sweep",
+        "capture_consecutive",
+        "capture_valid_gaps",
+        "hold_ack_high",
+        "reject_extra_word",
+        "reset_during_capture",
+        "reset_during_transfer",
+        "reset_initial",
+        "restart_after_reset"
+      ],
+      "executions": 27,
+      "passed": 27,
+      "failed": 0,
+      "automatic_checks": 62085,
+      "summary": "Simulacao/Sender/unit_20261210_01/resumo.json"
+    },
+    "receiver": {
+      "scenarios": 10,
+      "scenario_names": [
+        "backpressure_varied",
+        "out_done_sticky",
+        "receive_consecutive",
+        "reject_extra_req",
+        "req_held_high",
+        "reset_during_handshake",
+        "reset_during_output",
+        "reset_initial",
+        "restart_after_reset",
+        "rx_done_sticky"
+      ],
+      "executions": 30,
+      "passed": 30,
+      "failed": 0,
+      "automatic_checks": 130689,
+      "summary": "Simulacao/Receiver/unit_20261210_01/resumo.json"
+    },
+    "integration": {
+      "scenarios": 19,
+      "scenario_names": [
+        "backpressure_stability",
+        "capture_16_known",
+        "clk_a_faster",
+        "clk_b_faster",
+        "counter_boundaries",
+        "input_valid_gaps",
+        "nominal_complete",
+        "ordering_random",
+        "out_done_sticky",
+        "out_ready_long_low",
+        "ratio_phase_sweep",
+        "reject_extra_words",
+        "reset_during_capture",
+        "reset_during_handshake",
+        "reset_during_output",
+        "reset_initial",
+        "reset_release_b_first",
+        "restart_after_reset",
+        "rx_done_sticky"
+      ],
+      "executions": 63,
+      "passed": 63,
+      "failed": 0,
+      "automatic_checks": 461822,
+      "summary": "Simulacao/Integracao/unit_20261210_01/resumo.json"
+    }
+  },
+  "executions": 120,
+  "automatic_checks": 654596,
+  "source_and_vcd_hashes_verified": true,
+  "historical_results_reused": false
+}

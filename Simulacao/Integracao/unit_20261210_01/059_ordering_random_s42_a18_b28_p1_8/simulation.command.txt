@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/bin/simulacao.vvp +CASE=ordering_random +SEED=42 +VCD=waveform.vcd +A_HALF=9 +B_HALF=14 +PHASE_A=1 +PHASE_B=8

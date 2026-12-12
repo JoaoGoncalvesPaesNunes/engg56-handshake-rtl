@@ -1,0 +1,18 @@
+{
+  "bench": "receiver",
+  "label": "001_reset_initial_s1",
+  "case": "reset_initial",
+  "seed": 1,
+  "status": "FAIL",
+  "execution": {
+    "start_utc": "2026-12-10T23:25:18.422672+00:00",
+    "end_utc": "2026-12-10T23:25:50.637992+00:00",
+    "exit_code": -6,
+    "timeout": false
+  },
+  "metrics": null,
+  "vcd": "001_reset_initial_s1/waveform.vcd",
+  "gtkw": "001_reset_initial_s1/waveform.gtkw",
+  "vcd_bytes": 0,
+  "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

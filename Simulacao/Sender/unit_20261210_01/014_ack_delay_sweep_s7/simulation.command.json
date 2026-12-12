@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/bin/tb_sender.vvp",
+    "+CASE=ack_delay_sweep",
+    "+SEED=7",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/014_ack_delay_sweep_s7",
+  "utc": "2026-12-10T23:28:41.855551+00:00"
+}

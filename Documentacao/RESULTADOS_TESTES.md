@@ -1,5 +1,7 @@
 # Resultados reais da verificação funcional — etapa 2
 
+Este documento preserva a referência histórica de 08/12. A ampliação posterior tem **120 execuções PASS e 654.596 checagens**, documentadas separadamente em [VERIFICACAO_FUNCIONAL.md](VERIFICACAO_FUNCIONAL.md) e na [matriz consolidada](Verificacao/unit_20261210_01/MATRIZ_TESTES.md). Nenhum resultado antigo foi sobrescrito.
+
 **Regressão final: 60 execuções aprovadas, zero reprovadas e zero ignoradas.** O Icarus Verilog 12.0 compilou a versão final sem avisos. São 18 cenários distintos, duas combinações extras de clock/fase e três seeds (1, 7 e 42).
 
 Execução UTC: 2026-12-08T22:01:00.443960+00:00 a 2026-12-08T22:01:11.421183+00:00. Diretório: `Simulacao/etapa2_reg_02`, executado pelo Guest Control na VM ASIC_ETAPA1, no compartilhamento `/media/sf_TrabalhoFinal` que corresponde a `D:\PCID\TRABALHO_FINAL`.

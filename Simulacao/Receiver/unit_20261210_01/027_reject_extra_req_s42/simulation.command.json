@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/bin/tb_receiver.vvp",
+    "+CASE=reject_extra_req",
+    "+SEED=42",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/027_reject_extra_req_s42",
+  "utc": "2026-12-10T23:28:49.933287+00:00"
+}

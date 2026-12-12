@@ -1,0 +1,42 @@
+{
+  "bench": "sender",
+  "label": "018_restart_after_reset_s7",
+  "case": "restart_after_reset",
+  "seed": 7,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:42.834124+00:00",
+    "end_utc": "2026-12-10T23:28:42.929735+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "restart_after_reset",
+    "seed": 7,
+    "status": "PASS",
+    "accepted": 16,
+    "transferred": 16,
+    "checks": 3234,
+    "completed_transactions": 2,
+    "states_visited": 63,
+    "transitions_visited": 35204923651,
+    "total_accepted": 32,
+    "total_transferred": 32,
+    "req_rises": 16,
+    "ack_rises": 16,
+    "wait_ack_high_cycles": 64,
+    "wait_ack_low_cycles": 64,
+    "rejected_offers": 24,
+    "input_gap_cycles": 7,
+    "resets": 2,
+    "reset_transfer_phases": 0,
+    "reset_transfer_phase_mask": 0,
+    "stability_checks": 192,
+    "ack_high_delay_seen": 2,
+    "ack_low_delay_seen": 2
+  },
+  "vcd": "018_restart_after_reset_s7/waveform.vcd",
+  "gtkw": "018_restart_after_reset_s7/waveform.gtkw",
+  "vcd_bytes": 52606,
+  "vcd_sha256": "e45cb9c455e9c2ec902bc51f88bfc840908e7017448426c5e6a1b6168b57ef34"
+}

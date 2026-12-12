@@ -1,0 +1,6 @@
+{
+  "label": "26_compatibilidade_regression_legado",
+  "timeout_ms": 240000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "command": "set -e\nmake -f Makefile.simulation regression RUN_ID=compat_legado_20261211_01 SEEDS=1,7,42\n"
+}

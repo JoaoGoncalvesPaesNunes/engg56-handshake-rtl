@@ -1,0 +1,5 @@
+GNOME_SHELL_PID=37344
+VERSION_EXIT=0
+GTKWAVE_EXIT=0
+PCID_GTKWAVE_CAPTURA_PS_VALIDADA
+gnome-shell-calendar-server[37406]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting

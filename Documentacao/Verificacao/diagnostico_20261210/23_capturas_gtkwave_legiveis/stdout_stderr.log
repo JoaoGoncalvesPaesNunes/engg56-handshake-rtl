@@ -1,0 +1,3 @@
+EXIT=0 OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/sender_02 RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.Ht3r2E
+EXIT=0 OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/receiver_02 RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.hQ64Im
+EXIT=0 OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/integration_02 RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.eAbE7L
