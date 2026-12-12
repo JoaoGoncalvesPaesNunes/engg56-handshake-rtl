@@ -16,3 +16,5 @@ Documentacao/Figuras/VerificacaoFuncional/** -text
 *.vcd -text -diff
 *.ps -text -diff
 *.svg -text
+# Guia em PDF: preservar bytes e evitar diff textual do arquivo binario.
+Documentacao/Guias/ENGG56_Guia_dos_Tres_Testbenches.pdf -text -diff

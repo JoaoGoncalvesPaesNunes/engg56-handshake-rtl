@@ -29,6 +29,7 @@ venv/
 *.7z.*
 *.zip
 *.pdf
+!/Documentacao/Guias/ENGG56_Guia_dos_Tres_Testbenches.pdf
 !/Documentacao/Figuras/VerificacaoFuncional/GTKWave/*/waveform_export.pdf
 *.pptx
 *.ppsx
