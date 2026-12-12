@@ -6,9 +6,14 @@ no estilo de um visualizador de ondas, as janelas de tempo que mostram cada
 comportamento exigido pelo enunciado. Saída: Documentacao/Figuras/onda_*.png.
 
 Uso, a partir da raiz do repositório:
-    python Scripts/gerar_figuras_ondas.py
+    python Scripts/gerar_figuras_ondas.py [--sim DIR] [--saida DIR]
 
-Requer Python 3.9+ e matplotlib.
+Requer Python 3.9+ e matplotlib (testado com Python 3.14 e matplotlib 3.11.2;
+`pip install matplotlib`).
+
+As figuras são renderizadas por este script a partir dos VCDs, não são capturas
+do GTKWave. O parser registra só o último valor de cada sinal em cada instante;
+glitches de atraso zero dentro do mesmo timestamp (deltas) não aparecem.
 """
 
 from __future__ import annotations
@@ -135,10 +140,11 @@ class Figura:
     caso: str
     titulo: str
     linhas: list[Linha]
-    janela: object  # função (Vcd) -> (t0_ps, t1_ps)
+    janela: object  # função (Vcd) -> (t0_ps, t1_ps); ignorada se houver `paineis`
     marcas: object = None  # função (Vcd) -> list[(t_ps, texto)]
     legenda: str = ""
     extras: dict = field(default_factory=dict)
+    paineis: object = None  # função (Vcd) -> lista de linhas de painéis (t0, t1, subtítulo, tipo)
 
 
 def _texto(valor: str, formato: str) -> str:
@@ -171,23 +177,26 @@ def _trechos(mudancas, t0, t1):
     return trechos
 
 
-def desenhar(vcd: Vcd, figura: Figura, destino: Path) -> None:
-    t0, t1 = figura.janela(vcd)
-    n = len(figura.linhas)
-    altura_linha = 0.42
-    fig, eixo = plt.subplots(figsize=(13, 0.9 + altura_linha * n + 0.6))
-    escala = 1 / PS_POR_NS
-    largura_ns = (t1 - t0) * escala
+def _desenhar_eixo(vcd: Vcd, eixo, linhas, t0, t1, marcas, faixas, tipo, mostrar_rotulos, altura_linha):
+    """Desenha uma janela [t0, t1] (ps) em um eixo; janelas < 5 ns usam ps no eixo x."""
+    n = len(linhas)
+    em_ps = (t1 - t0) < 5 * PS_POR_NS
+    escala = 1.0 if em_ps else 1 / PS_POR_NS
+    largura = (t1 - t0) * escala
 
-    for i, linha in enumerate(figura.linhas):
+    for t_ini, t_fim, texto in faixas:
+        if t_fim >= t0 and t_ini <= t1:
+            eixo.axvspan(max(t_ini, t0) * escala, min(t_fim, t1) * escala, color="#fde68a", alpha=0.45, lw=0, zorder=0)
+            eixo.text((max(t_ini, t0) + min(t_fim, t1)) / 2 * escala, n + 0.85, texto, fontsize=7.5, color="#92400e",
+                      ha="center", va="top")
+
+    for i, linha in enumerate(linhas):
         base = (n - 1 - i) * 1.0
         baixo, alto = base + 0.15, base + 0.75
-        mudancas = vcd.sinal(linha.nome)
-        trechos = _trechos(mudancas, t0, t1)
+        trechos = _trechos(vcd.sinal(linha.nome), t0, t1)
         eixo.axhline(base, color="#e6e6e6", lw=0.6, zorder=0)
         if vcd.largura(linha.nome) == 1:
-            transicoes = len(trechos)
-            if transicoes > 600:  # clock denso demais para a janela
+            if len(trechos) > 600:  # clock denso demais para a janela
                 eixo.fill_between([t0 * escala, t1 * escala], baixo, alto, color=linha.cor, alpha=0.25, lw=0)
                 eixo.text((t0 + t1) / 2 * escala, base + 0.45, "clock (denso nesta escala)",
                           ha="center", va="center", fontsize=7, color="#333333")
@@ -200,9 +209,9 @@ def desenhar(vcd: Vcd, figura: Figura, destino: Path) -> None:
                     nivel = (baixo + alto) / 2
                 xs += [ini * escala, fim * escala]
                 ys += [nivel, nivel]
-            eixo.plot(xs, ys, color=linha.cor, lw=1.3, drawstyle="default")
+            eixo.plot(xs, ys, color=linha.cor, lw=1.3)
         else:
-            inclinacao = largura_ns * 0.0025
+            inclinacao = largura * 0.0025
             for ini, fim, v in trechos:
                 a, b = ini * escala, fim * escala
                 d = min(inclinacao, (b - a) / 2)
@@ -213,27 +222,54 @@ def desenhar(vcd: Vcd, figura: Figura, destino: Path) -> None:
                                        facecolor="#f3d2d2" if indefinido else "#eef6ee",
                                        edgecolor="#d33" if indefinido else linha.cor, lw=1.0))
                 texto = _texto(v, linha.formato)
-                if (b - a) > largura_ns * 0.012 * max(len(texto), 2) / 2:
+                if (b - a) > largura * 0.012 * max(len(texto), 2) / 2:
                     eixo.text((a + b) / 2, meio, texto, ha="center", va="center", fontsize=7, family="monospace")
 
-    if figura.marcas:
-        for t, texto in figura.marcas(vcd):
-            if t0 <= t <= t1:
-                eixo.axvline(t * escala, color="#d97706", lw=0.9, ls="--", zorder=1)
-                eixo.text(t * escala, n - 0.05, texto, rotation=0, fontsize=7.5, color="#b45309",
-                          ha="left", va="bottom")
+    visiveis = [m for m in marcas if t0 <= m[0] <= t1 and (len(m) < 3 or m[2] in (None, tipo))]
+    for k, m in enumerate(visiveis):
+        t, texto = m[0], m[1]
+        eixo.axvline(t * escala, color="#d97706", lw=0.9, ls="--", zorder=1)
+        eixo.text(t * escala, n - 0.05 + 0.45 * (k % 2), texto, fontsize=7.5, color="#b45309",
+                  ha="right" if (t - t0) > 0.8 * (t1 - t0) else "left", va="bottom")
 
     eixo.set_yticks([(n - 1 - i) + 0.45 for i in range(n)])
-    eixo.set_yticklabels([l.rotulo for l in figura.linhas], fontsize=8, family="monospace")
+    eixo.set_yticklabels([l.rotulo for l in linhas] if mostrar_rotulos else [], fontsize=8, family="monospace")
     eixo.set_xlim(t0 * escala, t1 * escala)
-    eixo.set_ylim(-0.1, n + 0.35)
-    eixo.set_xlabel("tempo (ns)")
+    eixo.set_ylim(-0.1, n + 1.0)
+    eixo.set_xlabel("tempo (ps)" if em_ps else "tempo (ns)", fontsize=8)
+    eixo.ticklabel_format(axis="x", useOffset=False, style="plain")
+    eixo.tick_params(axis="x", labelsize=7)
     eixo.grid(axis="x", color="#eeeeee", lw=0.6)
     for lado in ("top", "right", "left"):
         eixo.spines[lado].set_visible(False)
     eixo.tick_params(axis="y", length=0)
-    eixo.set_title(f"{figura.titulo}\ncaso {figura.caso}", fontsize=10, loc="left")
-    fig.tight_layout()
+
+
+def desenhar(vcd: Vcd, figura: Figura, destino: Path) -> None:
+    """Uma janela única (`janela`) ou uma grade de painéis (`paineis`: linhas de (t0, t1, subtítulo, tipo))."""
+    marcas = figura.marcas(vcd) if figura.marcas else []
+    faixas = figura.extras["faixas"](vcd) if "faixas" in figura.extras else []
+    n = len(figura.linhas)
+    altura_linha = figura.extras.get("altura_linha", 0.42)
+    if figura.paineis:
+        grade = figura.paineis(vcd)
+        altura_painel = 1.3 + altura_linha * (n + 1.3)
+        fig = plt.figure(figsize=(16, altura_painel * len(grade) + 0.6))
+        gs = fig.add_gridspec(len(grade), 2, width_ratios=[3, 2], hspace=0.5, wspace=0.04)
+        for r, linha_painel in enumerate(grade):
+            for c, (t0, t1, sub, tipo) in enumerate(linha_painel):
+                eixo = fig.add_subplot(gs[r, c:] if len(linha_painel) == 1 else gs[r, c])
+                _desenhar_eixo(vcd, eixo, figura.linhas, t0, t1, marcas, faixas, tipo, c == 0, altura_linha)
+                eixo.set_title(sub, fontsize=8.5, loc="left", color="#333333")
+        altura_total = altura_painel * len(grade) + 0.6
+        fig.suptitle(f"{figura.titulo}  |  caso {figura.caso}", fontsize=10, x=0.01, y=1 - 0.1 / altura_total, ha="left", va="top")
+        fig.subplots_adjust(left=0.1, right=0.99, top=1 - 0.85 / altura_total, bottom=0.55 / altura_total)
+    else:
+        t0, t1 = figura.janela(vcd)
+        fig, eixo = plt.subplots(figsize=(13, 0.9 + altura_linha * (n + 1.3) + 0.6))
+        _desenhar_eixo(vcd, eixo, figura.linhas, t0, t1, marcas, faixas, None, True, altura_linha)
+        eixo.set_title(f"{figura.titulo}\ncaso {figura.caso}", fontsize=10, loc="left")
+        fig.tight_layout()
     destino.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(destino, dpi=150)
     plt.close(fig)
@@ -331,64 +367,139 @@ def janela_saida(v: Vcd):
     return inicio - _ns(100), fim + _ns(150)
 
 
-def janela_reset_inicial(v: Vcd):
-    t_a = v.primeira(f"{DUT}.reset_sender", "0")
-    t_b = v.primeira(f"{DUT}.reset_receiver", "0")
-    t_rel = max(t for t, val in v.sinal(f"{TB}.RESET") if val == "0" and t <= min(t_a, t_b))
-    return max(0, t_rel - _ns(120)), max(t_a, t_b) + _ns(120)
-
-
-def marcas_reset_inicial(v: Vcd):
-    t_a = v.primeira(f"{DUT}.reset_sender", "0")
-    t_b = v.primeira(f"{DUT}.reset_receiver", "0")
-    t_rel = max(t for t, val in v.sinal(f"{TB}.RESET") if val == "0" and t <= min(t_a, t_b))
-    return [(t_rel, "RESET↓"), (t_a, "libera A"), (t_b, "libera B")]
-
-
 def _resets_intermediarios(v: Vcd):
     """Subidas de RESET depois da primeira liberação (o reset inicial fica de fora)."""
     liberado = v.primeira(f"{DUT}.reset_sender", "0")
     return [t for t, val in v.sinal(f"{TB}.RESET") if val == "1" and t > liberado]
 
 
-def janela_reset_meio(v: Vcd):
-    resets = _resets_intermediarios(v)
-    return resets[0] - _ns(150), resets[-1] + _ns(300)
+def _descida_reset(v: Vcd, t_subida: int) -> int:
+    """Próxima descida de RESET depois de uma subida."""
+    return v.primeira(f"{TB}.RESET", "0", depois=t_subida)
 
 
-def marcas_reset_meio(v: Vcd):
+def _evento_anterior(v: Vcd, t_reset: int) -> tuple[int, str]:
+    """Última transição de REQ ou ACK antes do RESET (define 'em que fase' o reset caiu)."""
+    candidatos = []
+    for nome, rotulo in (("req", "REQ"), ("ack", "ACK")):
+        for t, val in v.sinal(f"{DUT}.{nome}"):
+            if 1 < t < t_reset:
+                candidatos.append((t, f"{rotulo}{'↑' if val == '1' else '↓'}"))
+    return max(candidatos)
+
+
+def paineis_reset_handshake(v: Vcd):
+    """Para cada RESET intermediário: visão de contexto e zoom de ±400 ps ao redor da subida."""
+    linhas = []
+    for k, t in enumerate(_resets_intermediarios(v), 1):
+        t_ev, nome_ev = _evento_anterior(v, t)
+        req = v.valor_em(f"{DUT}.req", t_ev)
+        ack = v.valor_em(f"{DUT}.ack", t_ev)
+        sub = f"Fase {k}: RESET sobe {t - t_ev} ps depois de {nome_ev} (REQ={req}, ACK={ack})"
+        linhas.append([(t - _ns(100), t + _ns(250), f"{sub} - contexto (ns)", "contexto"),
+                       (t - 400, t + 400, "zoom do instante do RESET (ps)", "zoom")])
+    return linhas
+
+
+def marcas_reset_handshake(v: Vcd):
     marcas = []
     for t in _resets_intermediarios(v):
-        req = v.valor_em(f"{DUT}.req", t - 1)
-        ack = v.valor_em(f"{DUT}.ack", t - 1)
-        marcas.append((t, f"RESET↑ com REQ={req} ACK={ack}"))
+        t_ev, nome_ev = _evento_anterior(v, t)
+        marcas.append((t, "RESET↑", "contexto"))
+        marcas.append((t, "RESET↑", "zoom"))
+        marcas.append((t_ev, nome_ev, "zoom"))
     return marcas
 
 
+def paineis_reset_simples(v: Vcd, antes_ns=300, depois_ns=450):
+    """Contexto + zoom para cada RESET intermediário."""
+    linhas = []
+    for k, t in enumerate(_resets_intermediarios(v), 1):
+        linhas.append([(t - _ns(antes_ns), t + _ns(depois_ns), f"RESET intermediário {k}: contexto (ns)", "contexto"),
+                       (t - 400, t + 400, "zoom do instante do RESET (ps)", "zoom")])
+    return linhas
+
+
+def marcas_reset_simples(v: Vcd):
+    return [(t, f"RESET↑ ({t / PS_POR_NS:.3f} ns)") for t in _resets_intermediarios(v)]
+
+
+def paineis_restart(v: Vcd):
+    """Reset depois de OUT_DONE e a transação seguinte completa."""
+    t = _resets_intermediarios(v)[0]
+    fim = v.primeira(f"{TB}.OUT_DONE", "1", depois=t)
+    return [[(t - _ns(300), t + _ns(450), "RESET depois de OUT_DONE: contexto (ns)", "contexto"),
+             (t - 400, t + 400, "zoom do instante do RESET (ps)", "zoom")],
+            [(t - _ns(100), fim + _ns(150), "Recomeço: nova captura, 16 handshakes e nova leitura até OUT_DONE (ns)", "contexto")]]
+
+
+def marcas_restart(v: Vcd):
+    t = _resets_intermediarios(v)[0]
+    out1 = v.primeira(f"{TB}.OUT_DONE", "1")
+    rx2 = v.primeira(f"{TB}.RX_DONE", "1", depois=t)
+    out2 = v.primeira(f"{TB}.OUT_DONE", "1", depois=t)
+    return [(out1, "OUT_DONE=1", "contexto"), (t, "RESET↑", "contexto"), (t, "RESET↑", "zoom"),
+            (rx2, "RX_DONE=1 (2ª transação)", "contexto"), (out2, "OUT_DONE=1 (2ª)", "contexto")]
+
+
+def paineis_reset_inicial(v: Vcd):
+    t_a = v.primeira(f"{DUT}.reset_sender", "0")
+    t_b = v.primeira(f"{DUT}.reset_receiver", "0")
+    return [[(0, max(t_a, t_b) + _ns(120), "Reset inicial até a liberação nos dois domínios (ns)", "contexto"),
+             (0, 300, "zoom de t = 0 a 300 ps: assertion assíncrona do RESET (ps)", "zoom")]]
+
+
+def marcas_reset_inicial(v: Vcd):
+    t_a = v.primeira(f"{DUT}.reset_sender", "0")
+    t_b = v.primeira(f"{DUT}.reset_receiver", "0")
+    t_rel = max(t for t, val in v.sinal(f"{TB}.RESET") if val == "0" and t <= min(t_a, t_b))
+    return [(t_rel, "RESET↓", "contexto"), (t_a, "libera A", "contexto"), (t_b, "libera B", "contexto"),
+            (v.primeira(f"{TB}.RESET", "1"), "RESET↑ (1 ps)", "zoom")]
+
+
+def faixa_clk_b_parado(v: Vcd):
+    """Intervalo em que CLK_B fica parado (>100 ns sem transição)."""
+    ant = v.sinal(f"{TB}.CLK_B")
+    return [(a[0], b[0], "CLK_B parado de propósito (TB: liberação desigual)")
+            for a, b in zip(ant, ant[1:]) if b[0] - a[0] > _ns(100)]
+
+
 def janela_backpressure(v: Vcd):
-    """Fim de uma espera longa com OUT_READY baixo e as aceitações seguintes."""
+    """Espera inteira com OUT_READY baixo: de OUT_VALID↑ até a aceitação da palavra."""
     inicio_valid = v.primeira(f"{TB}.OUT_VALID", "1")
     pronto = v.primeira(f"{TB}.OUT_READY", "1", depois=inicio_valid)
     fim = v.primeira(f"{TB}.OUT_VALID", "0", depois=pronto)
-    return pronto - _ns(600), fim + _ns(120)
+    return inicio_valid - _ns(150), fim + _ns(120)
 
 
 def marcas_backpressure(v: Vcd):
     inicio_valid = v.primeira(f"{TB}.OUT_VALID", "1")
     pronto = v.primeira(f"{TB}.OUT_READY", "1", depois=inicio_valid)
     espera = (pronto - inicio_valid) // PS_POR_NS
-    return [(pronto, f"OUT_READY↑ após {espera} ns de espera")]
+    return [(inicio_valid, "OUT_VALID↑"), (pronto, f"OUT_READY↑ após {espera} ns de espera")]
+
+
+def marcas_visao_geral(v: Vcd):
+    out1 = v.primeira(f"{TB}.OUT_DONE", "1")
+    marcas = [(v.primeira(f"{DUT}.u_sender.state", "001"), "16ª captura -> LOAD"),
+              (v.primeira(f"{TB}.RX_DONE", "1"), "RX_DONE↑"), (out1, "OUT_DONE↑")]
+    extra = v.primeira(f"{TB}.IN_VALID", "1", depois=out1)
+    marcas.append((extra, "IN_VALID↑ extra (IN_READY=0: ignorado)"))
+    return marcas
 
 
 FIGURAS = [
     Figura("onda_01_nominal_visao_geral.png", "003_nominal_complete_s1_a20_b30_p0_7",
            "Visão geral: captura das 16 palavras, 16 handshakes REQ/ACK e leitura externa",
-           [L_RESET, L_RST_A, L_RST_B, L_IN_VALID, L_IN_READY, L_S_STATE, L_CAP, L_TRF, L_REQ, L_ACK,
-            L_R_STATE, L_RCV, L_RX_DONE, L_OUT_VALID, L_OUT_READY, L_OUTC, L_OUT_DONE],
-           janela_toda,
+           [L_RESET, L_RST_A, L_RST_B, L_IN_VALID, L_IN_READY, L_CAP, L_TRF, L_REQ, L_ACK,
+            L_RCV, L_RX_DONE, L_OUT_VALID, L_OUT_READY, L_OUTC, L_OUT_DONE],
+           janela_toda, marcas_visao_geral,
            legenda="Transação completa nos clocks nominais (CLK_A 20 ns, CLK_B 30 ns). Mostra a ordem das fases: "
                    "captura em CLK_A (capture_count 0→16), 16 ciclos REQ/ACK (transfer_count e receive_count), "
-                   "RX_DONE só depois da 16ª palavra, leitura externa (output_count) e OUT_DONE no final."),
+                   "RX_DONE só depois da 16ª palavra, leitura externa (output_count) e OUT_DONE no final. Os estados das FSMs "
+                   "ficam de fora desta visão geral (são fatias ilegíveis nesta escala; aparecem nas figuras 2 a 5). "
+                   "Perto do fim, IN_VALID sobe de novo com IN_READY=0: é uma oferta extra do testbench depois de "
+                   "OUT_DONE, que não é aceita (capture_count permanece 16)."),
     Figura("onda_02_captura_entrada.png", "003_nominal_complete_s1_a20_b30_p0_7",
            "Captura das palavras de entrada (IN_VALID && IN_READY na borda de CLK_A)",
            [L_CLK_A, L_RESET, L_RST_A, L_IN_VALID, L_IN_READY, L_DATA_IN, L_CAP, L_S_STATE],
@@ -424,21 +535,34 @@ FIGURAS = [
            "Espera na saída: OUT_READY inativo (backpressure)",
            [L_CLK_B, L_OUT_VALID, L_OUT_READY, L_DATA_OUT, L_OUTC, L_R_STATE],
            janela_backpressure, marcas_backpressure,
-           legenda="Enquanto OUT_VALID está alto e OUT_READY baixo, DATA_OUT e OUT_VALID permanecem estáveis e "
-                   "output_count não avança. A palavra só é trocada depois da borda com OUT_READY alto."),
+           legenda="A janela mostra a espera inteira, de OUT_VALID↑ até a aceitação: enquanto OUT_VALID está alto e "
+                   "OUT_READY baixo, DATA_OUT e OUT_VALID permanecem estáveis e output_count não avança. A palavra "
+                   "só é trocada depois da borda com OUT_READY alto. É um único padrão de OUT_READY (seed 1)."),
     Figura("onda_08_reset_inicial.png", "001_reset_initial_s1_a20_b30_p0_7",
-           "Reset: assertion assíncrona e liberação sincronizada separadamente em cada domínio",
+           "Reset: assertion assíncrona (zoom em t = 0) e liberação sincronizada separada em cada domínio",
            [L_CLK_A, L_CLK_B, L_RESET, L_RA1, L_RA2, L_RST_A, L_RB1, L_RB2, L_RST_B, L_IN_READY],
-           janela_reset_inicial, marcas_reset_inicial,
-           legenda="Depois que RESET desce, cada reset_sync desloca 0 por dois FF no próprio clock. "
-                   "reset_sender e reset_receiver são liberados em instantes diferentes, cada um alinhado ao seu clock."),
+           None, marcas_reset_inicial,
+           legenda="Painel da esquerda: depois que RESET desce, cada reset_sync desloca 0 por dois FF no próprio "
+                   "clock; reset_sender e reset_receiver são liberados em instantes diferentes, cada um alinhado ao "
+                   "seu clock. A faixa amarela é intencional: neste cenário o testbench para CLK_B de propósito "
+                   "(`unequal_release`, `run_b=0` em `reset_epoch` de `tb_handshake.sv`) para provar a liberação "
+                   "desigual; não é defeito de clock. Painel da direita (zoom em 0 a 300 ps): RESET sobe em 1 ps, "
+                   "antes de qualquer borda de clock, e os FF e reset_sender/reset_receiver vão a 1 no mesmo "
+                   "instante, o que mostra a assertion assíncrona.",
+           extras={"faixas": faixa_clk_b_parado}, paineis=paineis_reset_inicial),
     Figura("onda_09_reset_durante_handshake.png", "011_reset_during_handshake_s1_a20_b30_p0_7",
-           "Reset assíncrono em cada fase do handshake REQ/ACK",
-           [L_CLK_A, L_CLK_B, L_RESET, L_RST_A, L_RST_B, L_S_STATE, L_TRF, L_REQ, L_ACK, L_R_STATE, L_RCV, L_IN_READY],
-           janela_reset_meio, marcas_reset_meio,
-           legenda="O teste aplica RESET em cada uma das quatro fases do handshake. Em todas, RESET alto zera "
-                   "reset_sender e reset_receiver na hora, sem esperar borda de clock: REQ, ACK, estados e "
-                   "contadores voltam ao início, e depois da liberação o Sender volta a aceitar palavras."),
+           "Reset assíncrono durante o handshake REQ/ACK (4 pontos, com zoom e sincronizadores)",
+           [L_CLK_A, L_CLK_B, L_RESET, L_RST_A, L_RST_B, L_S_STATE, L_TRF, L_REQ, L_REQ_FF1, L_REQ_FF2,
+            L_R_STATE, L_RCV, L_ACK, L_ACK_FF1, L_ACK_FF2],
+           None, marcas_reset_handshake,
+           legenda="O testbench sobe RESET 123 ps depois de cada evento do handshake (fase 1: REQ↑; fase 2: ACK↑ com "
+                   "REQ=1; fase 3: REQ↓ com ACK=1; fase 4: ACK↓, com REQ=0, ou seja, o handshake já terminou e o "
+                   "reset cai na fronteira entre dois handshakes). Como 123 ps é minúsculo frente ao período dos "
+                   "clocks, cada fase tem um painel de contexto (centenas de ns) e um zoom de ±400 ps em que se vê "
+                   "o evento, o RESET↑ e, no mesmo instante, REQ, ACK, os FF dos sincronizadores (req_sync e "
+                   "ack_sync), estados e contadores indo a 0, sem esperar borda de clock. Depois da liberação o "
+                   "Sender volta a aceitar palavras (ver `restart_after_reset`, figura 13).",
+           extras={"altura_linha": 0.3}, paineis=paineis_reset_handshake),
     Figura("onda_10_clk_a_rapido.png", "007_clk_a_faster_s1_a6_b38_p0_7",
            "Handshake com CLK_A muito mais rápido (6 ns) que CLK_B (38 ns)",
            HANDSHAKE, janela_handshake(2), marcas_handshake(2),
@@ -449,6 +573,36 @@ FIGURAS = [
            HANDSHAKE, janela_handshake(2), marcas_handshake(2),
            legenda="Com o Receiver rápido, ele espera vários ciclos de CLK_B pela descida de REQ; data_link "
                    "continua estável durante todo o ciclo."),
+    Figura("onda_12_reset_durante_saida.png", "012_reset_during_output_s1_a20_b30_p0_7",
+           "Reset durante a leitura externa: RX_DONE, OUT_VALID e contadores limpos pelo RESET",
+           [L_CLK_B, L_RESET, L_RST_A, L_RST_B, L_RX_DONE, L_OUT_VALID, L_OUT_READY, L_DATA_OUT, L_OUT_DONE,
+            L_R_STATE, L_RCV, L_OUTC, L_S_STATE, L_CAP, L_TRF, L_REQ, L_ACK, L_IN_READY],
+           None, marcas_reset_simples,
+           legenda="Dois resets intermediários do cenário `reset_during_output`, aplicados com RX_DONE=1 e OUT_VALID=1 "
+                   "(saída em andamento, OUT_DONE ainda 0; no 1º reset nenhuma palavra foi aceita, output_count=0, "
+                   "no 2º já foram aceitas 7). Em cada um, no instante do RESET (zoom de ±400 ps), "
+                   "RX_DONE e OUT_VALID caem, receiver/sender voltam ao estado inicial e receive_count, "
+                   "output_count, capture_count e transfer_count voltam a 0. O RESET sobe 123 ps depois de uma "
+                   "borda de descida de CLK_A; a limpeza é assíncrona.",
+           extras={"altura_linha": 0.3}, paineis=paineis_reset_simples),
+    Figura("onda_13_restart_apos_reset.png", "018_restart_after_reset_s1_a20_b30_p0_7",
+           "Reset depois do fim: RX_DONE e OUT_DONE persistem até o RESET, que os limpa; nova transação completa",
+           [L_RESET, L_RST_A, L_RST_B, L_IN_VALID, L_IN_READY, L_CAP, L_TRF, L_RCV, L_RX_DONE, L_OUT_VALID,
+            L_OUT_READY, L_OUTC, L_OUT_DONE],
+           None, marcas_restart,
+           legenda="Cenário `restart_after_reset`. Painel de cima: RX_DONE e OUT_DONE ficaram em 1 desde o fim da "
+                   "primeira transação e só caem no RESET (a persistência até o reset, afirmada nas figuras 4 e 5, "
+                   "fica demonstrada aqui). Painel de baixo: depois do reset o sistema refaz captura, 16 "
+                   "handshakes e leitura, e RX_DONE/OUT_DONE sobem de novo.",
+           extras={"altura_linha": 0.3}, paineis=paineis_restart),
+    Figura("onda_14_reset_durante_captura.png", "010_reset_during_capture_s1_a20_b30_p0_7",
+           "Reset durante a captura das palavras de entrada: capture_count volta a zero",
+           [L_CLK_A, L_RESET, L_RST_A, L_RST_B, L_IN_VALID, L_IN_READY, L_DATA_IN, L_CAP, L_S_STATE],
+           None, marcas_reset_simples,
+           legenda="RESET aplicado no meio da captura (capture_count=7): no instante do RESET (zoom), IN_READY cai e "
+                   "capture_count volta a 0; o Sender já estava em CAPTURE e permanece nele. Depois da liberação "
+                   "sincronizada IN_READY sobe e a captura recomeça do zero.",
+           paineis=paineis_reset_simples),
 ]
 
 
@@ -465,8 +619,16 @@ def main() -> None:
             cache[figura.caso] = Vcd(args.sim / figura.caso / "waveform.vcd")
         destino = args.saida / figura.arquivo
         desenhar(cache[figura.caso], figura, destino)
-        print(f"ok  {destino.relative_to(raiz)}")
+        print(f"ok  {_mostrar(destino, raiz)}")
     escrever_indice(args.saida)
+
+
+def _mostrar(destino: Path, raiz: Path) -> Path:
+    """Caminho relativo à raiz quando possível; absoluto se a saída estiver fora do repositório."""
+    try:
+        return destino.resolve().relative_to(raiz)
+    except ValueError:
+        return destino.resolve()
 
 
 def escrever_indice(saida: Path) -> None:
@@ -482,7 +644,21 @@ def escrever_indice(saida: Path) -> None:
         "",
         "Cada janela de tempo é escolhida pelo próprio script a partir dos eventos do VCD "
         "(subida de REQ, RX_DONE, RESET etc.). As linhas tracejadas laranja marcam esses eventos. "
-        "Trechos vermelhos indicam valor indefinido (x) antes do reset.",
+        "Trechos vermelhos indicam valor indefinido (x) antes do reset. Nos painéis de zoom o eixo está em ps.",
+        "",
+        "**Dependência:** Python 3.9+ e matplotlib (`pip install matplotlib`; testado com Python 3.14 e "
+        "matplotlib 3.11.2).",
+        "",
+        "**Natureza da evidência.** As figuras são renderizadas por este script a partir dos VCDs; não são "
+        "capturas do GTKWave. O GTKWave abre os mesmos VCDs (cada caso tem `waveform.vcd` e `.gtkw` em "
+        "`Simulacao/etapa2_reg_02/`) e é a ferramenta indicada para inspeção interativa. O leitor de VCD do "
+        "script guarda só o último valor de cada sinal por instante, então glitches de atraso zero no mesmo "
+        "timestamp não aparecem. Os valores das figuras foram conferidos contra os VCDs.",
+        "",
+        "**Limites.** Todas as figuras vêm da seed 1 e de simulação RTL com atraso zero. Elas ilustram o "
+        "comportamento funcional e a ordem dos eventos; não substituem análise de CDC/temporização e não provam "
+        "ausência de metaestabilidade. Não há figura do cenário `ratio_phase_sweep` (fases relativas dos clocks "
+        "com bordas quase coincidentes); ele é coberto só pelo regressivo.",
         "",
         "Este arquivo é gerado pelo script; não edite à mão.",
         "",

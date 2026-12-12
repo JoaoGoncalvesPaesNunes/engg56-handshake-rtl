@@ -119,6 +119,8 @@ A configuração nominal foi aberta realmente no GTKWave 3.3.116 em compositor W
 
 Configurações incluem captura, clocks/reset externo/local, REQ/ACK e estágios CDC, dados internos/externos, FSMs e contadores, valid/ready e flags. A documentação README identifica ondas representativas de nominal, gaps, stalls e resets.
 
+Figuras de formas de onda (nominal, handshake, RX_DONE/OUT_DONE, backpressure, reset inicial, reset durante captura, handshake e saída, restart após reset, clocks 6/38 e 46/6) estão em [Figuras/README.md](Figuras/README.md), renderizadas por `Scripts/gerar_figuras_ondas.py` a partir dos VCDs (seed 1, RTL com atraso zero; não substituem análise de CDC nem provam ausência de metaestabilidade).
+
 ## Checagem estrutural preliminar
 
 A versão final também passou no Yosys 0.68+ com read_verilog -sv, hierarchy -check, proc, opt, check -assert, rejeição de células latch, memory_map e nova checagem. Foram encontrados 583 bits sequenciais genéricos: 512 bits dos dois bancos em 32 células $dffe de 16 bits, 63 bits $adffe e 8 bits $adff. Não restaram memórias não mapeadas ou latches. Logs: `../LOGS/precheck_02`.

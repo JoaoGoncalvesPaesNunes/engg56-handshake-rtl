@@ -6,6 +6,8 @@ Esta matriz separa exigências do professor, decisões adicionais do usuário e 
 
 Status final da etapa 2: **RTL implementado e regressão funcional real aprovada: 60/60 execuções, 18 cenários distintos, seeds 1/7/42**. As evidências por CASE estão em `RESULTADOS_TESTES.md` e `../Simulacao/etapa2_reg_02/resumo.json`. A aprovação se limita ao modelo RTL e aos cenários executados. Requisitos de síntese detalhada e físico continuam pendentes das próximas etapas, mesmo se a etapa2 funcional for aprovada.
 
+Figuras de formas de onda que ilustram F01–F17 (captura, REQ/ACK com sincronizadores, RX_DONE/OUT_DONE, backpressure, resets): [Figuras/README.md](Figuras/README.md). São evidência ilustrativa (seed 1, simulação RTL sem atraso), não prova de CDC.
+
 ## Funcionalidade do enunciado
 
 | ID | Requisito e fonte | Implementação responsável | Verificação executada / limite |
