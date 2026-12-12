@@ -50,6 +50,21 @@ python3 Scripts/conferir_verificacao.py --run-id consolidada_local_01
 
 As saídas ficam separadas em `Simulacao/Sender`, `Receiver`, `Integracao` e `Regressoes`. `test_all` produz resumo JSON e CSV; o conferidor valida fontes/logs/VCDs e gera a matriz rastreável. `TEST_CASE=nome` seleciona um cenário da suíte independente; `CASE` continua sendo a seleção dos comandos antigos. Os alvos `wave_sender`, `wave_receiver` e `wave_integration` abrem a onda aprovada mais recente, ou a execução indicada por `RUN_ID`.
 
+### Alvos de verificação
+
+```bash
+make -f Makefile.simulation help
+make -f Makefile.simulation all          # todos, para no primeiro erro; código != 0 se algum falhar
+make -f Makefile.simulation unit         # unitários sender/receiver
+make -f Makefile.simulation cdc-unit     # unitários reset_sync/cdc_sync
+make -f Makefile.simulation e2e          # regressão de integração
+make -f Makefile.simulation stress       # estresse de clock
+make -f Makefile.simulation defeitos     # defeito injetado em cópias (exige FAIL)
+make -f Makefile.simulation metaestabilidade
+```
+
+Cada alvo imprime seu tempo (`[tempo]`). Cópias, logs e VCDs pesados dos alvos novos ficam em `Simulacao/verificacao/<RUN_ID>` (ignorado pelo Git); use `RUN_ID` novo a cada execução nos alvos individuais. No `all`, **não** passe `RUN_ID` (cada sub-alvo gera o seu): com `RUN_ID` fixo, os runners de `unit` e `e2e` colidem na mesma pasta e o `all` falha.
+
 As evidências completas da ampliação estão nas quatro subpastas `unit_20261210_01`. Para auditá-las sem simular novamente, execute `python3 Scripts/conferir_verificacao.py --run-id unit_20261210_01 --output-dir /tmp/auditoria_NOVO_ID`. O diretório de saída deve ser novo. A matriz já publicada pode ser lida diretamente, sem gerar outra cópia.
 
 Para conferir os arquivos já publicados, sem simular novamente:
