@@ -233,10 +233,10 @@ abc -script /OpenROAD-flow-scripts/flow/scripts/abc_speed.script -liberty /OpenR
 25. Executing Verilog backend.
 25.1. Executing BMUXMAP pass.
 25.2. Executing DEMUXMAP pass.
-End of script. Logfile hash: 7decf74eaf, time: 2.16s, user: 0.45s, system: 0.32s, MEM: 61.95 MB peak
+End of script. Logfile hash: 7decf74eaf, time: 2.16s, user: 0.51s, system: 0.28s, MEM: 61.82 MB peak
 Yosys 0.68+post (git sha1 a5af9d690, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
-Time spent: 64% 1x abc (1 sec), 9% 27x opt_clean (0 sec), ...
-Elapsed time: 0:02.17[h:]min:sec. CPU time: user 1.58 sys 0.59 (99%). Peak memory: 65252KB.
+Time spent: 63% 1x abc (1 sec), 9% 27x opt_clean (0 sec), ...
+Elapsed time: 0:02.17[h:]min:sec. CPU time: user 1.61 sys 0.56 (99%). Peak memory: 65436KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
 1_2_yosys              .v            2        2     1.00       63 f9ee9b7a39

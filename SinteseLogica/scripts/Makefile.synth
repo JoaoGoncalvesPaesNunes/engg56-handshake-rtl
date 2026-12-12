@@ -1,0 +1,11 @@
+# Alvo mínimo de síntese lógica (não é o Makefile.synth do professor; não gera view_rtl/view_mapped).
+# Uso, na raiz do repositório:  make -f SinteseLogica/scripts/Makefile.synth synth
+SCRIPT_DIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+
+.PHONY: synth help
+help:
+	@echo "synth: síntese genérica (Yosys) + mapeamento Nangate45/Sky130HD (ORFS, só etapa synth) + inventários"
+	@echo "Requer Docker e a imagem openroad/orfs:latest."
+
+synth:
+	bash "$(SCRIPT_DIR)/sintese_logica.sh"

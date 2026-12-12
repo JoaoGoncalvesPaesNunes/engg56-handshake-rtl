@@ -125,13 +125,13 @@ class Grafo:
                     self.cargas[net].append((celula, nome, pino))
 
     def destinos(self, net: str, vistos=None):
-        """Cargas finais da net, atravessando buffers e inversores de distribuição."""
+        """Cargas finais da net, atravessando buffers e inversores."""
         vistos = vistos if vistos is not None else set()
         if net in vistos:
             return
         vistos.add(net)
         for celula, nome, pino in self.cargas.get(net, []):
-            if re.match(r"^(BUF|CLKBUF|buf|clkbuf)", curto(celula)):
+            if re.match(r"^(BUF|CLKBUF|INV|buf|clkbuf|inv)", curto(celula)):
                 saida = next((n for c, i, p in self.instancias if i == nome for pp, n in p.items() if pp in SAIDAS), None)
                 if saida:
                     yield from self.destinos(saida, vistos)

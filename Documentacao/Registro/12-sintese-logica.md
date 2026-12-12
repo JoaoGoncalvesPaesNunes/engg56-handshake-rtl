@@ -54,12 +54,13 @@ Principais conclusões:
 
 - **Áreas de flip-flop erradas na primeira versão** (2.719,0 e 17.287,7 µm²) e categorias que não somavam o total, por ler a coluna de área arredondada. Corrigido: 2.714,3 e 17.259,1 µm², iguais à área sequencial do Yosys.
 - **Contradição 76,0% contra 75,8%** no README: resolvida pela mesma correção (75,8%).
+- **Leitura do Receiver descrita errado**: o RTL lê `storage[0]` e `storage[output_count+1]` (não `storage[output_count]`); README corrigido, e o script de classificação passou a atravessar também inversores.
 - **Classificação dos muxes imprecisa** (9 muxes de enable de contadores/controle contados como árvore de leitura, e bit 0 apontado como o que seleciona 128 muxes): agora o script classifica cada mux pela carga da saída.
 - **Linhas de resumo do `stat` lidas como célula**: a expressão regular exige área numérica.
 
 ## O que ficou de fora
 
-- Esquemáticos gráficos `view_rtl`/`view_mapped` do `Makefile.synth` do professor (a comparação genérica × mapeada é numérica).
+- Não há `Makefile.synth` do professor no repositório nem esquemáticos `view_rtl`/`view_mapped` (a comparação genérica × mapeada é numérica); existe `SinteseLogica/scripts/sintese_logica.sh` (e `Makefile.synth` mínimo ao lado, que só o chama).
 - Estimativa de caminho crítico: a síntese não recebe o período de clock; o timing é da STA física (PRs #9/#10).
 
 ## Como revisar / reproduzir

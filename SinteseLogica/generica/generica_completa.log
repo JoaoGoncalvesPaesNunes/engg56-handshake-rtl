@@ -3802,6 +3802,6 @@ Found and reported 0 problems.
         7   $_XOR_
         6   $scopeinfo
 
-End of script. Logfile hash: e127f71efc, time: 0.87s, user: 0.35s, system: 0.03s, MEM: 32.46 MB peak
+End of script. Logfile hash: e127f71efc, time: 1.11s, user: 0.58s, system: 0.05s, MEM: 32.69 MB peak
 Yosys 0.68+post (git sha1 a5af9d690, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
-Time spent: 64% 2x abc (0 sec), 8% 68x opt_clean (0 sec), ...
+Time spent: 52% 2x abc (0 sec), 11% 68x opt_clean (0 sec), ...

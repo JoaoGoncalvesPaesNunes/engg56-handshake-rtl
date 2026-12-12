@@ -78,7 +78,7 @@ Cada palavra só é gravada quando o contador aponta para ela, então cada bit p
 
 ### Leitura dos bancos (multiplexadores)
 
-Ler uma palavra do banco pelo índice do contador é um multiplexador 16:1 em cada um dos 16 bits, e há dois bancos (`DATA_LINK <= storage[transfer_count]` e `DATA_OUT <= storage[output_count]`). Cada `MUX2` da Nangate45 foi classificado pelo que sua saída alimenta (atravessando buffers) na netlist de síntese; o resultado é o mesmo na `6_final.v`:
+Ler uma palavra do banco pelo índice do contador é um multiplexador 16:1 em cada um dos 16 bits, e há dois bancos (Sender: `DATA_LINK <= storage[transfer_count]`; Receiver: `DATA_OUT <= storage[0]` em `R_PREP_OUTPUT` e `DATA_OUT <= storage[output_count[3:0] + 1]` em `R_OUTPUT`, `receiver.sv`). Cada `MUX2` da Nangate45 foi classificado pelo que sua saída alimenta (atravessando buffers e inversores) na netlist de síntese; o resultado é o mesmo na `6_final.v`:
 
 | Função dos 1.049 `MUX2` da Nangate45 | Quantidade |
 |---|---:|
@@ -88,11 +88,11 @@ Ler uma palavra do banco pelo índice do contador é um multiplexador 16:1 em ca
 | Enable dos contadores (2 em cada um de `capture_count`, `transfer_count`, `receive_count`) | 6 |
 | Enable de controle (`REQ`, `ACK`, `OUT_VALID`, 1 cada) | 3 |
 
-O mínimo de uma árvore 16:1 pura é 15 `MUX2`, ou 480 nas 32 árvores; as classes "árvore" e "carga" somam 528, pois também incluem muxes de enable dos registradores de saída e escolhas do ABC (não decompostos aqui). Os 9 muxes de enable de contadores e controle não fazem parte das árvores de leitura.
+O mínimo de uma árvore 16:1 pura é 15 `MUX2`, ou 480 nas 32 árvores; as classes "árvore" e "carga" somam 528, 48 a mais. A decomposição é compatível com o RTL (aritmética, não medida mux a mux): Sender, 240 (árvore 15 × 16, igual ao fanout de seleção medido de `transfer_count`) + 16 (hold de `DATA_LINK`) = 256; Receiver, 240 (árvore sobre `storage[output_count+1]`) + 16 (escolha entre `storage[0]` e a árvore) + 16 (hold de `DATA_OUT`) = 272; total 528. Os 9 muxes de enable de contadores e controle não fazem parte das árvores de leitura.
 
 - **Sky130HD**: a árvore usa `mux4_2` (128 = 4 por bit × 16 bits × 2 bancos no primeiro nível; 64 deles alimentam outro mux4 e os demais portas `nand2`/`o22ai`), completada por `mux2`, `mux2i` e portas `a221o`/`o22ai`. Isso explica o número maior de "outras portas lógicas" nesta plataforma. Dos 18 `mux2_2`, 2 são enables de `REQ` e `ACK`; os outros 16 e os 16 `mux2i_1` alimentam portas `o22ai`/`a31oi`.
 
-Os **buffers** (168 na Nangate45) são inseridos pelo ABC para distribuir sinais com muitas cargas. Medido na netlist de síntese (seguindo os buffers até os pinos `S` dos muxes): **`transfer_count[1]` seleciona 128 muxes**, `transfer_count[0]` seleciona 64, `[3]` seleciona 32 e `[2]` seleciona 16 (soma 240 = 15 × 16, a árvore de leitura do Sender). Cada enable de escrita alcança os 16 bits de uma palavra.
+Os **buffers** (168 na Nangate45) são inseridos pelo ABC para distribuir sinais com muitas cargas. Medido na netlist de síntese (seguindo os buffers até os pinos `S` dos muxes): **`transfer_count[1]` seleciona 128 muxes**, `transfer_count[0]` seleciona 64, `[3]` seleciona 32 e `[2]` seleciona 16 (soma 240 = 15 × 16, a árvore de leitura do Sender). No Receiver os bits de `output_count` **não** selecionam muxes diretamente: o índice é `output_count + 1`, calculado por um somador (`HA_X1`), e só `output_count[0]` chega aos pinos `S` (64) por buffer/inversor; os bits 1 a 3 alimentam `HA_X1`/`NAND3_X1`/`INV_X1` na netlist de síntese. Cada enable de escrita alcança os 16 bits de uma palavra.
 
 ### Contadores
 
@@ -132,6 +132,8 @@ DFFR_X1 \u_ack_sync.sync_ff1$_DFF_PP0_  (.D(ack), .CK(clknet_leaf_33_CLK_A), .Q(
 
 - **REQ e ACK**: `sync_ff1` recebe o sinal do outro domínio direto no pino D e é clocado pelo clock de destino (`req` em `CLK_B`, `ack` em `CLK_A`); `sync_ff2` recebe só `sync_ff1`, sem lógica no meio. É a estrutura exigida no §3.3 do enunciado.
 - **Reset**: os quatro flip-flops dos `reset_sync` são `DFFS` / `dfstp`, com set assíncrono ligado a `RESET`. Assim o reset interno vai a 1 na hora (assertion assíncrona) e só volta a 0 depois de duas bordas do clock local (deassertion síncrona), como pede o §3.5.
+
+- **Dados (bundled-data)**: o barramento `data_link[15:0]` é o único cruzamento de dados sem sincronizador. Na netlist de síntese, `data_link[i]` é o `Q` de `u_sender.DATA_LINK[i]` (`DFFR_X1`/`dfrtp_1`, `CLK_A`). Na Nangate45 ele passa por um único `BUF_X1` por bit e chega ao pino `B` de 16 `MUX2_X1` de enable (um por palavra), cada um no D de um FF de `u_receiver.storage` (`CLK_B`), e ao próprio hold-mux de `DATA_LINK`; na Sky130HD vai direto ao pino `D` dos 16 `edfxtp_1` de cada bit (256 no total; também alimenta o `o22ai` do hold). Entre o registrador de origem e o FF de captura só há buffer e mux de enable, sem lógica de origem. Exemplo: `u_receiver.storage[5][3]` tem D = `MUX2_X1(A = storage[5][3], B = data_link[3])`. A segurança do cruzamento vem do protocolo (o dado fica estável durante o handshake); o tratamento no SDC está nos PRs #9 e #10 (`SinteseFisica/comum/restricoes_cdc.tcl`).
 
 O atributo `ASYNC_REG` do RTL não muda o mapeamento no Yosys; o que garante a cadeia é a própria estrutura, que nenhuma otimização tinha como fundir. O tratamento desses caminhos no SDC está nos PRs #9 e #10.
 
@@ -187,7 +189,7 @@ O que o ABC recebe como restrição é só o arquivo `abc.constr` de cada plataf
 
 ## Limitações
 
-- **Esquemáticos**: não foram gerados os gráficos `view_rtl`/`view_mapped` do `Makefile.synth` do professor. A síntese genérica e o mapeamento foram feitos pelo Yosys e documentados numericamente (seção "Síntese genérica × mapeada").
+- **Esquemáticos e Makefile.synth**: não há `Makefile.synth` do professor neste repositório e não foram gerados os gráficos `view_rtl`/`view_mapped`. A reprodução é por `bash SinteseLogica/scripts/sintese_logica.sh` (ou `make -f SinteseLogica/scripts/Makefile.synth synth`, que só chama o script). A síntese genérica e o mapeamento foram feitos pelo Yosys e documentados numericamente (seção "Síntese genérica × mapeada").
 - **Netlist usada nos inventários**: `inventario.md` vem da **netlist de síntese** (`1_2_yosys.v`). O `inventario_pos_fisico.md` vem da `6_final.v` (pós-físico) e só difere em um ponto: dois bits de `transfer_count` na Sky130HD aparecem como `dfrtp_2` (3× `dfrtp_1` + 2× `dfrtp_2`), um redimensionamento do fluxo físico; na síntese são 5× `dfrtp_1`. As contagens de FF e a classificação dos muxes são idênticas nas duas.
 - **Sem estimativa de timing** na síntese (ver "Relação com as restrições de clock").
 
@@ -197,6 +199,7 @@ Requer Docker e a imagem `openroad/orfs:latest`. Na raiz do repositório:
 
 ```bash
 bash SinteseLogica/scripts/sintese_logica.sh
+# equivalente: make -f SinteseLogica/scripts/Makefile.synth synth
 ```
 
 O script (1) roda `sintese_generica.ys` no Yosys da imagem, com o repositório montado só para leitura; (2) roda `make synth` do ORFS nas duas plataformas com o `config.mk` de `SinteseFisica/` e copia relatórios, log, `abc.constr`, netlist e as áreas da Liberty para `orfs_*/`; (3) gera `inventario.md` e `inventario_pos_fisico.md` com `Scripts/analisar_sintese.py`. Leva cerca de 15 s.
