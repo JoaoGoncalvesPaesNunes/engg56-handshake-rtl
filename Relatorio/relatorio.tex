@@ -222,7 +222,7 @@ As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), 
 \begin{itemize}
   \item \textbf{Clocks:} períodos e fases fixos por configuração (20/30\,ns em duas fases, 6/38, 46/6, 14/22, 22/14 e 18/28\,ns), sem deriva de fase; há bordas coincidentes em 14/22, 22/14 e 18/28 (32, 32 e 27 na seed 1); e 15 das 21 configurações usam 20/30\,ns com as mesmas fases \fonte{Simulacao/Integracao/unit_20261212_m6/}.
   \item \textbf{Sincronizador de 1 FF:} detectado por inspeção estrutural, não por falha funcional (em atraso zero é quase equivalente a 2 FF).
-  \item \textbf{Emulação:} só prova tolerância do protocolo a $\pm1$ ciclo de latência; não cobre \cod{sync_ff2} metaestável, X, glitches em REQ/ACK nem a liberação de \cod{reset_sync}. Foi rodada só com Icarus 13 (Icarus 12 da VM não comprovado).
+  \item \textbf{Emulação:} só prova tolerância do protocolo a $\pm1$ ciclo de latência; não cobre \cod{sync_ff2} metaestável, X, glitches em REQ/ACK nem a liberação de \cod{reset_sync}. Foi rodada com Icarus 12.0, a versão da VM.
   \item \textbf{Abstração:} tudo é RTL de atraso zero; não há simulação pós-síntese ou pós-layout.
 \end{itemize}
 
