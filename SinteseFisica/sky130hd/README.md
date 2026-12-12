@@ -96,7 +96,26 @@ As fontes são os relatórios [A/setup](evidencias/artefatos/reports/sky130hd/ha
 
 O TNS por clock considera o pior slack por endpoint reportado, com 547 endpoints em A e 312 em B. O limite de 100.000 caminhos solicitado pelo hook não foi atingido; essa coleta não prova, por si só, que todo endpoint possível do design esteja restringido.
 
-O [log de CTS](evidencias/artefatos/logs/sky130hd/handshake_top/base/4_1_cts.log) registra árvores distintas para `CLK_A` e `CLK_B`, inicialmente com 292 e 295 sinks. As vistas das árvores de [CLK_A](evidencias/artefatos/reports/sky130hd/handshake_top/base/cts_default_CLK_A.webp) e [CLK_B](evidencias/artefatos/reports/sky130hd/handshake_top/base/cts_default_CLK_B.webp), assim como seus layouts, foram exportadas pelo fluxo.
+### `check_setup`/`check_timing`: o que existe e o que não existe nos artefatos
+
+O fluxo executa `check_setup` apenas no início do floorplan, e a saída está no [log de floorplan](evidencias/artefatos/logs/sky130hd/handshake_top/base/2_1_floorplan.log) (seção "Floorplan check_setup"), sobre o SDC de entrada da síntese (`1_synth.sdc`):
+
+```
+Warning: There is 1 input port missing set_input_delay.
+```
+
+O aviso não nomeia a porta, e o log da Nangate45 mostra exatamente o mesmo. Não há `check_setup`/`check_timing` sobre o design **final** (pós-CTS/roteamento) em nenhum artefato commitado, nem relatório de caminhos sem restrição: nenhum desses comandos aparece em `post_final.tcl`, `auditar_cdc_sta.tcl` ou `Makefile.physical` (busca por `check_setup`/`check_timing` no repositório só encontra os dois `2_1_floorplan.log`). Na prática, os relatórios por clock acima cobrem apenas endpoints já restringidos; um endpoint sem restrição ficaria de fora sem violação, e é isso que um `check_setup` final exclui.
+
+Para fechar a lacuna, `check_setup -verbose` foi rodado depois, neste trabalho de correção, sobre os artefatos finais (`6_final.odb`, `6_final.sdc`, `6_final.spef`) com `openroad/orfs:latest` (OpenROAD `26Q4-2853-g93e80ffb10`, diferente do `26Q4-518` do fluxo original) e a Liberty `sky130_fd_sc_hd__tt_025C_1v80.lib` da imagem. Script: `read_liberty`, `read_db 6_final.odb`, `read_sdc 6_final.sdc`, `source <plataforma>/setRC.tcl`, `read_spef 6_final.spef`, `check_setup -verbose`. Saída:
+
+```
+Warning: There is 1 input port missing set_input_delay.
+  RESET
+```
+
+Interpretação: o único problema reportado é `RESET` sem `set_input_delay`; não há aviso de registrador sem clock, endpoint sem restrição, loop combinacional ou clock gerado sem definição (o comando só imprime classes com ocorrências). A falta de input delay em `RESET` é coerente com o SDC: `RESET` é assíncrono, e a única exceção que o alcança é o `set_false_path -from RESET` até os quatro pinos assíncronos dos FF de reset (`restricoes_cdc.tcl`, linhas 188-191); do segundo FF de cada cadeia até os resets funcionais, recovery/removal continuam temporizados (pior recovery +19,07 ns, pior removal +0,342 ns em [cdc_recovery_removal.json](evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_recovery_removal.json)). A Nangate45 produz o mesmo aviso, apenas para `RESET`. Em `report_checks -unconstrained` da mesma sessão, os piores setups por grupo reproduzem os do fluxo: `asynchronous` +19,07, `path delay` +9,10, `CLK_A` +13,86 (`IN_READY`), `CLK_B` +22,27 ns (`DATA_OUT[11]`).
+
+`check_timing` não existe nesta versão (`invalid command name "check_timing"`); `check_setup` o substitui e cobre as mesmas classes (entradas sem delay, sem clock, endpoints sem restrição, loops, clocks gerados). Esta verificação é evidência desta correção, rodada fora do fluxo original; não está nos artefatos coletados.
 
 ## Roteamento e potência estimada
 
@@ -109,24 +128,59 @@ O roteamento detalhado reportou **zero violações DRC**, zero redes/pinos de an
 | Fuga | 0,00000852336 mW, equivalente a 8,52336 nW |
 | Total | 2,55776 mW |
 
-Esses valores são estimativas ORFS/OpenSTA com atividade padrão ou não especificada. **Não há anotação comprovada de atividade VCD/SAIF** nessa análise. Os VCDs da verificação funcional não foram presumidos como entrada de potência. As métricas da API são coletadas em W e convertidas para a tabela; a unidade nativa de potência da plataforma consta separadamente no JSON tratado.
+Por grupo, no [`6_finish.rpt`](evidencias/artefatos/reports/sky130hd/handshake_top/base/6_finish.rpt) (seção `report_power`): sequencial 1,14 mW (44,6%), combinacional 0,408 mW (15,9%), clock 1,01 mW (39,4%).
+
+### Atividade e método (R4)
+
+O 2,55776 mW é a estimativa do `report_power` do ORFS/OpenSTA no fim do fluxo com a **atividade padrão do OpenSTA**: nenhum arquivo do repositório define atividade (`config.mk`, SDC, `restricoes_cdc.tcl`, `post_final.tcl` não contêm `set_power_activity`, `read_vcd` ou `read_saif`), e os VCDs da verificação funcional não foram anotados. É, portanto, **uma estimativa com atividade padrão, não uma medida de consumo do circuito executando o protocolo**, e depende de como o OpenSTA propaga a atividade.
+
+Essa dependência foi observada na reprodução independente, com `report_power` sobre `6_final.odb` + `6_final.sdc` + `6_final.spef` (mesmo procedimento da seção anterior, imagem `openroad/orfs:latest`):
+
+| Leitura | Total | Sequencial | Combinacional | Clock |
+|---|---:|---:|---:|---:|
+| Fluxo ORFS (`6_finish.rpt`) | 2,56 mW | 1,14 mW | 0,408 mW | 1,01 mW |
+| Reprodução, atividade padrão (avisa STA-2402) | 2,26 mW | 1,12 mW | 0,130 mW | 1,01 mW |
+| Reprodução, `set_power_activity -global -activity 0.1 -duty 0.5` | 2,38 mW | 1,22 mW | 0,158 mW | 1,01 mW |
+
+A reprodução com atividade padrão emite `[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes`; repetir o comando na mesma sessão dá o mesmo valor. A diferença de 2,26 para 2,558 mW está inteira em sequencial (chaveamento 9,19 µW contra 21,3 µW) e sobretudo em combinacional (chaveamento 73,1 µW contra 225 µW); as parcelas de clock são idênticas (592 µW interna + 417 µW de chaveamento nas duas). Como o grupo de clock coincide e as outras duas parcelas são exatamente as que dependem da atividade propagada pelos registradores, a divergência é compatível com a propagação de atividade não convergida (o resultado depende do estado da sessão do STA), mas **a causa exata da diferença não foi identificada**: o `6_report.log` não registra o aviso STA-2402, e não foi possível reproduzir 2,558 mW nem com atividade padrão nem com atividade global 0,1. Na Nangate45 a mesma reprodução dá 0,367 mW contra 0,366 mW do fluxo (0,3% de diferença), sem aviso.
+
+Por isso este relatório registra as duas leituras e trata o intervalo **2,26 a 2,56 mW** como a incerteza dessa estimativa, sem tomar 2,558 mW como valor de referência reproduzível. A razão Sky130HD/Nangate45 de 7,0× (2,558/0,366) fica entre 6,2× e 7,0× conforme a leitura usada para a Sky130HD. A potência não foi validada por atividade real; para isso seria preciso anotar VCD/SAIF do testbench no `report_power`.
+
+## Dimensionamento do floorplan (R5)
+
+`CORE_UTILIZATION = 30`, `PLACE_DENSITY = 0.45`, `CORE_MARGIN = 10` e `ASPECT_RATIO = 1` ([config.mk](config.mk), linhas 14-17) são valores iniciais **escolhidos, não otimizados**, e idênticos nas duas plataformas (`diff` entre os dois `config.mk`: só o comentário e `PLATFORM`). Não houve varredura de utilização; a motivação provável (o grupo não a documentou) é deixar folga para CTS, reparo de timing e roteamento. O `config.mk` não foi alterado nesta correção.
+
+Consequências medidas:
+
+- O floorplan define o core a partir da área sintetizada: 22.756,826 µm² de instâncias a 30% resultam em core de 74.821,76 µm² e die de 295,42 × 295,42 µm ([2_1_floorplan.log](evidencias/artefatos/logs/sky130hd/handshake_top/base/2_1_floorplan.log)).
+- Depois de posicionamento, CTS e reparo a área de células cresceu de 22.760,6 µm² (floorplan) para 24.493,5 µm² (`detailedplace__design__instance__area`) e 26.635,5 µm² (`cts__design__instance__area`), e a utilização foi de 30,4% para 32,7% e 35,6% (`2_1_floorplan.json`, `3_5_place_dp.json`, `4_1_cts.json`). O núcleo final tem 74.821,8 µm² dos quais 26.635,5 são células e 48.186,2 µm² (64,4%) são fillers (`finish__design__instance__area__class:fill_cell`, `6_report.json`).
+- O die de 87.273 µm² é 3,28 vezes a área de células; na Nangate45, 22.422,1 / 5.205,89 = 4,31 (utilização final 31,5%). A Sky130HD fica mais compacta que a Nangate45 em razão die/células porque a utilização final é maior (35,6% contra 31,5%) e porque a margem fixa de 10 µm pesa menos num die maior (87.273 contra 22.422,1 µm²).
+- Efeito sobre o resultado: o fio roteado é 57.460 (unidade do ORFS) e os slacks de setup/hold e a ausência de DRC/antenas estão na [tabela comparativa](../comum/tabela_comparativa.md). Não foi rodada uma configuração mais densa para quantificar o efeito de utilização maior sobre área do die, comprimento de fio ou timing; isso fica registrado como não explorado. A utilização baixa torna o resultado conservador em roteabilidade e pouco representativo de um die dimensionado ao mínimo, e o die de 87.273 µm² não deve ser lido como a área mínima necessária.
 
 ## Diferenças observadas em relação à Nangate45
 
-Esta seção compara somente os resultados físicos das duas execuções de João, sem substituir o relatório geral do grupo.
+A comparação completa, lado a lado, com **todos os números lidos dos `6_report.json` e relatórios de cada plataforma**, fica em [`../comum/tabela_comparativa.md`](../comum/tabela_comparativa.md). Resumo das grandezas principais (fontes e demais linhas, inclusive DRC/antenas, fmax e skew, naquele arquivo):
 
 | Grandeza | Nangate45 `02` | Sky130HD `02` |
 |---|---:|---:|
 | Períodos A/B | 20 / 30 ns | 20 / 30 ns |
 | Carga física por saída | 10 fF | 10 fF |
 | Área de células sem fillers | 5.205,89 µm² | 26.635,5 µm² |
+| Die / core | 22.422,1 / 16.508,5 µm² | 87.273 / 74.821,8 µm² |
 | Utilização final | 31,5346% | 35,5987% |
 | Instâncias `stdcell` | 2.271 | 2.263 |
 | Células sequenciais | 587 | 587 |
+| Setup WS global (WNS / TNS) | +9,76416 ns (0 / 0) | +9,09761 ns (0 / 0) |
+| Hold WS global (valor do JSON) | +0,00212452 ns (é removal) | +0,291277 ns (hold de dado) |
+| Hold de dados `CLK_A` / `CLK_B` | +0,030118 / +0,030306 ns | +0,306879 / +0,291277 ns |
+| Potência total | 0,366 mW | 2,558 mW (2,26 mW na reprodução) |
+| DRC / antenas | 0 / 0 | 0 / 0 |
 
-A razão observada entre áreas é `26635.5 / 5205.89 = 5.116416...`, aproximadamente **5,116 vezes**. Ela não deve ser atribuída apenas ao quadrado da razão entre os nós tecnológicos. As bibliotecas possuem células, dimensões, modelos, opções de mapeamento e regras físicas diferentes; também variam as inserções de taps, buffers e fillers e a geometria final escolhida pelo fluxo. A quantidade semelhante de instâncias `stdcell` não implica áreas semelhantes.
+**Hold da Nangate45.** O +0,00212452 ns de `finish__timing__hold__ws` é um **removal** (`u_reset_a.reset_ff2` → `u_sender.DATA_LINK[14]/RN`, grupo `asynchronous`), conforme o caminho `report_checks -path_delay min` em `6_finish.rpt` e `cdc_recovery_removal.rpt`; o pior hold de dado na Nangate45 é +0,030 ns. Em Sky130HD o pior removal é +0,342 ns e o +0,291277 ns do JSON é hold de dado. Os dois números não medem a mesma coisa.
 
-Os clocks e as cargas físicas são comparáveis nas hipóteses adotadas, mas as bibliotecas e condições de caracterização são distintas: Nangate45 usa a biblioteca típica a 1,1 V e Sky130HD usa TT/25 °C/1,8 V. Os slacks e a potência são resultados dessas condições e restrições, não uma medição de processos normalizada. A comparação de área tem como fonte os [resultados Nangate45](../nangate45/evidencias/metricas_tratadas.json) e os [resultados Sky130HD](evidencias/metricas_tratadas.json).
+**Razão de área 5,116× (`26635.5 / 5205.89`).** As duas execuções têm quase o mesmo número de instâncias (2.263 e 2.271); a razão é a da área média por célula (11,770 contra 2,292 µm², 5,135×) vezes 0,996. Os sequenciais, 587 em cada, respondem por 67,9% da diferença: 17.261,6 contra 2.714,26 µm² (6,36×), principalmente o banco de 512 bits, que ocupa `512 sky130_fd_sc_hd__edfxtp_1` (1,54E+04 µm²) contra `512 DFF_X1` mais muxes (2,32E+03 µm² mais MUX2) em `synth_stat.txt`. Sequenciais são 75,84% da área sintetizada Sky130HD e 53,75% da Nangate45. O restante vem de combinacional (14,5%), buffers de clock (7,0%), taps (5,4%) e reparo (3,0%). A decomposição completa por classe está em [tabela_comparativa.md](../comum/tabela_comparativa.md). A explicação de que as células Sky130HD são maiores é consistente com essas áreas por célula, mas não foi checada contra LEF/Liberty.
+
+Os clocks e as cargas físicas são comparáveis nas hipóteses adotadas, mas as bibliotecas e condições de caracterização são distintas: Nangate45 usa a biblioteca típica a 1,1 V e Sky130HD usa TT/25 °C/1,8 V. Os slacks e a potência são resultados dessas condições e restrições, não uma medição de processos normalizada. Fontes: [Nangate45](../nangate45/evidencias/metricas_tratadas.json) e [Sky130HD](evidencias/metricas_tratadas.json).
 
 ## Layout e artefatos finais
 
