@@ -1,0 +1,86 @@
+VCD info: dumpfile waveform.vcd opened for output.
+TB_START MODULE=sender CASE=reset_during_capture SEED=42 PERIOD_NS=20
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=830.001 from=S_CAPTURE to=S_LOAD accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=850.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=870.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=930.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=990.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1010.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1030.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1090.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1150.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1170.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1190.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1250.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1310.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1330.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1350.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1410.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1470.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1490.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1510.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1570.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1630.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1650.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1670.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1730.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1790.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1810.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1830.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1890.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1950.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1970.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=1990.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2050.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2110.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2130.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2150.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2210.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2270.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2290.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2310.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2370.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2430.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2450.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2470.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2530.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2590.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2610.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2630.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2690.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2750.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2770.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2790.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2850.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2910.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2930.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=2950.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3010.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3070.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3090.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3110.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3170.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3230.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3250.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3270.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3330.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=reset_during_capture TIME_NS=3390.001 from=S_WAIT_ACK_LOW to=S_DONE accepted=16 transferred=16
+COVER_STATE MODULE=sender state=S_CAPTURE observations=35
+COVER_STATE MODULE=sender state=S_LOAD observations=16
+COVER_STATE MODULE=sender state=S_ASSERT_REQ observations=16
+COVER_STATE MODULE=sender state=S_WAIT_ACK_HIGH observations=48
+COVER_STATE MODULE=sender state=S_WAIT_ACK_LOW observations=48
+COVER_STATE MODULE=sender state=S_DONE observations=13
+COVER_TRANSITION MODULE=sender from=S_CAPTURE to=S_CAPTURE count=35
+COVER_TRANSITION MODULE=sender from=S_CAPTURE to=S_LOAD count=1
+COVER_TRANSITION MODULE=sender from=S_LOAD to=S_ASSERT_REQ count=16
+COVER_TRANSITION MODULE=sender from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH count=16
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_HIGH count=32
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW count=16
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_LOW to=S_LOAD count=15
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_LOW to=S_WAIT_ACK_LOW count=32
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_LOW to=S_DONE count=1
+COVER_TRANSITION MODULE=sender from=S_DONE to=S_DONE count=12
+PASS MODULE=sender CASE=reset_during_capture SEED=42
+TB_RESULT {"case":"reset_during_capture","seed":42,"status":"PASS","accepted":16,"transferred":16,"checks":1736,"completed_transactions":1,"states_visited":63,"transitions_visited":35204923651,"total_accepted":23,"total_transferred":16,"req_rises":16,"ack_rises":16,"wait_ack_high_cycles":32,"wait_ack_low_cycles":32,"rejected_offers":12,"input_gap_cycles":13,"resets":2,"reset_transfer_phases":0,"reset_transfer_phase_mask":0,"stability_checks":96,"ack_high_delay_seen":2,"ack_low_delay_seen":2}
+/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/Testbenches/tb_sender.sv:404: $finish called at 3640001 (1ps)

@@ -1,0 +1,31 @@
+{
+  "bench": "sender",
+  "injection": "DATA_LINK <= storage[transfer_count[3:0]] ^ 16'h0001;",
+  "original_rtl_sha256": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+  "mutant_sha256": "61b816333a94c1a134421c06c3e6fcb1c688627c3a93952929430e36b3d99799",
+  "compile": {
+    "start_utc": "2026-12-11T11:04:49.676600+00:00",
+    "end_utc": "2026-12-11T11:04:49.801666+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "execution": {
+    "start_utc": "2026-12-11T11:04:49.806939+00:00",
+    "end_utc": "2026-12-11T11:04:49.845631+00:00",
+    "exit_code": 1,
+    "timeout": false
+  },
+  "expected": "FAIL do testbench e exit 1 por erro de dados injetado",
+  "metrics": {
+    "case": "capture_consecutive",
+    "seed": 1,
+    "status": "FAIL",
+    "accepted": 16,
+    "transferred": 0,
+    "checks": 152,
+    "completed_transactions": 0,
+    "states_visited": 7
+  },
+  "checker_detected_injection": true,
+  "status": "PASS"
+}

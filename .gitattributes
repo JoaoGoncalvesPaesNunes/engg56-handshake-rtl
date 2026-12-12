@@ -1,3 +1,20 @@
-# Preserva os bytes efetivamente simulados, inclusive os finais de linha.
-# Os hashes dos seis SystemVerilog são os da regressão final preservada.
-* -text
+# Fontes portateis; Icarus e scripts Linux recebem LF em qualquer checkout.
+*.sv text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.tcl text eol=lf
+Makefile* text eol=lf
+
+# Evidencias devem conservar seus bytes/hashes, inclusive CSV com CRLF.
+Simulacao/** -text
+LOGS/** -text
+Documentacao/Verificacao/** -text
+Documentacao/Figuras/VerificacaoFuncional/** -text
+
+# Evita milhoes de linhas de transicoes/comandos graficos no diff do PR.
+# O conteudo original continua disponivel para download e auditoria.
+*.vcd -text -diff
+*.ps -text -diff
+*.svg -text
+# Guia em PDF: preservar bytes e evitar diff textual do arquivo binario.
+Documentacao/Guias/ENGG56_Guia_dos_Tres_Testbenches.pdf -text -diff

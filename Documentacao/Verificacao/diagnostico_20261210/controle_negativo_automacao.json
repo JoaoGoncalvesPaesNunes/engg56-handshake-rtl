@@ -1,0 +1,19 @@
+{
+  "run_id": "negativo_automacao_20261210_01",
+  "start_utc": "2026-12-10T23:18:57.856418+00:00",
+  "status": "FAIL",
+  "benches": {
+    "sender": {
+      "status": "FAIL",
+      "passed": 0,
+      "failed": 1,
+      "distinct_scenarios": 0,
+      "executions": 0,
+      "summary": "Simulacao\\Sender\\negativo_automacao_20261210_01\\resumo.json"
+    }
+  },
+  "passed": 0,
+  "failed": 1,
+  "automatic_checks": 0,
+  "end_utc": "2026-12-10T23:18:57.897526+00:00"
+}

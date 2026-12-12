@@ -1,0 +1,11 @@
+
+GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+
+[0] start time.
+[6460001] end time.
+GTKWAVE | Executing Tcl script '/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Scripts/capturar_ondas_gtkwave.tcl'
+GTKWAVE | Print using 'PS'
+GTKWAVE | Print using 'Letter (8.5" x 11")'
+GTKWAVE | Print using 'Full'
+GTKWAVE | Filename '/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/integration_03/waveform.ps'
+GTKWAVE | Filename '/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/integration_03/waveform.png'

@@ -1,0 +1,18 @@
+{
+  "bench": "receiver",
+  "label": "010_restart_after_reset_s1",
+  "case": "restart_after_reset",
+  "seed": 1,
+  "status": "FAIL",
+  "execution": {
+    "start_utc": "2026-12-10T23:26:03.985520+00:00",
+    "end_utc": "2026-12-10T23:26:05.271753+00:00",
+    "exit_code": -6,
+    "timeout": false
+  },
+  "metrics": null,
+  "vcd": "010_restart_after_reset_s1/waveform.vcd",
+  "gtkw": "010_restart_after_reset_s1/waveform.gtkw",
+  "vcd_bytes": 0,
+  "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

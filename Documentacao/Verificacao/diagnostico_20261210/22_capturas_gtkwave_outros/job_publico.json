@@ -1,0 +1,6 @@
+{
+  "label": "22_capturas_gtkwave_outros",
+  "timeout_ms": 240000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "command": "set -e\nprintf 'FERRAMENTAS_RENDER\\n'\ncommand -v gs pdftoppm pdftocairo convert || true\nbash Scripts/capturar_ondas_gtkwave.sh Simulacao/Receiver/unit_20261210_01/004_backpressure_varied_s1/waveform.vcd Simulacao/Receiver/unit_20261210_01/004_backpressure_varied_s1/waveform.gtkw Simulacao/CapturasGTKWave/receiver_01\nbash Scripts/capturar_ondas_gtkwave.sh Simulacao/Integracao/unit_20261210_01/003_nominal_complete_s1_a20_b30_p0_7/waveform.vcd Simulacao/Integracao/unit_20261210_01/003_nominal_complete_s1_a20_b30_p0_7/waveform.gtkw Simulacao/CapturasGTKWave/integration_01\n"
+}

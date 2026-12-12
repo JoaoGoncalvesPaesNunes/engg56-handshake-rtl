@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/ControlesNegativos/negativo_20261211_01/sender/controle.vvp",
+    "+CASE=capture_consecutive",
+    "+SEED=1",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/ControlesNegativos/negativo_20261211_01/sender",
+  "utc": "2026-12-11T11:04:49.801778+00:00"
+}

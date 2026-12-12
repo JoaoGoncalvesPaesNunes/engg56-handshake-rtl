@@ -1,0 +1,6 @@
+VCD info: dumpfile waveform.vcd opened for output.
+TB_START CASE=reset_release_b_first SEED=1 A_PERIOD_NS=20 B_PERIOD_NS=30 PHASE_A_NS=0 PHASE_B_NS=7
+RESET_CHECKS A=324 B=221 ASYNC=2
+PASS CASE=reset_release_b_first SEED=1
+TB_RESULT {"case":"reset_release_b_first","seed":1,"status":"PASS","accepted":16,"captured":16,"delivered":16,"req_rises":16,"ack_rises":16,"handshake_cycles":16,"sender_completed":16,"completed_transactions":1,"total_inputs":16,"total_captures":16,"total_outputs":16,"checks":5593,"stall_checks":0,"resets":2,"handshake_reset_phases":0,"output_reset_positions":0,"a_period_ns":20,"b_period_ns":30,"phase_a_ns":0,"phase_b_ns":7,"reset_release_events_a":2,"reset_release_events_b":2,"reset_release_transition_checks_a":4,"reset_release_transition_checks_b":4,"reset_release_falls_a":2,"reset_release_falls_b":2,"directed_a_first_checks":0,"directed_b_first_checks":1,"cdc_functional_checks":537,"control_reset_checks":10,"protocol_cause_checks":64,"req_ff_disagreements":32,"ack_ff_disagreements":32,"measured_handshake_reset_phases":0,"measured_handshake_reset_mask":0,"measured_output_reset_positions":0}
+/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/tb_handshake.sv:538: $finish called at 6790001 (1ps)

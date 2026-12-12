@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/bin/tb_sender.vvp",
+    "+CASE=reset_during_transfer",
+    "+SEED=42",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/026_reset_during_transfer_s42",
+  "utc": "2026-12-10T23:28:44.299663+00:00"
+}

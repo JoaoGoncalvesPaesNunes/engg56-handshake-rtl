@@ -1,0 +1,6 @@
+{
+  "label": "16_verificacao_smoke_02",
+  "timeout_ms": 240000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03",
+  "command": "set -e\ndate -u\ncommand -v iverilog vvp python3 make\nmake -f Makefile.simulation test_all RUN_ID=smoke_02 SEEDS=1\n"
+}

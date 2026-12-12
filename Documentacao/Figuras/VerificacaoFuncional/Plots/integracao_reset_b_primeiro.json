@@ -1,0 +1,1604 @@
+{
+  "schema_version": 1,
+  "notice": "Gráfico derivado do VCD real; não é captura do GTKWave",
+  "generated_utc": "2026-12-11T11:12:21.679416+00:00",
+  "bench": "integration",
+  "source": {
+    "path": "C:\\PCID\\GITHUB\\engg56-handshake-rtl\\Simulacao\\Integracao\\unit_20261210_01\\021_reset_release_b_first_s1_a20_b30_p0_7\\waveform.vcd",
+    "bytes": 87042,
+    "sha256": "507544efae67b8f31bb6c08a0befc3ac7d5c30f01c7922a6198631db7d004de6",
+    "vcd_date_as_reported": "Thu Dec 10 20:28:56 2026",
+    "vcd_version": "Icarus Verilog"
+  },
+  "timebase": {
+    "magnitude": 1,
+    "unit": "ps",
+    "ns_per_tick": 0.001
+  },
+  "full_interval_ns": [
+    0,
+    6790.001
+  ],
+  "plotted_interval_ns": [
+    0.0,
+    700.0
+  ],
+  "last_vcd_tick": 6790001,
+  "interpolation": false,
+  "value_at_same_timestamp": "last change wins",
+  "undefined_policy": "X/Z preservados em binary e hachurados; ND indica ausencia de valor anterior",
+  "signals": [
+    {
+      "path": "tb_handshake.CLK_A",
+      "label": "CLK_A",
+      "width": 1,
+      "range": "",
+      "code": "&",
+      "aliases": [
+        "tb_handshake.CLK_A",
+        "tb_handshake.dut.CLK_A",
+        "tb_handshake.dut.u_ack_sync.CLK",
+        "tb_handshake.dut.u_reset_a.CLK",
+        "tb_handshake.dut.u_sender.CLK_A"
+      ],
+      "source_change_count": 659,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 10.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 10.001,
+          "end_ns": 20.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 20.001,
+          "end_ns": 30.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 30.001,
+          "end_ns": 40.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 40.001,
+          "end_ns": 50.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 50.001,
+          "end_ns": 60.001000000000005,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 60.001000000000005,
+          "end_ns": 70.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 70.001,
+          "end_ns": 80.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 80.001,
+          "end_ns": 90.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 90.001,
+          "end_ns": 100.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 100.001,
+          "end_ns": 110.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 110.001,
+          "end_ns": 120.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 120.001,
+          "end_ns": 130.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 130.001,
+          "end_ns": 140.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 140.001,
+          "end_ns": 150.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 150.001,
+          "end_ns": 160.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 160.001,
+          "end_ns": 170.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 170.001,
+          "end_ns": 180.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 180.001,
+          "end_ns": 400.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 400.00100000000003,
+          "end_ns": 410.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 410.00100000000003,
+          "end_ns": 420.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 420.00100000000003,
+          "end_ns": 430.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 430.00100000000003,
+          "end_ns": 440.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 440.00100000000003,
+          "end_ns": 450.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 450.00100000000003,
+          "end_ns": 460.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 460.00100000000003,
+          "end_ns": 470.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 470.00100000000003,
+          "end_ns": 480.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 480.00100000000003,
+          "end_ns": 490.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 490.00100000000003,
+          "end_ns": 500.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 500.00100000000003,
+          "end_ns": 510.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 510.00100000000003,
+          "end_ns": 520.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 520.001,
+          "end_ns": 530.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 530.001,
+          "end_ns": 540.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 540.001,
+          "end_ns": 550.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 550.001,
+          "end_ns": 560.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 560.001,
+          "end_ns": 570.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 570.001,
+          "end_ns": 580.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 580.001,
+          "end_ns": 590.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 590.001,
+          "end_ns": 600.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 600.001,
+          "end_ns": 610.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 610.001,
+          "end_ns": 620.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 620.001,
+          "end_ns": 630.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 630.001,
+          "end_ns": 640.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 640.001,
+          "end_ns": 650.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 650.001,
+          "end_ns": 660.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 660.001,
+          "end_ns": 670.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 670.001,
+          "end_ns": 680.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 680.001,
+          "end_ns": 690.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 690.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.CLK_B",
+      "label": "CLK_B",
+      "width": 1,
+      "range": "",
+      "code": "'",
+      "aliases": [
+        "tb_handshake.CLK_B",
+        "tb_handshake.dut.CLK_B",
+        "tb_handshake.dut.u_receiver.CLK_B",
+        "tb_handshake.dut.u_req_sync.CLK",
+        "tb_handshake.dut.u_reset_b.CLK"
+      ],
+      "source_change_count": 453,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 22.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 22.001,
+          "end_ns": 37.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 37.001,
+          "end_ns": 52.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 52.001,
+          "end_ns": 67.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 67.001,
+          "end_ns": 82.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 82.001,
+          "end_ns": 97.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 97.001,
+          "end_ns": 112.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 112.001,
+          "end_ns": 127.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 127.001,
+          "end_ns": 142.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 142.001,
+          "end_ns": 157.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 157.001,
+          "end_ns": 172.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 172.001,
+          "end_ns": 187.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 187.001,
+          "end_ns": 202.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 202.001,
+          "end_ns": 217.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 217.001,
+          "end_ns": 232.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 232.001,
+          "end_ns": 247.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 247.001,
+          "end_ns": 262.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 262.00100000000003,
+          "end_ns": 277.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 277.00100000000003,
+          "end_ns": 292.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 292.00100000000003,
+          "end_ns": 307.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 307.00100000000003,
+          "end_ns": 322.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 322.00100000000003,
+          "end_ns": 337.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 337.00100000000003,
+          "end_ns": 352.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 352.00100000000003,
+          "end_ns": 367.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 367.00100000000003,
+          "end_ns": 382.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 382.00100000000003,
+          "end_ns": 397.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 397.00100000000003,
+          "end_ns": 412.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 412.00100000000003,
+          "end_ns": 427.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 427.00100000000003,
+          "end_ns": 442.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 442.00100000000003,
+          "end_ns": 457.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 457.00100000000003,
+          "end_ns": 472.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 472.00100000000003,
+          "end_ns": 487.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 487.00100000000003,
+          "end_ns": 502.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 502.00100000000003,
+          "end_ns": 517.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 517.001,
+          "end_ns": 532.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 532.001,
+          "end_ns": 547.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 547.001,
+          "end_ns": 562.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 562.001,
+          "end_ns": 577.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 577.001,
+          "end_ns": 592.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 592.001,
+          "end_ns": 607.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 607.001,
+          "end_ns": 622.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 622.001,
+          "end_ns": 637.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 637.001,
+          "end_ns": 652.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 652.001,
+          "end_ns": 667.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 667.001,
+          "end_ns": 682.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 682.001,
+          "end_ns": 697.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 697.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": null
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.RESET",
+      "label": "RESET",
+      "width": 1,
+      "range": "",
+      "code": "+",
+      "aliases": [
+        "tb_handshake.RESET",
+        "tb_handshake.dut.RESET",
+        "tb_handshake.dut.u_reset_a.ASYNC_RESET",
+        "tb_handshake.dut.u_reset_b.ASYNC_RESET"
+      ],
+      "source_change_count": 5,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 80.272,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 80.272,
+          "end_ns": 160.124,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 160.124,
+          "end_ns": 247.272,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 247.272,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.reset_sender",
+      "label": "dut.reset_sender",
+      "width": 1,
+      "range": "",
+      "code": "q",
+      "aliases": [
+        "tb_handshake.dut.reset_sender",
+        "tb_handshake.dut.u_ack_sync.RESET_SYNC",
+        "tb_handshake.dut.u_reset_a.SYNC_RESET",
+        "tb_handshake.dut.u_sender.RESET_A"
+      ],
+      "source_change_count": 5,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 110.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 110.001,
+          "end_ns": 160.124,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 160.124,
+          "end_ns": 420.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 420.00100000000003,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.reset_receiver",
+      "label": "dut.reset_receiver",
+      "width": 1,
+      "range": "",
+      "code": "r",
+      "aliases": [
+        "tb_handshake.dut.reset_receiver",
+        "tb_handshake.dut.u_receiver.RESET_B",
+        "tb_handshake.dut.u_req_sync.RESET_SYNC",
+        "tb_handshake.dut.u_reset_b.SYNC_RESET"
+      ],
+      "source_change_count": 5,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 112.001,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 112.001,
+          "end_ns": 160.124,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 160.124,
+          "end_ns": 292.00100000000003,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 292.00100000000003,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.IN_VALID",
+      "label": "IN_VALID",
+      "width": 1,
+      "range": "",
+      "code": ")",
+      "aliases": [
+        "tb_handshake.IN_VALID",
+        "tb_handshake.dut.IN_VALID",
+        "tb_handshake.dut.u_sender.IN_VALID"
+      ],
+      "source_change_count": 5,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 470.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 470.00100000000003,
+          "end_ns": 700.0,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.IN_READY",
+      "label": "IN_READY",
+      "width": 1,
+      "range": "",
+      "code": "$",
+      "aliases": [
+        "tb_handshake.IN_READY",
+        "tb_handshake.dut.IN_READY",
+        "tb_handshake.dut.u_sender.IN_READY"
+      ],
+      "source_change_count": 5,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 110.001,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 110.001,
+          "end_ns": 160.124,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 160.124,
+          "end_ns": 420.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 420.00100000000003,
+          "end_ns": 700.0,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.DATA_IN",
+      "label": "DATA_IN",
+      "width": 16,
+      "range": "[15:0]",
+      "code": "(",
+      "aliases": [
+        "tb_handshake.DATA_IN"
+      ],
+      "source_change_count": 18,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 470.00100000000003,
+          "binary": "0000000000000000",
+          "display": "0x0000",
+          "plot_label": "0x0000"
+        },
+        {
+          "start_ns": 470.00100000000003,
+          "end_ns": 490.00100000000003,
+          "binary": "0000011001100011",
+          "display": "0x0663",
+          "plot_label": "0x0663"
+        },
+        {
+          "start_ns": 490.00100000000003,
+          "end_ns": 510.00100000000003,
+          "binary": "1111100110011100",
+          "display": "0xF99C",
+          "plot_label": "0xF99C"
+        },
+        {
+          "start_ns": 510.00100000000003,
+          "end_ns": 530.001,
+          "binary": "1000011001100011",
+          "display": "0x8663",
+          "plot_label": "0x8663"
+        },
+        {
+          "start_ns": 530.001,
+          "end_ns": 550.001,
+          "binary": "0000011001100010",
+          "display": "0x0662",
+          "plot_label": "0x0662"
+        },
+        {
+          "start_ns": 550.001,
+          "end_ns": 570.001,
+          "binary": "1010001100111001",
+          "display": "0xA339",
+          "plot_label": "0xA339"
+        },
+        {
+          "start_ns": 570.001,
+          "end_ns": 590.001,
+          "binary": "0101110011000110",
+          "display": "0x5CC6",
+          "plot_label": "0x5CC6"
+        },
+        {
+          "start_ns": 590.001,
+          "end_ns": 610.001,
+          "binary": "0001010001010111",
+          "display": "0x1457",
+          "plot_label": "0x1457"
+        },
+        {
+          "start_ns": 610.001,
+          "end_ns": 630.001,
+          "binary": "1111100010111111",
+          "display": "0xF8BF",
+          "plot_label": "0xF8BF"
+        },
+        {
+          "start_ns": 630.001,
+          "end_ns": 650.001,
+          "binary": "0000011010011100",
+          "display": "0x069C",
+          "plot_label": "0x069C"
+        },
+        {
+          "start_ns": 650.001,
+          "end_ns": 670.001,
+          "binary": "1111100101100011",
+          "display": "0xF963",
+          "plot_label": "0xF963"
+        },
+        {
+          "start_ns": 670.001,
+          "end_ns": 690.001,
+          "binary": "0101001100110110",
+          "display": "0x5336",
+          "plot_label": "0x5336"
+        },
+        {
+          "start_ns": 690.001,
+          "end_ns": 700.0,
+          "binary": "1010110011001001",
+          "display": "0xACC9",
+          "plot_label": null
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.req",
+      "label": "dut.req",
+      "width": 1,
+      "range": "",
+      "code": "t",
+      "aliases": [
+        "tb_handshake.dut.req",
+        "tb_handshake.dut.u_req_sync.ASYNC_IN",
+        "tb_handshake.dut.u_sender.REQ"
+      ],
+      "source_change_count": 34,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.req_sync_b",
+      "label": "dut.req_sync_b",
+      "width": 1,
+      "range": "",
+      "code": "s",
+      "aliases": [
+        "tb_handshake.dut.req_sync_b",
+        "tb_handshake.dut.u_receiver.REQ_SYNC",
+        "tb_handshake.dut.u_req_sync.SYNC_OUT"
+      ],
+      "source_change_count": 34,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.ack",
+      "label": "dut.ack",
+      "width": 1,
+      "range": "",
+      "code": "w",
+      "aliases": [
+        "tb_handshake.dut.ack",
+        "tb_handshake.dut.u_ack_sync.ASYNC_IN",
+        "tb_handshake.dut.u_receiver.ACK"
+      ],
+      "source_change_count": 34,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.ack_sync_a",
+      "label": "dut.ack_sync_a",
+      "width": 1,
+      "range": "",
+      "code": "v",
+      "aliases": [
+        "tb_handshake.dut.ack_sync_a",
+        "tb_handshake.dut.u_ack_sync.SYNC_OUT",
+        "tb_handshake.dut.u_sender.ACK_SYNC"
+      ],
+      "source_change_count": 34,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.data_link",
+      "label": "dut.data_link",
+      "width": 16,
+      "range": "[15:0]",
+      "code": "u",
+      "aliases": [
+        "tb_handshake.dut.data_link"
+      ],
+      "source_change_count": 18,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxxxxxxxxxxxxxxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0000000000000000",
+          "display": "0x0000",
+          "plot_label": "0x0000"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.RX_DONE",
+      "label": "RX_DONE",
+      "width": 1,
+      "range": "",
+      "code": "!",
+      "aliases": [
+        "tb_handshake.RX_DONE",
+        "tb_handshake.dut.RX_DONE",
+        "tb_handshake.dut.u_receiver.RX_DONE"
+      ],
+      "source_change_count": 3,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.OUT_VALID",
+      "label": "OUT_VALID",
+      "width": 1,
+      "range": "",
+      "code": "\"",
+      "aliases": [
+        "tb_handshake.OUT_VALID",
+        "tb_handshake.dut.OUT_VALID",
+        "tb_handshake.dut.u_receiver.OUT_VALID"
+      ],
+      "source_change_count": 4,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.OUT_READY",
+      "label": "OUT_READY",
+      "width": 1,
+      "range": "",
+      "code": "*",
+      "aliases": [
+        "tb_handshake.OUT_READY",
+        "tb_handshake.dut.OUT_READY",
+        "tb_handshake.dut.u_receiver.OUT_READY"
+      ],
+      "source_change_count": 2,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 457.00100000000003,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 457.00100000000003,
+          "end_ns": 700.0,
+          "binary": "1",
+          "display": "1",
+          "plot_label": "1"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.DATA_OUT",
+      "label": "DATA_OUT",
+      "width": 16,
+      "range": "[15:0]",
+      "code": "%",
+      "aliases": [
+        "tb_handshake.DATA_OUT"
+      ],
+      "source_change_count": 18,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxxxxxxxxxxxxxxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0000000000000000",
+          "display": "0x0000",
+          "plot_label": "0x0000"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.OUT_DONE",
+      "label": "OUT_DONE",
+      "width": 1,
+      "range": "",
+      "code": "#",
+      "aliases": [
+        "tb_handshake.OUT_DONE",
+        "tb_handshake.dut.OUT_DONE",
+        "tb_handshake.dut.u_receiver.OUT_DONE"
+      ],
+      "source_change_count": 3,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "x",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "0",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.u_sender.state",
+      "label": "dut.u_sender.state",
+      "width": 3,
+      "range": "[2:0]",
+      "code": "-\"",
+      "aliases": [
+        "tb_handshake.dut.u_sender.state"
+      ],
+      "source_change_count": 67,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "000",
+          "display": "CAPTURE",
+          "plot_label": "CAPTURE"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.u_sender.capture_count",
+      "label": "dut.u_sender.capture_count",
+      "width": 5,
+      "range": "[4:0]",
+      "code": "+\"",
+      "aliases": [
+        "tb_handshake.dut.u_sender.capture_count"
+      ],
+      "source_change_count": 18,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxxxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 480.00100000000003,
+          "binary": "00000",
+          "display": "0",
+          "plot_label": "0"
+        },
+        {
+          "start_ns": 480.00100000000003,
+          "end_ns": 500.00100000000003,
+          "binary": "00001",
+          "display": "1",
+          "plot_label": "1"
+        },
+        {
+          "start_ns": 500.00100000000003,
+          "end_ns": 520.001,
+          "binary": "00010",
+          "display": "2",
+          "plot_label": "2"
+        },
+        {
+          "start_ns": 520.001,
+          "end_ns": 540.001,
+          "binary": "00011",
+          "display": "3",
+          "plot_label": "3"
+        },
+        {
+          "start_ns": 540.001,
+          "end_ns": 560.001,
+          "binary": "00100",
+          "display": "4",
+          "plot_label": "4"
+        },
+        {
+          "start_ns": 560.001,
+          "end_ns": 580.001,
+          "binary": "00101",
+          "display": "5",
+          "plot_label": "5"
+        },
+        {
+          "start_ns": 580.001,
+          "end_ns": 600.001,
+          "binary": "00110",
+          "display": "6",
+          "plot_label": "6"
+        },
+        {
+          "start_ns": 600.001,
+          "end_ns": 620.001,
+          "binary": "00111",
+          "display": "7",
+          "plot_label": "7"
+        },
+        {
+          "start_ns": 620.001,
+          "end_ns": 640.001,
+          "binary": "01000",
+          "display": "8",
+          "plot_label": "8"
+        },
+        {
+          "start_ns": 640.001,
+          "end_ns": 660.001,
+          "binary": "01001",
+          "display": "9",
+          "plot_label": "9"
+        },
+        {
+          "start_ns": 660.001,
+          "end_ns": 680.001,
+          "binary": "01010",
+          "display": "10",
+          "plot_label": "10"
+        },
+        {
+          "start_ns": 680.001,
+          "end_ns": 700.0,
+          "binary": "01011",
+          "display": "11",
+          "plot_label": "11"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.u_sender.transfer_count",
+      "label": "dut.u_sender.transfer_count",
+      "width": 5,
+      "range": "[4:0]",
+      "code": ".\"",
+      "aliases": [
+        "tb_handshake.dut.u_sender.transfer_count"
+      ],
+      "source_change_count": 18,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxxxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "00000",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.u_receiver.state",
+      "label": "dut.u_receiver.state",
+      "width": 3,
+      "range": "[2:0]",
+      "code": "\"\"",
+      "aliases": [
+        "tb_handshake.dut.u_receiver.state"
+      ],
+      "source_change_count": 52,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "000",
+          "display": "WAIT_REQ",
+          "plot_label": "WAIT_REQ"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.u_receiver.receive_count",
+      "label": "dut.u_receiver.receive_count",
+      "width": 5,
+      "range": "[4:0]",
+      "code": "!\"",
+      "aliases": [
+        "tb_handshake.dut.u_receiver.receive_count"
+      ],
+      "source_change_count": 18,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxxxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "00000",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    },
+    {
+      "path": "tb_handshake.dut.u_receiver.output_count",
+      "label": "dut.u_receiver.output_count",
+      "width": 5,
+      "range": "[4:0]",
+      "code": "~",
+      "aliases": [
+        "tb_handshake.dut.u_receiver.output_count"
+      ],
+      "source_change_count": 18,
+      "intervals": [
+        {
+          "start_ns": 0.0,
+          "end_ns": 0.001,
+          "binary": "xxxxx",
+          "display": "X",
+          "plot_label": null
+        },
+        {
+          "start_ns": 0.001,
+          "end_ns": 700.0,
+          "binary": "00000",
+          "display": "0",
+          "plot_label": "0"
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "png": {
+      "path": "C:\\PCID\\GITHUB\\engg56-handshake-rtl\\Documentacao\\Figuras\\VerificacaoFuncional\\Plots\\integracao_reset_b_primeiro.png",
+      "bytes": 148132,
+      "sha256": "b56a10e82706b0b3277642a833abc66157eb586942e7cc73c7b551554c9f92ee"
+    },
+    "svg": {
+      "path": "C:\\PCID\\GITHUB\\engg56-handshake-rtl\\Documentacao\\Figuras\\VerificacaoFuncional\\Plots\\integracao_reset_b_primeiro.svg",
+      "bytes": 222957,
+      "sha256": "854b06379e662067865a4bec6a439122384d4c2164841bc76d510ea76087f65c"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "bench": "receiver",
+  "label": "024_backpressure_varied_s42",
+  "case": "backpressure_varied",
+  "seed": 42,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:49.595910+00:00",
+    "end_utc": "2026-12-10T23:28:49.673911+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "backpressure_varied",
+    "seed": 42,
+    "status": "PASS",
+    "received": 16,
+    "delivered": 16,
+    "completed_transactions": 1,
+    "checks": 3887,
+    "states_visited": 63,
+    "stall_checks": 66,
+    "resets": 1,
+    "transitions": 50,
+    "handshake_reset_phases": 0,
+    "output_reset_positions": 0,
+    "req_high_hold_checks": 0,
+    "extra_req_attempts": 0,
+    "req_rises": 16,
+    "handshake_cycles": 16,
+    "total_received": 16,
+    "total_delivered": 16,
+    "reset_async_checks": 1,
+    "ready_transitions": 12
+  },
+  "vcd": "024_backpressure_varied_s42/waveform.vcd",
+  "gtkw": "024_backpressure_varied_s42/waveform.gtkw",
+  "vcd_bytes": 25077,
+  "vcd_sha256": "8603aa4116e90629038e8b9ddbd2c9ebc791e8eea5319e9b15e673cff5d7458a"
+}

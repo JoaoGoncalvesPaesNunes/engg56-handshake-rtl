@@ -1,0 +1,6 @@
+FERRAMENTAS_RENDER
+/usr/bin/gs
+/usr/bin/pdftoppm
+/usr/bin/pdftocairo
+EXIT=0 OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/receiver_01 RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.Amcyx9
+EXIT=0 OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/integration_01 RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.Sv9Iu3

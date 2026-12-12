@@ -1,0 +1,6 @@
+{
+  "label": "19_verificacao_final_120",
+  "timeout_ms": 300000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "command": "set -e\nmkdir -p LOGS\n{ date -u; uname -a; iverilog -V 2>&1 | head -n 3; vvp -V 2>&1 | head -n 2; python3 --version; make --version | head -n 1; dpkg-query -W gtkwave; } > LOGS/versoes_verificacao.txt\ncat LOGS/versoes_verificacao.txt\nmake -f Makefile.simulation test_all RUN_ID=unit_20261210_01 SEEDS=1,7,42\npython3 Scripts/conferir_verificacao.py --run-id unit_20261210_01\n"
+}

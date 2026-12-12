@@ -1,0 +1,26 @@
+{
+  "SystemVerilog/receiver.sv": {
+    "bytes": 5318,
+    "sha256": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34"
+  },
+  "SystemVerilog/Testbenches/tb_receiver.sv": {
+    "bytes": 24941,
+    "sha256": "b871ec421bab4c7d19d47fce95661f717ef86c7a8f845aff244a0c4be7a7cc69"
+  },
+  "Scripts/executar_verificacao.py": {
+    "bytes": 13996,
+    "sha256": "5a416faea405bc6e7f2c65a5066ce83db5e953519628e832be351d9c7c81f4c8"
+  },
+  "Scripts/executar_simulacao.py": {
+    "bytes": 11957,
+    "sha256": "1fbe2152e2ced295f4e94f0409b7042f2bca43e4eaadccb0638ba1aa0d4abb48"
+  },
+  "Makefile.simulation": {
+    "bytes": 2733,
+    "sha256": "23e65c646c74c0830f1228780708d0d95b7a8604a1011e31d3ca0f6077a342eb"
+  },
+  "Configuracoes/GTKWave/receiver.gtkw": {
+    "bytes": 448,
+    "sha256": "d99fd67e9d3025cbedb36b5569990b8f6e0e14158555a55f2a8f89f0028d0626"
+  }
+}

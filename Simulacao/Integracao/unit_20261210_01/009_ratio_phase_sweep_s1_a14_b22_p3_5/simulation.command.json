@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/bin/simulacao.vvp",
+    "+CASE=ratio_phase_sweep",
+    "+SEED=1",
+    "+VCD=waveform.vcd",
+    "+A_HALF=7",
+    "+B_HALF=11",
+    "+PHASE_A=3",
+    "+PHASE_B=5"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/009_ratio_phase_sweep_s1_a14_b22_p3_5",
+  "utc": "2026-12-10T23:28:53.148894+00:00"
+}

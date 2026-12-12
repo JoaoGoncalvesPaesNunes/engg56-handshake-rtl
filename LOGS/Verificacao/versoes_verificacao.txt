@@ -1,0 +1,10 @@
+Thu Dec 10 11:28:38 PM UTC 2026
+Linux ASIC 7.0.0-42-generic #42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Oct 19 14:43:01 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+Icarus Verilog version 12.0 (stable) ()
+
+Copyright (c) 2000-2021 Stephen Williams (steve@icarus.com)
+Icarus Verilog runtime version 12.0 (stable) ()
+
+Python 3.12.3
+GNU Make 4.3
+gtkwave	3.3.116-1build2

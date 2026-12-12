@@ -1,0 +1,10 @@
+{
+  "label": "14_verificacao_unit_env_03",
+  "vm": "ASIC_ETAPA1",
+  "started_utc": "2026-12-10T23:10:24.972196+00:00",
+  "finished_utc": "2026-12-10T23:10:55.016456+00:00",
+  "vboxmanage_exit": 1,
+  "output_lines": 1,
+  "credential_transport": "stdin pipe only; no password in argv/job/log files",
+  "log": "C:\\PCID\\ETAPA_4_PESSOA_A\\LOGS\\EXECUCOES\\14_verificacao_unit_env_03\\stdout_stderr.log"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/bin/tb_receiver.vvp",
+    "+CASE=backpressure_varied",
+    "+SEED=7",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/014_backpressure_varied_s7",
+  "utc": "2026-12-10T23:28:48.506035+00:00"
+}

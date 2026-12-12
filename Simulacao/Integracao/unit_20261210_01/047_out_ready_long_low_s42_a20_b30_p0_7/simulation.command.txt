@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/bin/simulacao.vvp +CASE=out_ready_long_low +SEED=42 +VCD=waveform.vcd +A_HALF=10 +B_HALF=15 +PHASE_A=0 +PHASE_B=7

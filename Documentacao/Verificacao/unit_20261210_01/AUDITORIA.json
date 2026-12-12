@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "run_id": "unit_20261210_01",
+  "benches": {
+    "sender": {
+      "scenarios": 9,
+      "scenario_names": [
+        "ack_delay_sweep",
+        "capture_consecutive",
+        "capture_valid_gaps",
+        "hold_ack_high",
+        "reject_extra_word",
+        "reset_during_capture",
+        "reset_during_transfer",
+        "reset_initial",
+        "restart_after_reset"
+      ],
+      "executions": 27,
+      "passed": 27,
+      "failed": 0,
+      "automatic_checks": 62085,
+      "summary": "Simulacao/Sender/unit_20261210_01/resumo.json"
+    },
+    "receiver": {
+      "scenarios": 10,
+      "scenario_names": [
+        "backpressure_varied",
+        "out_done_sticky",
+        "receive_consecutive",
+        "reject_extra_req",
+        "req_held_high",
+        "reset_during_handshake",
+        "reset_during_output",
+        "reset_initial",
+        "restart_after_reset",
+        "rx_done_sticky"
+      ],
+      "executions": 30,
+      "passed": 30,
+      "failed": 0,
+      "automatic_checks": 130689,
+      "summary": "Simulacao/Receiver/unit_20261210_01/resumo.json"
+    },
+    "integration": {
+      "scenarios": 19,
+      "scenario_names": [
+        "backpressure_stability",
+        "capture_16_known",
+        "clk_a_faster",
+        "clk_b_faster",
+        "counter_boundaries",
+        "input_valid_gaps",
+        "nominal_complete",
+        "ordering_random",
+        "out_done_sticky",
+        "out_ready_long_low",
+        "ratio_phase_sweep",
+        "reject_extra_words",
+        "reset_during_capture",
+        "reset_during_handshake",
+        "reset_during_output",
+        "reset_initial",
+        "reset_release_b_first",
+        "restart_after_reset",
+        "rx_done_sticky"
+      ],
+      "executions": 63,
+      "passed": 63,
+      "failed": 0,
+      "automatic_checks": 461822,
+      "summary": "Simulacao/Integracao/unit_20261210_01/resumo.json"
+    }
+  },
+  "executions": 120,
+  "automatic_checks": 654596,
+  "source_and_vcd_hashes_verified": true,
+  "historical_results_reused": false
+}

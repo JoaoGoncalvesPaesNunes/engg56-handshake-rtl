@@ -1,0 +1,6 @@
+{
+  "label": "24_captura_zoom_pos_resize",
+  "timeout_ms": 160000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "command": "set -e\nbash Scripts/capturar_ondas_gtkwave.sh Simulacao/Sender/unit_20261210_01/005_ack_delay_sweep_s1/waveform.vcd Simulacao/Sender/unit_20261210_01/005_ack_delay_sweep_s1/waveform.gtkw Simulacao/CapturasGTKWave/sender_03\n"
+}

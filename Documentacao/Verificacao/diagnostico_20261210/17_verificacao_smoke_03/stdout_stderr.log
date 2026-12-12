@@ -1,0 +1,27 @@
+Thu Dec 10 11:25:14 PM UTC 2026
+/usr/bin/iverilog
+/usr/bin/vvp
+/usr/bin/python3
+/usr/bin/make
+python3 "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03/Scripts/executar_verificacao.py" --project-dir "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_03" --iverilog "iverilog" --vvp "vvp" --timeout "120" --run-id "smoke_03" --cases "all" --seeds "1" --bench all
+PASS sender 001_reset_initial_s1
+PASS sender 002_capture_consecutive_s1
+PASS sender 003_capture_valid_gaps_s1
+PASS sender 004_reject_extra_word_s1
+PASS sender 005_ack_delay_sweep_s1
+PASS sender 006_hold_ack_high_s1
+PASS sender 007_reset_during_capture_s1
+PASS sender 008_reset_during_transfer_s1
+PASS sender 009_restart_after_reset_s1
+FAIL receiver 001_reset_initial_s1
+FAIL receiver 002_receive_consecutive_s1
+FAIL receiver 003_req_held_high_s1
+FAIL receiver 004_backpressure_varied_s1
+FAIL receiver 005_rx_done_sticky_s1
+FAIL receiver 006_out_done_sticky_s1
+FAIL receiver 007_reject_extra_req_s1
+FAIL receiver 008_reset_during_handshake_s1
+FAIL receiver 009_reset_during_output_s1
+FAIL receiver 010_restart_after_reset_s1
+CONSOLIDATED_RESULT {"run_id": "smoke_03", "start_utc": "2026-12-10T23:25:15.251498+00:00", "status": "FAIL", "benches": {"sender": {"status": "PASS", "passed": 9, "failed": 0, "distinct_scenarios": 9, "executions": 9, "summary": "Simulacao/Sender/smoke_03/resumo.json"}, "receiver": {"status": "FAIL", "passed": 0, "failed": 10, "distinct_scenarios": 10, "executions": 10, "summary": "Simulacao/Receiver/smoke_03/resumo.json"}, "integration": {"status": "PASS", "passed": 21, "failed": 0, "distinct_scenarios": 19, "executions": 21, "summary": "Simulacao/Integracao/smoke_03/resumo.json"}}, "passed": 30, "failed": 10, "automatic_checks": 175126, "end_utc": "2026-12-10T23:26:12.220634+00:00"}
+make: *** [Makefile.simulation:55: test_all] Error 1

@@ -1,0 +1,40 @@
+{
+  "bench": "receiver",
+  "label": "002_receive_consecutive_s1",
+  "case": "receive_consecutive",
+  "seed": 1,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:46.066232+00:00",
+    "end_utc": "2026-12-10T23:28:46.136410+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "receive_consecutive",
+    "seed": 1,
+    "status": "PASS",
+    "received": 16,
+    "delivered": 16,
+    "completed_transactions": 1,
+    "checks": 2037,
+    "states_visited": 63,
+    "stall_checks": 0,
+    "resets": 1,
+    "transitions": 50,
+    "handshake_reset_phases": 0,
+    "output_reset_positions": 0,
+    "req_high_hold_checks": 0,
+    "extra_req_attempts": 0,
+    "req_rises": 16,
+    "handshake_cycles": 16,
+    "total_received": 16,
+    "total_delivered": 16,
+    "reset_async_checks": 1,
+    "ready_transitions": 1
+  },
+  "vcd": "002_receive_consecutive_s1/waveform.vcd",
+  "gtkw": "002_receive_consecutive_s1/waveform.gtkw",
+  "vcd_bytes": 20165,
+  "vcd_sha256": "82dd7ea33666a99517c372cac89a929cb3a5c5effdfe07483cc40af68c8b8129"
+}

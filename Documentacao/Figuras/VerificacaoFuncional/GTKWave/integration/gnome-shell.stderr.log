@@ -1,0 +1,31 @@
+libmutter-Message: 08:13:53.453: Running GNOME Shell (using mutter 46.2) as a Wayland display server
+libEGL warning: failed to open /dev/dri/card0: Permission denied
+
+
+(gnome-shell:37686): libmutter-WARNING **: 08:13:53.543: Failed to make thread 'KMS thread' realtime scheduled: Operation not permitted
+libmutter-Message: 08:13:53.600: Created surfaceless renderer without GPU
+libmutter-Message: 08:13:53.677: Added virtual monitor Meta-0
+libmutter-Message: 08:13:53.710: Using Wayland display name 'pcid-gtkwave-capture'
+Window manager warning: Failed to set environment variable WAYLAND_DISPLAY for gnome-session: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.gnome.SessionManager" does not exist
+GNOME Shell-Message: 08:13:54.648: Unset XDG_SESSION_ID, getCurrentSessionProxy() called outside a user session. Asking logind directly.
+GNOME Shell-Message: 08:13:54.650: Failed to find "Display" session; are we the greeter?
+GNOME Shell-Message: 08:13:54.666: Considering c1, class=background
+GNOME Shell-Message: 08:13:54.668: No, failed to get session from logind.
+
+(gnome-shell:37686): Gjs-WARNING **: 08:13:55.008: Unhandled promise rejection. To suppress this warning, add an error handler to your promise chain with .catch() or a try-catch block around your await expression. Stack trace of the failed promise:
+_getLoginSession@resource:///org/gnome/shell/ui/screenShield.js:165:27
+ScreenShield@resource:///org/gnome/shell/ui/screenShield.js:116:14
+_initializeUI@resource:///org/gnome/shell/ui/main.js:241:24
+start@resource:///org/gnome/shell/ui/main.js:185:11
+@resource:///org/gnome/shell/ui/init.js:12:47
+@resource:///org/gnome/shell/ui/init.js:21:20
+
+GNOME Shell-Message: 08:13:55.116: Error looking up permission: GDBus.Error:org.freedesktop.portal.Error.NotFound: No entry for geolocation
+/usr/share/ibus-table/engine/main.py:232: DeprecationWarning: Testing an element's truth value will raise an exception in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+  if element:
+GNOME Shell-Message: 08:13:55.517: Error connecting to the screencast service
+** Message: 08:13:55.972: Failed to start camera monitor
+GNOME Shell-Message: 08:13:57.446: GNOME Shell started at Fri Dec 11 2026 08:13:55 GMT-0300 (Brasilia Standard Time)
+GNOME Shell-Message: 08:13:57.450: Registering session with GDM
+** Message: 08:14:01.169: Shutting down GNOME Shell
+libmutter-Message: 08:14:01.380: Removed virtual monitor Meta-0

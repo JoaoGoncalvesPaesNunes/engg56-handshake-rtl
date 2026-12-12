@@ -1,0 +1,17 @@
+[*] ENGG56 - verificacao unitaria Sender; executar no diretorio do VCD
+[dumpfile] "waveform.vcd"
+[timestart] 0
+[size] 1500 900
+@28
+tb_sender.CLK_A
+tb_sender.RESET_A
+tb_sender.IN_VALID
+tb_sender.IN_READY
+tb_sender.REQ
+tb_sender.ACK_SYNC
+@22
+tb_sender.DATA_IN[15:0]
+tb_sender.DATA_LINK[15:0]
+tb_sender.dut.state[2:0]
+tb_sender.dut.capture_count[4:0]
+tb_sender.dut.transfer_count[4:0]

@@ -33,6 +33,7 @@ SCENARIOS = [
  ('restart_after_reset',10,15,0,7),
  ('ratio_phase_sweep',11,7,5,1),
  ('ratio_phase_sweep',10,15,0,0),
+ ('reset_release_b_first',10,15,0,7),
 ]
 RTL = ('reset_sync.sv','cdc_sync.sv','sender.sv','receiver.sv','handshake_top.sv','tb_handshake.sv')
 
@@ -87,6 +88,7 @@ def main():
     ap.add_argument('--vvp',default='vvp')
     ap.add_argument('--timeout',type=int,default=120)
     ap.add_argument('--compile-only',action='store_true')
+    ap.add_argument('--output-root',type=Path,help='Raiz opcional; o modo legado continua em Simulacao/<RUN_ID>.')
     args=ap.parse_args()
     project=args.project_dir.resolve(strict=True)
     run_id=args.run_id or dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S_%fZ')+f'_{os.getpid()}'
@@ -99,16 +101,19 @@ def main():
     if not seeds or len(set(seeds))!=len(seeds) or any(s<1 or s>2147483647 for s in seeds):ap.error('Use seeds distintas entre1e2147483647.')
     for name in RTL:
         if not (project/'SystemVerilog'/name).is_file():raise FileNotFoundError(name)
-    sim=project/'Simulacao'
-    sim.mkdir(exist_ok=True)
+    sim=args.output_root.resolve() if args.output_root else project/'Simulacao'
+    sim.mkdir(parents=True,exist_ok=True)
     run=sim/run_id
     run.mkdir()  # Exclusivo: nunca sobrescrever resultado de execucao anterior.
     (run/'bin').mkdir()
     binary=run/'bin'/'simulacao.vvp'
     manifest={name:dict(bytes=(project/'SystemVerilog'/name).stat().st_size,sha256=sha(project/'SystemVerilog'/name)) for name in RTL}
     write_json(run/'fontes_antes.json',manifest)
+    automation_paths=[project/'Scripts/executar_simulacao.py',project/'Makefile.simulation']
+    automation_before={str(p.relative_to(project)):sha(p) for p in automation_paths}
+    write_json(run/'automacao_antes.json',automation_before)
     summary=dict(run_id=run_id,project_dir=str(project),start_utc=utc(),requested_cases=sorted(requested),seeds=seeds,
-        required_scenarios=18,compile_only=args.compile_only,results=[],passed=0,failed=0,ignored=0)
+        required_scenarios=18,distinct_scenarios=len(requested),configuration_count=sum(s[0] in requested for s in SCENARIOS),compile_only=args.compile_only,results=[],passed=0,failed=0,ignored=0)
     compile_cmd=[args.iverilog,'-g2012','-Wall','-s','tb_handshake','-o',str(binary)]+[str(project/'SystemVerilog'/name) for name in RTL]
     summary['compile']=command_run(compile_cmd,project,run/'compile',args.timeout)
     write_json(run/'resumo.json',summary)
@@ -136,9 +141,10 @@ def main():
             stdout=(folder/'simulation.stdout.log').read_text(encoding='utf-8',errors='replace')
             result_lines=[line[len('TB_RESULT '):] for line in stdout.splitlines() if line.startswith('TB_RESULT ')]
             metrics=None
-            try:metrics=json.loads(result_lines[-1]) if result_lines else None
+            try:metrics=json.loads(result_lines[-1]) if len(result_lines)==1 else None
             except ValueError:pass
-            valid=bool(metrics and metrics.get('status')=='PASS' and metrics.get('case')==case and metrics.get('seed')==seed)
+            if not isinstance(metrics,dict):metrics=None
+            valid=bool(isinstance(metrics,dict) and metrics.get('status')=='PASS' and metrics.get('case')==case and metrics.get('seed')==seed)
             if valid:
                 valid=all(metrics.get(key)==16 for key in ('accepted','captured','delivered','req_rises','ack_rises','handshake_cycles','sender_completed'))
                 valid=valid and metrics.get('completed_transactions',0)>=1 and metrics.get('checks',0)>0
@@ -147,6 +153,12 @@ def main():
             if case=='reset_during_output':valid=valid and metrics is not None and metrics.get('output_reset_positions')==2
             if case=='restart_after_reset':valid=valid and metrics is not None and metrics.get('completed_transactions')==2
             if case in ('out_ready_long_low','backpressure_stability','rx_done_sticky'):valid=valid and metrics is not None and metrics.get('stall_checks',0)>=90
+            if valid:
+                valid=all(metrics.get(key,0)>0 for key in ('reset_release_events_a','reset_release_events_b','reset_release_transition_checks_a','reset_release_transition_checks_b','reset_release_falls_a','reset_release_falls_b','cdc_functional_checks','control_reset_checks','protocol_cause_checks','req_ff_disagreements','ack_ff_disagreements'))
+            if case=='reset_initial':valid=valid and metrics is not None and metrics.get('directed_a_first_checks',0)>0
+            if case=='reset_release_b_first':valid=valid and metrics is not None and metrics.get('directed_b_first_checks',0)>0
+            if case=='reset_during_handshake':valid=valid and metrics is not None and metrics.get('measured_handshake_reset_phases')==4 and metrics.get('measured_handshake_reset_mask')==15
+            if case=='reset_during_output':valid=valid and metrics is not None and metrics.get('measured_output_reset_positions')==2
             vcd=folder/'waveform.vcd'
             passed=execution['exit_code']==0 and not execution['timeout'] and valid and vcd.is_file() and vcd.stat().st_size>0
             result=dict(label=label,case=case,seed=seed,a_period_ns=2*ha,b_period_ns=2*hb,phase_a_ns=pa,phase_b_ns=pb,
@@ -160,11 +172,14 @@ def main():
     after={name:dict(bytes=(project/'SystemVerilog'/name).stat().st_size,sha256=sha(project/'SystemVerilog'/name)) for name in RTL}
     write_json(run/'fontes_depois.json',after)
     summary['sources_preserved']=manifest==after
+    automation_after={str(p.relative_to(project)):sha(p) for p in automation_paths}
+    write_json(run/'automacao_depois.json',automation_after)
+    summary['automation_preserved']=automation_before==automation_after
     covered={r['case'] for r in summary['results'] if r['status']=='PASS'}
     summary['covered_cases']=sorted(covered)
     summary['all_requested_cases_passed']=requested<=covered
-    summary['all_18_scenarios_passed']={s[0] for s in SCENARIOS}<=covered
-    summary['status']='PASS' if summary['failed']==0 and requested<=covered and manifest==after else 'FAIL'
+    summary['all_18_scenarios_passed']={s[0] for s in SCENARIOS if s[0]!='reset_release_b_first'}<=covered
+    summary['status']='PASS' if summary['failed']==0 and requested<=covered and manifest==after and summary['automation_preserved'] else 'FAIL'
     summary['end_utc']=utc()
     write_json(run/'resumo.json',summary)
     print('REGRESSION_RESULT',json.dumps({k:summary[k] for k in ('run_id','status','passed','failed','ignored','all_18_scenarios_passed','sources_preserved')}),flush=True)

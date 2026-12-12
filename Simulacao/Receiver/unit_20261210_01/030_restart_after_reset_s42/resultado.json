@@ -1,0 +1,40 @@
+{
+  "bench": "receiver",
+  "label": "030_restart_after_reset_s42",
+  "case": "restart_after_reset",
+  "seed": 42,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:50.326849+00:00",
+    "end_utc": "2026-12-10T23:28:50.398977+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "restart_after_reset",
+    "seed": 42,
+    "status": "PASS",
+    "received": 16,
+    "delivered": 16,
+    "completed_transactions": 2,
+    "checks": 4100,
+    "states_visited": 63,
+    "stall_checks": 0,
+    "resets": 2,
+    "transitions": 101,
+    "handshake_reset_phases": 0,
+    "output_reset_positions": 0,
+    "req_high_hold_checks": 0,
+    "extra_req_attempts": 0,
+    "req_rises": 16,
+    "handshake_cycles": 16,
+    "total_received": 32,
+    "total_delivered": 32,
+    "reset_async_checks": 2,
+    "ready_transitions": 2
+  },
+  "vcd": "030_restart_after_reset_s42/waveform.vcd",
+  "gtkw": "030_restart_after_reset_s42/waveform.gtkw",
+  "vcd_bytes": 37329,
+  "vcd_sha256": "7d30088722c46ed34e891c55eb2ec453af38f0dc5803d87bb9634f50ec5cea79"
+}

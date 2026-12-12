@@ -1,0 +1,368 @@
+ENGG56 — AMPLIAÇÃO DA VERIFICAÇÃO FUNCIONAL
+Atualizado em 11/12/2026, no fuso America/Bahia.
+
+Repositório: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl
+Branch de trabalho: feature/unit-testbenches, criada a partir de main/d730696.
+Checkout no Windows: C:\PCID\GITHUB\engg56-handshake-rtl
+PR desta ampliação: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/13
+Project existente: https://github.com/users/JoaoGoncalvesPaesNunes/projects/2
+Issue relacionada: #5. Esta ampliação complementa as figuras históricas do
+PR #11, sem duplicar Issues ou modificar a branch de outro integrante.
+Atualização publicada na issue: https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/issues/5#issuecomment-7618853863
+Status do cartão #5 no Project: In Review, salvo e verificado em 11/12/2026.
+
+1. RESULTADO PRINCIPAL COMPROVADO
+
+A regressão unit_20261210_01 foi executada na VM ASIC_ETAPA1 em 10/12/2026,
+entre 23:28:39 e 23:29:07 UTC, equivalentes a 20:28:39–20:29:07 na Bahia.
+Foram utilizadas as seeds 1, 7 e 42.
+
+- Sender: 9 cenários distintos, 27 execuções PASS, zero FAIL,
+  62.085 verificações procedurais e 30 transações completas.
+- Receiver: 10 cenários distintos, 30 execuções PASS, zero FAIL,
+  130.689 verificações procedurais e 45 transações completas.
+- Integração: 19 cenários distintos e 21 configurações por seed,
+  63 execuções PASS, zero FAIL, 461.822 verificações procedurais
+  e 66 transações completas.
+- Total da regressão principal: 120 execuções PASS, zero falhas ou omissões
+  e 654.596 verificações procedurais. As três compilações terminaram com
+  código zero e stderr vazio.
+
+São 38 pares testbench/cenário, não 38 nomes de CASE únicos. A soma das
+transações completas dos três ambientes é 141; ela agrega transações
+unitárias e integradas, e não representa 141 operações independentes de
+ponta a ponta. A integração, isoladamente, concluiu 66 transações.
+
+Cenários, configurações, execuções, transações e checks são contagens
+diferentes. Checks são avaliações repetidas dos monitores. Sua quantidade
+não representa percentual de cobertura de código, cobertura funcional
+exaustiva ou prova formal.
+
+Uma validação adicional do alvo legado regression foi concluída à parte:
+run compat_legado_20261211_01, com seeds 1, 7 e 42, 19 cenários distintos,
+21 configurações por seed e 63 execuções PASS, zero FAIL ou omissões.
+O processo terminou com código zero, sem timeout, preservando fontes e
+automação. Todos os 63 VCDs e logs foram exportados para:
+Simulacao/compat_legado_20261211_01/
+
+Essas 63 execuções demonstram compatibilidade do alvo legado e permanecem
+separadas das 120 da matriz principal. Não alteram o total principal de
+654.596 checks nem são confundidas com a baseline histórica de 60 testes.
+
+2. ANÁLISE INICIAL, PRESERVAÇÃO E FONTES PRIMÁRIAS
+
+Foram lidos os cinco RTL, interfaces, FSMs, documentação de reset/CDC,
+testbench anterior, Makefile, runners, resultados históricos e o enunciado
+original ENGG56 - Trabalho 2026-2.pdf, com quatro páginas.
+
+Referências de requisitos: p. 1 §3.1; p. 2 §§3.2–3.5; p. 3 §§4–5/Etapa 2;
+p. 4 §§6–8. Os oito itens da Etapa 2 exigem testbench completo, clocks
+independentes, 16 dados conhecidos, ordem/conteúdo, flags, esperas, formas
+de onda e reset. Os testes unitários aprofundam a observabilidade, sem
+substituir a integração ou a análise específica de CDC.
+
+Os cinco módulos sintetizáveis permanecem byte a byte iguais aos de main
+e aos hashes da Etapa 2:
+- SystemVerilog/handshake_top.sv
+- SystemVerilog/sender.sv
+- SystemVerilog/receiver.sv
+- SystemVerilog/cdc_sync.sv
+- SystemVerilog/reset_sync.sv
+
+Não houve correção de RTL, alteração de interface/protocolo ou modificação
+da implementação física. Alterações apenas no ambiente de testes não
+exigem regenerar a implementação física quando os hashes dos RTL e as
+configurações correspondentes permanecem iguais. A associação deve ser
+conferida nos manifestos dos resultados físicos usados no relatório.
+
+Simulacao/etapa2_reg_02 preserva as 60 execuções históricas, os 18 CASEs e
+395.201 checks. O testbench exato dessa referência foi arquivado em:
+Documentacao/Referencias/BaselineEtapa2/tb_handshake.sv
+
+Ele foi recuperado de d730696:SystemVerilog/tb_handshake.sv. Os hashes e
+logs antigos não foram reescritos. Scripts/conferir_evidencias.py audita
+os cinco RTL atuais e o testbench arquivado, além dos resultados e VCDs da
+baseline. Essa referência não é contabilizada nos novos resultados.
+
+3. ORGANIZAÇÃO DOS TRÊS TESTBENCHES
+
+Arquivos:
+- SystemVerilog/Testbenches/tb_sender.sv
+- SystemVerilog/Testbenches/tb_receiver.sv
+- SystemVerilog/tb_handshake.sv
+
+O testbench integrado continua no caminho histórico para preservar a
+compatibilidade. Cada teste unitário instancia somente o módulo sob teste
+e modela o ambiente do outro lado do protocolo. ACK_SYNC, REQ_SYNC e os
+resets recebidos pelas unidades são sinais já locais; isso é intencional.
+As cadeias reais de sincronização e de reset são verificadas na integração.
+A síntese continua utilizando exclusivamente os cinco módulos RTL.
+
+Os três testbenches usam timescale 1ns/1ps, referência de dados independente,
+checks procedurais, timeout global de 2.000.000 ns, estímulos afastados dos
+posedges, amostragem pré-borda/pós-NBA, VCD e TB_RESULT em JSON. As falhas
+mostram esperado, obtido e contexto; $fatal propaga uma falha efetiva ao
+runner.
+
+3.1 Sender
+
+Entradas: CLK_A, RESET_A, DATA_IN[15:0], IN_VALID e ACK_SYNC.
+Saídas: IN_READY, REQ e DATA_LINK[15:0].
+
+Estados reais:
+S_CAPTURE, S_LOAD, S_ASSERT_REQ, S_WAIT_ACK_HIGH, S_WAIT_ACK_LOW e S_DONE.
+
+Os contadores capture_count e transfer_count possuem cinco bits e variam
+de 0 a 16. O banco contém 16 palavras de 16 bits e não recebe reset.
+O modelo de Receiver controla ACK alto/baixo com atrasos válidos e
+configuráveis.
+
+Os nove CASEs são:
+- reset_initial
+- capture_consecutive
+- capture_valid_gaps
+- reject_extra_word
+- ack_delay_sweep
+- hold_ack_high
+- reset_during_capture
+- reset_during_transfer
+- restart_after_reset
+
+São verificadas aceitação valid/ready, ordem e conteúdo, carga do dado antes
+de REQ, estabilidade pelas quatro fases, rejeição de extras, reset nas quatro
+subfases, seis estados, transições funcionais e reinício.
+
+3.2 Receiver
+
+Entradas: CLK_B, RESET_B, REQ_SYNC, DATA_LINK[15:0] e OUT_READY.
+Saídas: ACK, RX_DONE, DATA_OUT[15:0], OUT_VALID e OUT_DONE.
+
+Estados reais:
+R_WAIT_REQ, R_CAPTURE, R_WAIT_REQ_LOW, R_PREP_OUTPUT, R_OUTPUT e R_DONE.
+
+Os contadores receive_count e output_count possuem cinco bits e variam de
+0 a 16. O modelo de Sender oferece os dados antes de REQ e preserva as
+quatro fases do handshake.
+
+Os dez CASEs são:
+- reset_initial
+- receive_consecutive
+- req_held_high
+- backpressure_varied
+- rx_done_sticky
+- out_done_sticky
+- reject_extra_req
+- reset_during_handshake
+- reset_during_output
+- restart_after_reset
+
+São conferidos captura única com REQ prolongado, banco versus referência
+independente, conclusão do último handshake antes da saída, flags,
+backpressure variável, reset antes da primeira aceitação e após exatamente
+sete aceitações, rejeição de requisições extras e reinício.
+
+3.3 Integração
+
+Foram preservados os 18 CASEs anteriores e suas 20 configurações por seed:
+- reset_initial
+- capture_16_known
+- nominal_complete
+- input_valid_gaps
+- out_ready_long_low
+- backpressure_stability
+- clk_a_faster
+- clk_b_faster
+- ratio_phase_sweep
+- reset_during_capture
+- reset_during_handshake
+- reset_during_output
+- counter_boundaries
+- rx_done_sticky
+- out_done_sticky
+- reject_extra_words
+- ordering_random
+- restart_after_reset
+
+O novo CASE reset_release_b_first eleva o conjunto a 19 CASEs e
+21 configurações por seed. Os períodos nominais são 20/30 ns; as variantes
+A/B incluem 6/38, 46/6, 14/22, 22/14 e 18/28 ns. As fases iniciais distintas
+e a configuração com fases coincidentes são registradas por execução.
+
+Os monitores ampliados verificam as duas bordas locais da liberação de
+reset por época, o uso funcional de FF2, a diferença digital observada
+entre FF1 e FF2, os quatro FF de controle zerados no reset e as causas das
+quatro fases do handshake. As pré-condições dos resets são medidas no
+instante real de sua assertion. B-primeiro complementa A-primeiro; o reset
+durante saída é exercitado antes da primeira aceitação e após sete saídas.
+
+4. AUTOMAÇÃO E EVIDÊNCIAS
+
+Na VM, execute a partir da raiz do checkout, sempre com RUN_ID novo:
+
+make -f Makefile.simulation test_sender RUN_ID=sender_NOVO_ID SEEDS=1,7,42
+make -f Makefile.simulation test_receiver RUN_ID=receiver_NOVO_ID SEEDS=1,7,42
+make -f Makefile.simulation test_integration RUN_ID=integracao_NOVO_ID SEEDS=1,7,42
+make -f Makefile.simulation test_all RUN_ID=todos_NOVO_ID SEEDS=1,7,42
+
+test_all funciona sem GUI e produz resumo consolidado e CSV. TEST_CASE=nome
+seleciona cenários parciais; CASE continua sendo a opção dos alvos antigos.
+Foram mantidos compile, sim, regression, wave e run. Não existe alvo clean
+destrutivo no wrapper.
+
+wave_sender, wave_receiver e wave_integration abrem uma onda aprovada
+recente ou a do RUN_ID informado. Cada suíte preserva compilação, logs,
+binário, VCD e GTKW em seu próprio diretório.
+
+Evidências finais principais:
+- Simulacao/Sender/unit_20261210_01/
+- Simulacao/Receiver/unit_20261210_01/
+- Simulacao/Integracao/unit_20261210_01/
+- Simulacao/Regressoes/unit_20261210_01/resumo.json
+- Simulacao/Regressoes/unit_20261210_01/execucoes.csv
+- Documentacao/Verificacao/unit_20261210_01/MATRIZ_TESTES.csv
+- Documentacao/Verificacao/unit_20261210_01/MATRIZ_TESTES.md
+- Documentacao/Verificacao/unit_20261210_01/AUDITORIA.json
+- Documentacao/VERIFICACAO_FUNCIONAL.md
+- LOGS/Verificacao/versoes_verificacao.txt
+
+Validação adicional de compatibilidade:
+- Simulacao/compat_legado_20261211_01/resumo.json
+- Simulacao/compat_legado_20261211_01/ — todos os 63 logs e VCDs preservados.
+
+Scripts/conferir_verificacao.py confronta o plano de cenários, seeds,
+configurações, contagens terminais, cobertura observada, logs, JSONs,
+códigos de saída e hashes de fontes/VCDs. Ele exige suíte completa e
+caminhos/IDs corretos. A auditoria terminou em PASS na VM e no host após
+a exportação. Para repeti-la sem sobrescrever a auditoria existente:
+
+python3 Scripts/conferir_verificacao.py --run-id unit_20261210_01 --output-dir /tmp/auditoria_NOVO_ID
+
+4.1 Evidências visuais
+
+Índice: Documentacao/Figuras/VerificacaoFuncional/README.md
+Exportações GTKWave: Documentacao/Figuras/VerificacaoFuncional/GTKWave/
+Gráficos derivados: Documentacao/Figuras/VerificacaoFuncional/Plots/
+
+Há três exportações PostScript reais do GTKWave, convertidas para PNG e
+PDF com Ghostscript/Poppler já instalados:
+- Sender: 11 sinais, CASE ack_delay_sweep, seed 1.
+- Receiver: 13 sinais, CASE backpressure_varied, seed 1.
+- Integração: 28 sinais e 37 linhas com separadores, CASE nominal_complete,
+  seed 1.
+
+As ondas dessas exportações foram desenhadas pelo próprio GTKWave. O PNG
+recomendado, waveform_export.png, é a rasterização do PostScript completo.
+A tentativa de captura direta, waveform.png, foi preservada com sua
+limitação: houve painel preto ou enquadramento/zoom inicial inadequado.
+Não se apresenta essa tentativa como uma captura válida do relatório.
+
+Também foram gerados cinco gráficos matplotlib diretamente dos eventos
+reais dos VCDs: handshake do Sender, backpressure do Receiver, integração
+nominal, liberação de reset B-primeiro e reset nas quatro fases. Os PNGs
+possuem SVG/JSON correspondentes, hashes SHA-256 e origem explícita.
+Esses gráficos derivados não são screenshots do GTKWave.
+
+As três exportações e os recortes foram inspecionados na etapa de geração,
+sem alegar revisão visual manual de todas as 120 ondas da regressão
+principal ou de todas as 63 do teste legado. Os VCDs completos e os checks
+autochecáveis continuam sendo as evidências principais.
+
+5. AMBIENTE, ERROS E CORREÇÕES REAIS
+
+Ambiente: Ubuntu 24.04 na VM ASIC_ETAPA1, cuja cópia operacional está em:
+D:\PCID\VM_EXECUCAO\ASIC_ETAPA1
+
+Ferramentas: Icarus/vvp 12.0, Python 3.12.3, GNU Make 4.3 e
+GTKWave 3.3.116-1build2. O snapshot executado está em:
+D:\PCID\TRABALHO_FINAL\VERIFICACAO_20261210\projeto_04
+
+O mesmo diretório é acessado no guest por:
+/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04
+
+Nenhum programa foi instalado e nenhuma configuração persistente do
+sistema ou da VM foi alterada para essa ampliação.
+
+5.1 Comunicação com a VM
+
+Guest Control falhou pelo menos quatro vezes com sessões em estado
+starting, enquanto a VM permanecia congelada no login. ACPI não respondeu;
+pausa/retomada e estado salvo/retomada não recuperaram o ambiente.
+O usuário autorizou explicitamente uma reinicialização forçada. O cold boot
+completo recuperou o Guest Control e permitiu prosseguir.
+
+Essas falhas de acesso não são contabilizadas como simulações funcionais.
+
+5.2 Aborts do Icarus e correção do testbench
+
+No smoke inicial, o Sender aprovou 9 execuções e a integração, 21. As dez
+execuções do Receiver abortaram no tempo zero, com código -6 e assertion
+interna do vvp associada a of_LOAD_VEC4/string_sa.
+
+Dois case com seletor string no testbench do Receiver foram substituídos
+por if/else equivalentes. Nenhum CASE ou check foi removido, e o RTL
+original permaneceu intacto. O reteste do Receiver aprovou 10/10, seguido
+pela regressão final completa de 120/120.
+
+Contagens do desenvolvimento:
+- Até a regressão principal, incluindo-a: 170 tentativas de cenários,
+  sendo 160 PASS e 10 aborts do runtime.
+- Após a validação adicional do alvo legado: 233 tentativas de cenários,
+  sendo 223 PASS e os mesmos 10 aborts.
+
+A baseline histórica de 60 execuções, as falhas de Guest Control e os dois
+controles negativos não entram nesses totais. As 120 execuções da matriz
+principal também não são aumentadas pelos 63 testes de compatibilidade.
+
+5.3 Controles negativos
+
+Em duas cópias novas dos módulos foi injetado um erro de um bit. Ambos os
+mutantes compilaram e provocaram FAIL nos scoreboards, com código de saída
+1, conforme esperado. O controle negativo é considerado detectado; o FAIL
+do mutante não é defeito do RTL original nem reprovação da regressão final.
+
+O registro está em:
+Documentacao/Verificacao/negativo_20261211_01/resumo_controles.json
+
+Ele confirma original_sources_preserved=true e a detecção das duas
+injeções. Um controle de compilador ausente também retornou uma falha
+real, com zero PASS, sem falsa aprovação.
+
+5.4 Visualização GTKWave
+
+O GTKWave headless exportou PostScript válido. A captura PNG direta teve
+as limitações de backend Wayland/enquadramento descritas na seção 4.1.
+A evidência recomendada vem do PS completo exportado pelo próprio GTKWave,
+rasterizado pelas ferramentas já instaladas, sem redesenhar as ondas.
+
+O compositor e o D-Bus usados na exportação são temporários e privados.
+Não houve bypass de autenticação, alteração de permissões de segurança
+ou uso da sessão GDM para obter essas figuras.
+
+6. LIMITES E PENDÊNCIAS DO TRABALHO COMPLETO
+
+Os 120 PASS não comprovam correção para todo estímulo possível, resolução
+física de metastabilidade, MTBF, CDC formal ou cobertura exaustiva. Eles
+não substituem análise física de STA/recovery-removal ou LVS. Os testes
+unitários não substituem a integração; suas entradas ACK_SYNC/REQ_SYNC já
+locais são uma escolha intencional da fronteira de teste.
+
+Não são exigidas macros SRAM. Os 512 bits de armazenamento continuam nos
+dois bancos de 16 palavras de 16 bits do Sender e Receiver, sem reset dos
+dados. Os valores antigos são invalidados pelos controles; a saída válida
+só pode ser disponibilizada após a recepção integral de um novo bloco.
+
+Reset ativo alto, uma operação por reset e OUT_DONE persistente são
+escolhas documentadas. O enunciado não exige percentual mínimo de
+cobertura ou frequência mínima de operação.
+
+Esta revisão não realizou merge na main, fechamento automático de Issues
+ou alteração de branches dos colegas. Os PRs #9/#10, de implementação
+física, #11, de figuras, e #12, de síntese lógica, mantêm revisão própria.
+A branch e o PR #13 estão publicados para revisão; nenhum merge foi realizado.
+
+Este resumo cobre a verificação funcional ampliada. Não declara concluídos
+o trabalho inteiro, o relatório final, a integração dos PRs ou a entrega
+no Drive. A análise crítica de STA/CDC, a revisão acadêmica e a submissão
+continuam sob responsabilidade do grupo. É necessário compreender as
+FSMs e os scoreboards e usar os resultados no contexto correto antes do
+prazo de entrega: 12/12/2026, às 23:59.

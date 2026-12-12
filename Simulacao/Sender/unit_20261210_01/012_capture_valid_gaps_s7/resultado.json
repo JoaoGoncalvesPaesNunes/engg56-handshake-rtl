@@ -1,0 +1,42 @@
+{
+  "bench": "sender",
+  "label": "012_capture_valid_gaps_s7",
+  "case": "capture_valid_gaps",
+  "seed": 7,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:41.348537+00:00",
+    "end_utc": "2026-12-10T23:28:41.572524+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "capture_valid_gaps",
+    "seed": 7,
+    "status": "PASS",
+    "accepted": 16,
+    "transferred": 16,
+    "checks": 1640,
+    "completed_transactions": 1,
+    "states_visited": 63,
+    "transitions_visited": 35204923651,
+    "total_accepted": 16,
+    "total_transferred": 16,
+    "req_rises": 16,
+    "ack_rises": 16,
+    "wait_ack_high_cycles": 32,
+    "wait_ack_low_cycles": 32,
+    "rejected_offers": 12,
+    "input_gap_cycles": 7,
+    "resets": 1,
+    "reset_transfer_phases": 0,
+    "reset_transfer_phase_mask": 0,
+    "stability_checks": 96,
+    "ack_high_delay_seen": 2,
+    "ack_low_delay_seen": 2
+  },
+  "vcd": "012_capture_valid_gaps_s7/waveform.vcd",
+  "gtkw": "012_capture_valid_gaps_s7/waveform.gtkw",
+  "vcd_bytes": 28066,
+  "vcd_sha256": "d2a56caa33417def36f5dd1adaecb0fe027e5fcb8c9b2c907fc1fc07a3eaa21d"
+}

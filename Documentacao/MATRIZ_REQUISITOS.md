@@ -1,5 +1,7 @@
 # Matriz de rastreabilidade dos requisitos
 
+A referência histórica desta matriz continua válida para o RTL preservado. A verificação foi ampliada sem mudar os cinco módulos: [metodologia e resultados dos três testbenches](VERIFICACAO_FUNCIONAL.md), [matriz por execução](Verificacao/unit_20261210_01/MATRIZ_TESTES.csv). São 120 novas execuções aprovadas, separadas das 60 históricas. As situações de síntese/físico descritas abaixo referem-se à etapa original, não ao estado dos PRs posteriores.
+
 Esta matriz separa exigências do professor, decisões adicionais do usuário e atividades futuras do trabalho completo. Fontes: [Enunciado](Referencias/README.md#enunciado), pp.1–4; [Guia](Referencias/README.md#guia), pp.1–8; pedido da etapa2. F01–F17/I01–I05 preservam os identificadores da consolidação inicial para permitir revisão cruzada.
 
 Status final da etapa 2: **RTL implementado e regressão funcional real aprovada: 60/60 execuções, 18 cenários distintos, seeds 1/7/42**. As evidências por CASE estão em `RESULTADOS_TESTES.md` e `../Simulacao/etapa2_reg_02/resumo.json`. A aprovação se limita ao modelo RTL e aos cenários executados. Requisitos de síntese detalhada e físico continuam pendentes das próximas etapas, mesmo se a etapa2 funcional for aprovada.

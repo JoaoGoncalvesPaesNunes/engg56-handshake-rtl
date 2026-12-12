@@ -1,6 +1,19 @@
 # Resultados novos são locais; a regressão final de referência é versionada.
 /Simulacao/*
 !/Simulacao/etapa2_reg_02/
+!/Simulacao/compat_legado_20261211_01/
+!/Simulacao/Sender/
+/Simulacao/Sender/*
+!/Simulacao/Sender/unit_20261210_01/
+!/Simulacao/Receiver/
+/Simulacao/Receiver/*
+!/Simulacao/Receiver/unit_20261210_01/
+!/Simulacao/Integracao/
+/Simulacao/Integracao/*
+!/Simulacao/Integracao/unit_20261210_01/
+!/Simulacao/Regressoes/
+/Simulacao/Regressoes/*
+!/Simulacao/Regressoes/unit_20261210_01/
 *.vvp
 __pycache__/
 *.py[cod]
@@ -16,6 +29,8 @@ venv/
 *.7z.*
 *.zip
 *.pdf
+!/Documentacao/Guias/ENGG56_Guia_dos_Tres_Testbenches.pdf
+!/Documentacao/Figuras/VerificacaoFuncional/GTKWave/*/waveform_export.pdf
 *.pptx
 *.ppsx
 # Configuração local e credenciais.
