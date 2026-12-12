@@ -247,7 +247,21 @@ Yosys 0.68+post (sha1 \cod{a5af9d690}), com o script de síntese do ORFS e a Lib
 
 \textbf{Contadores e FSMs.} Os contadores viraram 20 FF com reset, 13 meio-somadores (\cod{HA_X1}/\cod{ha_1}) e pequenas redes NAND/NOR/AOI para as comparações, menos de 1\,\% da área; \cod{transfer_count[1]} chega a 128 pinos de seleção, por buffers do ABC. Cada \cod{state} ficou com os bits \cod{state[0,1,2,3,5]}; o bit 0 (estado de reset) é FF com set (\cod{DFFS_X1}/\cod{dfstp_2}). \cod{IN_READY} é combinacional.
 
-\textbf{Sincronizadores.} A Tabela~\ref{tab:netlist} classifica os 587 FF pelo nome da instância, e o Apêndice~\ref{ap:netlist} mostra o trecho da netlist com a cadeia de REQ. Em REQ e ACK, \cod{sync_ff1} recebe o sinal do outro domínio direto no D, e \cod{sync_ff2} recebe só \cod{sync_ff1}; o reset (\cod{RN}) vem do \cod{QN} de \cod{reset_ff2} do domínio de destino. O atributo \cod{ASYNC_REG} não altera o mapeamento no Yosys; a cadeia se mantém porque nenhuma otimização a funde, e \cod{gerar_dados.py} confere essas ligações na netlist.
+\textbf{Sincronizadores.} A Tabela~\ref{tab:netlist} classifica os 587 FF pelo nome da instância; o trecho abaixo mostra a cadeia de REQ e o último FF do reset do domínio B. Em REQ e ACK, \cod{sync_ff1} recebe o sinal do outro domínio direto no D, e \cod{sync_ff2} recebe só \cod{sync_ff1}; o reset (\cod{RN}) vem do \cod{QN} de \cod{reset_ff2} do domínio de destino. O atributo \cod{ASYNC_REG} não altera o mapeamento no Yosys; a cadeia se mantém porque nenhuma otimização a funde, e \cod{gerar_dados.py} confere essas ligações na netlist.
+
+\par\smallskip
+\noindent\textit{Trecho da netlist mapeada.} De \cod{SinteseLogica/orfs_nangate45/1_2_yosys.v} (linhas 12907–12953, formatação compactada, sem atributos \cod{src}). O \cod{QN} de \cod{u_reset_b.reset_ff2} (rede \cod{_0008_}) é o reset ativo baixo (\cod{RN}) dos dois FF da cadeia; \cod{_0052_} é \cod{RESET} invertido.
+{\footnotesize\begin{verbatim}
+DFFR_X1 \u_req_sync.sync_ff1$_DFF_PP0_ (.CK(CLK_B), .D(req),
+        .Q(\u_req_sync.sync_ff1 ), .QN(_1398_), .RN(_0008_));
+DFFR_X1 \u_req_sync.sync_ff2$_DFF_PP0_ (.CK(CLK_B),
+        .D(\u_req_sync.sync_ff1 ), .Q(\u_req_sync.sync_ff2 ),
+        .QN(_0010_), .RN(_0008_));
+DFFS_X1 \u_reset_b.reset_ff2$_DFF_PP1_ (.CK(CLK_B),
+        .D(\u_reset_b.reset_ff1 ), .Q(\u_reset_b.reset_ff2 ),
+        .QN(_0008_), .SN(_0052_));
+\end{verbatim}}
+\medskip
 
 \begin{table}[!htb]\centering\footnotesize
   \caption[Tipo de célula por grupo de registradores]{Tipo de célula por grupo de registradores na netlist mapeada, agrupado pelo nome da instância.}\label{tab:netlist}
@@ -375,19 +389,6 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
 % =================================================================
 \clearpage
 \appendix
-\section{Trecho da netlist mapeada}\label{ap:netlist}
-De \cod{SinteseLogica/orfs_nangate45/1_2_yosys.v} (linhas 12907–12953, formatação compactada, sem atributos \cod{src}). O \cod{QN} de \cod{u_reset_b.reset_ff2} (rede \cod{_0008_}) é o reset ativo baixo (\cod{RN}) dos dois FF da cadeia; \cod{_0052_} é \cod{RESET} invertido.
-{\footnotesize\begin{verbatim}
-DFFR_X1 \u_req_sync.sync_ff1$_DFF_PP0_ (.CK(CLK_B), .D(req),
-        .Q(\u_req_sync.sync_ff1 ), .QN(_1398_), .RN(_0008_));
-DFFR_X1 \u_req_sync.sync_ff2$_DFF_PP0_ (.CK(CLK_B),
-        .D(\u_req_sync.sync_ff1 ), .Q(\u_req_sync.sync_ff2 ),
-        .QN(_0010_), .RN(_0008_));
-DFFS_X1 \u_reset_b.reset_ff2$_DFF_PP1_ (.CK(CLK_B),
-        .D(\u_reset_b.reset_ff1 ), .Q(\u_reset_b.reset_ff2 ),
-        .QN(_0008_), .SN(_0052_));
-\end{verbatim}}
-
 \section{Formas de onda complementares}\label{ap:ondas}
 
 \begin{figure}[H]\centering
