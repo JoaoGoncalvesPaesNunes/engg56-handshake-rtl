@@ -127,6 +127,15 @@ A contagem zero vale só para o `finish`. Nos logs commitados em `evidencias/art
 | `EST-0027` "no estimated parasitics. Using wire load models" | `2_1_floorplan.log` | 1 | No floorplan ainda não há roteamento; usa-se modelo de carga de fio. A análise final usa o `6_final.spef`. |
 | `PDN-1051` "No instances found for grid (CORE_macro_grid_*)" | `2_4_floorplan_pdn.log` | 2 | Grades de PDN para macros; o projeto não tem macros (área de macros 0 µm²). |
 
+### `check_setup` e a porta RESET
+
+Um `check_setup -verbose` do OpenSTA sobre os artefatos finais (`6_final.def`, `6_final.sdc`, `6_final.spef`) emite um único aviso: `There is 1 input port missing set_input_delay. RESET`. Isso significa que a porta `RESET` não tem atraso de entrada declarado: ela é tratada como assíncrona e não pertence a nenhum dos dois clocks. Não há caminho escondido: os únicos destinos de `RESET` são os quatro pinos `SN` das cadeias de reset, cobertos por `set_false_path -from RESET`, e por isso nenhum caminho a partir dela é analisado. O aviso não está nas evidências commitadas (foi obtido por reanálise). Uma proposta de declarar `set_input_delay` em `RESET`, sem efeito sobre os slacks (testada em memória), está **pendente de aprovação** em `trabalho/andamento/04-proposta-sdc-pr9.md`; o SDC desta entrega **não foi alterado**.
+
+### Riscos aceitos
+
+- **Removal sem margem de PVT.** A menor margem de removal é de **+2,1 ps** (`reset_ff2` → `u_sender.DATA_LINK[14]/RN`, [cdc_recovery_removal.rpt](evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_recovery_removal.rpt)). Ela foi obtida graças a **seis buffers de hold** (`CLKBUF_X1`) inseridos pelo reparo, e só foi verificada no **corner típico**: não há margem para variação de processo, tensão e temperatura (PVT), e os demais removals têm entre 2 e 10 ps. Nenhum `HOLD_SLACK_MARGIN` foi usado. Esta limitação é aceita nesta entrega e deve ser revista em análise multi-corner.
+- **Fios de controle REQ/ACK sem limite de atraso.** O `set_false_path -to` dos pinos D do primeiro FF de REQ e de ACK remove esses dois fios da STA: nem a latência nem o roteamento de `REQ` → `u_req_sync.sync_ff1/D` e `ACK` → `u_ack_sync.sync_ff1/D` têm limite verificado. A ordem dado/REQ não depende desse fio (o dado é limitado a 10 ns, menor que T_A, e REQ é lançado um ciclo de A depois), mas o atraso absoluto desses dois fios fica sem checagem. Isso é um risco aceito. A alternativa é trocar o false path por `set_max_delay -ignore_clock_latency` (até um período do clock de destino); a proposta está como **Opção B** em `trabalho/andamento/04-proposta-sdc-pr9.md`, também pendente de aprovação e não aplicada.
+
 ## Layout e artefatos finais
 
 - [GDS final](evidencias/artefatos/results/nangate45/handshake_top/base/6_final.gds).
