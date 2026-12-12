@@ -80,7 +80,9 @@ O JSON bruto do ORFS contém chaves duplicadas, incluindo área e contagem de in
 | Análise | Pior slack — WS | WNS | TNS |
 |---|---:|---:|---:|
 | Setup | +9,76416 ns | 0 ns | 0 ns |
-| Hold | +0,00212452 ns | 0 ns | 0 ns |
+| Hold (mínimo global, ver nota) | +0,00212452 ns | 0 ns | 0 ns |
+
+**Nota sobre o "hold" global.** O pior slack mínimo global (`report_worst_slack -min` = 0,00 na reanálise com OpenSTA; 0,00212452 ns nas métricas do ORFS) **não é um hold de dado entre registradores**. É uma verificação de *removal* do grupo `asynchronous`: o primeiro caminho de [cdc_recovery_removal.rpt](evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_recovery_removal.rpt) vai de `u_reset_a.reset_ff2/QN` (CK → QN, 0,080 ns) até o pino `RN` de `u_sender.DATA_LINK[14]` (chegada 0,431034 ns; requerido 0,428910 ns, com removal da biblioteca de 0,244084 ns e incerteza de 0,05 ns; slack 0,002125 ns). Essa margem de 2,1 ps só existe porque o reparo de hold inseriu uma cadeia de seis buffers `CLKBUF_X1` (`hold134`, `hold132`, `hold135`, `hold124`, `hold136`, `hold133`) entre o FF e o pino `RN`; a verificação foi feita apenas no corner típico. Os dez primeiros removals do mesmo relatório têm slack de 0,002125 a 0,010088 ns. O **hold normal** (grupos `CLK_A` e `CLK_B`, caminhos FF → FF) é o da tabela seguinte: +0,030118 ns em `CLK_A` e +0,030306 ns em `CLK_B`, ambos no caminho `reset_ff1` → `reset_ff2` do respectivo domínio ([timing_CLK_A_min.rpt](evidencias/artefatos/reports/nangate45/handshake_top/base/timing_CLK_A_min.rpt), [timing_CLK_B_min.rpt](evidencias/artefatos/reports/nangate45/handshake_top/base/timing_CLK_B_min.rpt)). O pior hold do dado do barramento (`path delay`, `set_min_delay 0`) é +0,174529 ns, em [cdc_bundled_min.rpt](evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_bundled_min.rpt).
 
 WNS é `min(0, WS)`: um pior slack positivo não é chamado de WNS positivo. O resumo global considera os grupos analisados pelo ORFS, incluindo restrições `path delay` do barramento e verificações assíncronas de reset. Por isso o pior slack global não coincide necessariamente com o pior slack de cada grupo de clock.
 
@@ -101,7 +103,7 @@ O [log de CTS](evidencias/artefatos/logs/nangate45/handshake_top/base/4_1_cts.lo
 
 ## Roteamento e potência estimada
 
-O roteamento detalhado terminou com **zero violações DRC reportadas pelo roteador**, zero redes/pinos de antena violados nas métricas coletadas e zero erros/avisos contabilizados na etapa final. As fontes incluem o [relatório DRC](evidencias/artefatos/reports/nangate45/handshake_top/base/5_route_drc.rpt) e o [resumo final bruto](evidencias/artefatos/logs/nangate45/handshake_top/base/6_report.json).
+O roteamento detalhado terminou com **zero violações DRC reportadas pelo roteador**, zero redes/pinos de antena violados nas métricas coletadas e zero erros/avisos contabilizados na etapa final (`finish`: `finish__flow__warnings__count` = 0 em `6_report.json`; as etapas anteriores têm avisos, descritos na subseção seguinte). As fontes incluem o [relatório DRC](evidencias/artefatos/reports/nangate45/handshake_top/base/5_route_drc.rpt) e o [resumo final bruto](evidencias/artefatos/logs/nangate45/handshake_top/base/6_report.json).
 
 | Parcela de potência estimada | Valor |
 |---|---:|
@@ -111,6 +113,19 @@ O roteamento detalhado terminou com **zero violações DRC reportadas pelo rotea
 | Total | 365,597 µW |
 
 A potência é a estimativa ORFS/OpenSTA com atividade padrão ou não especificada. **Não houve anotação comprovada de atividade VCD/SAIF** para essa análise. A existência dos VCDs funcionais da Etapa 2 não significa que tenham sido aplicados ao cálculo de potência. As métricas da API estão em W, convertidas para µW na tabela; a unidade nativa de potência da plataforma está documentada separadamente pelo coletor.
+
+### Avisos das etapas anteriores
+
+A contagem zero vale só para o `finish`. Nos logs commitados em `evidencias/artefatos/logs/nangate45/handshake_top/base/` aparecem os avisos abaixo (contagem por `grep` de `[WARNING ...]`):
+
+| Aviso | Log | Qtde | Descrição e por que é benigno |
+|---|---|---:|---|
+| `RSZ-0104` "Net ... only has one pin" | `5_1_grt.log` | 572 | Redes com um único pino, isto é, saídas sem carga. Pela `6_final.v`, 562 são saídas `QN` de flip-flops (512 `DFF_X1`, 46 `DFFR_X1`, 4 `DFFS_X1`), 8 são saídas `S` de `HA_X1` (meio-somadores dos contadores, com `CO` usado) e 2 são redes de `u_reset_a.reset_ff2` / `u_reset_b.reset_ff2` com nome escapado, que não classifiquei automaticamente. Saídas deixadas pendentes não afetam conectividade nem temporização dos caminhos funcionais; o aviso do próprio resizer pede apenas conferir se a rede é intencionalmente pendente, o que é o caso de QN não usado. |
+| `FLW-0010` "more than one clock found. Skipping sdc update" | `5_1_grt.log` (linha 1057) | 1 | O passo só atualiza o SDC quando há um único clock; com `CLK_A` e `CLK_B` ele pula a atualização. Consequência esperada de dois clocks. |
+| `GRT-0246` "No diode with LEF class CORE ANTENNACELL found" | `5_1_grt.log`, `5_2_route.log` | 1 + 1 | A plataforma não traz célula de diodo; o reparo de antena por diodo fica indisponível. As métricas coletadas reportam zero redes/pinos de antena violados. |
+| `IFP-0028` "Core area ... snapped" | `2_1_floorplan.log` | 1 | A origem do core de 10 µm foi ajustada à grade de sites (10,070 / 11,200 µm). |
+| `EST-0027` "no estimated parasitics. Using wire load models" | `2_1_floorplan.log` | 1 | No floorplan ainda não há roteamento; usa-se modelo de carga de fio. A análise final usa o `6_final.spef`. |
+| `PDN-1051` "No instances found for grid (CORE_macro_grid_*)" | `2_4_floorplan_pdn.log` | 2 | Grades de PDN para macros; o projeto não tem macros (área de macros 0 µm²). |
 
 ## Layout e artefatos finais
 
@@ -168,6 +183,10 @@ O alvo usa `gui_final` do ORFS para carregar tecnologia e banco de dados. Para v
 Os resultados da primeira execução não são usados nas tabelas finais. A correção das restrições e da carga foi seguida por nova execução completa, preservando os registros anteriores. [preservacao_exemplo.json](evidencias/preservacao_exemplo.json) confirma que os oito arquivos de referência do exemplo do professor permaneceram preservados.
 
 ## Limites da análise
+
+**Barramento bundled-data: o que a STA garante e o que não garante.** O `set_min_delay 0.0` do barramento `DATA_LINK` → `storage` é trivialmente satisfeito: o menor atraso físico é o CK → Q mais o MUX (chegada de 0,178882 ns em [cdc_bundled_min.rpt](evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_bundled_min.rpt)), sempre maior que 0, com pior slack de +0,174529 ns. Ele não verifica a retenção do dado no destino. A STA limita apenas o **atraso absoluto máximo** do dado (`set_max_delay 10`). A ordem dado/REQ não é verificada pela STA, porque o caminho de REQ ao primeiro FF está em `set_false_path`. A retenção do dado e a captura correta vêm do **protocolo** (o dado é carregado um ciclo de A antes de REQ e mantido até ACK baixo) e do argumento dos 110 ns (`T_A + 3*T_B`, com períodos nominais), que nenhuma ferramenta de STA prova; ele se apoia no RTL e na simulação funcional. A metastabilidade também fica fora da STA. Essa é a limitação da STA em CDC que o relatório técnico deve registrar.
+
+**Contagem de sequenciais (587 vs. 583).** As 587 células sequenciais da tabela (69 `DFFR_X1` + 6 `DFFS_X1` + 512 `DFF_X1` na `6_final.v`) diferem dos 583 bits de uma checagem preliminar sem o passo `fsm`. As duas FSMs (`u_sender.state` e `u_receiver.state`) são enums de 3 bits no RTL; na netlist do ORFS ficaram com 5 FFs cada (`state[0,1,2,3,5]`, com `state[0]` em `DFFS_X1`), o que corresponde a uma recodificação one-hot de 6 bits (6 estados) com um bit removido (o índice 4 não existe na netlist; o bit removido é, por hipótese, o do estado terminal DONE, `S_DONE`/`R_DONE` = 3'd5 no RTL, sem confirmação em log). Cada FSM passa de 3 para 5 FFs (+2), e as duas somam +4: 583 sem o passo `fsm`, 587 com ele. A análise está em [SinteseLogica/README.md](../../SinteseLogica/README.md), seção "Máquinas de estados", que ressalva que o log do ORFS não traz o `fsm_info`; por isso a identidade exata do bit eliminado é inferida, não lida de um log.
 
 Os slacks e a potência correspondem às restrições declaradas, à biblioteca típica e à extração/modelos disponíveis nesse fluxo. Não foram executadas varreduras de corners slow/fast, análise estatística de variações, Monte Carlo, cálculo de MTBF ou simulação analógica de resolução de metastabilidade. A margem global de hold de aproximadamente 2,12 ps merece atenção em uma análise posterior de variações; o valor positivo neste corner não garante robustez em outros cenários.
 
