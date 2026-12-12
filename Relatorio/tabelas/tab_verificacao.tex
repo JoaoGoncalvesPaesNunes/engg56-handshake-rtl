@@ -19,9 +19,9 @@
   \textbf{Conjunto \texttt{test\_all}} & \textbf{\num{120}/\num{120}} & \textbf{\num{654596}} & soma das três linhas acima. \\
   Estresse de clock & \num{120}/\num{120} & \num{2052410} & 20 configurações (1:20 a 20:1) $\times$ 2 casos $\times$ 3 seeds. \\
   Unitários \texttt{reset\_sync} e \texttt{cdc\_sync} & PASS & \num{1775} & \num{177} e \num{1598} verificações; 13/13 mutantes detectados. \\
-  Mutantes no sistema (defeito injetado) & \num{19}/\num{19} & — & M6a, M6b só com seeds 3, 4, 5 e 8 (Seção~\ref{sec:lacunas}). \\
-  Metaestabilidade em \texttt{sync\_ff1} (injeção por \texttt{force}) & \num{432}/\num{432} & — & controle: 12 execuções, 0 falhas; mutante de 1 FF: 272/432 (estrutural), 0/432 (funcional). \\
+  Mutantes no sistema (defeito injetado) & \num{19}/\num{19} & — & 2 de estabilidade da saída só com as seeds extras 3, 4, 5 e 8 (Seção~\ref{sec:lacunas}). \\
+  Metaestabilidade em \texttt{sync\_ff1} (injeção por \texttt{force}) & \num{432}/\num{432} & — & controle: 12 execuções, 0 falhas; sincronizador de 1 FF acusado só pelo monitor estrutural (272/432), sem falha funcional (0/432). \\
   \bottomrule
 \end{tabularx}
 \par\smallskip
-{\footnotesize\raggedright Simulação RTL de atraso zero (Icarus); \texttt{RUN\_ID} \texttt{unit\_20261210\_01}. \textsuperscript{a}~Verificações = total do \texttt{test\_all} menos os unitários.\par}
+{\footnotesize\raggedright Simulação RTL de atraso zero (Icarus). \textsuperscript{a}~Verificações = total do \texttt{test\_all} menos os unitários.\par}

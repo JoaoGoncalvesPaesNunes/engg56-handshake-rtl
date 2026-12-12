@@ -75,7 +75,7 @@
 
 O enunciado~\cite{enunciado} pede um circuito digital, em um único die, que captura 16 palavras de 16 bits por uma interface valid/ready no domínio \cod{CLK_A}, transfere o bloco ao domínio \cod{CLK_B} por um handshake REQ/ACK de quatro fases e, depois da recepção completa, entrega as palavras por outra interface valid/ready. Os dois clocks são independentes, sem relação de frequência ou fase. O projeto foi descrito em SystemVerilog, simulado com Icarus Verilog~\cite{iverilog}, sintetizado com Yosys~\cite{yosys} e implementado com OpenROAD/ORFS~\cite{orfs} nas plataformas Nangate45~\cite{nangate} e Sky130HD~\cite{sky130}, conforme o Guia~\cite{guia}.
 
-Todo número vem de arquivo do repositório entregue~\cite{repo}; a fonte aparece entre colchetes, com caminho abreviado. As tabelas de resultados são geradas por \cod{Relatorio/gerar_dados.py}, que registra as fontes no cabeçalho de cada arquivo. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
+Os números são lidos de arquivos do repositório entregue~\cite{repo}, com a fonte entre colchetes e caminho abreviado; as exceções (a reexecução com OpenROAD 26Q4-2853 e duas leituras de potência da Sky130HD, registradas nos READMEs sem log) estão declaradas nas Seções~\ref{sec:versao} e~\ref{sec:potencia}. As tabelas de resultados são geradas por \cod{Relatorio/gerar_dados.py}, que registra as fontes no cabeçalho de cada arquivo. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
 
 \begin{table}[!htb]\centering\footnotesize
 \caption[Requisitos do enunciado e evidências]{Requisitos do enunciado e onde estão as evidências.}\label{tab:matriz}
@@ -148,7 +148,7 @@ As duas FSMs têm seis estados, próximo estado em \cod{always_comb} e registrad
 \end{figure}
 
 \subsection{Contadores, armazenamento e reset}
-Há quatro contadores de 5 bits (\cod{capture_count}, \cod{transfer_count}, \cod{receive_count}, \cod{output_count}); 5 bits representam o valor terminal 16 sem voltar a zero, e os índices dos bancos usam os 4 bits menos significativos. Os dois bancos \cod{storage[0:15]} não têm reset (decisão D15 de \cod{Documentacao/DECISOES_PROJETO.md}): o reset zera contadores, estados e flags, e o conteúdo antigo fica inválido porque não há caminho para \cod{OUT_VALID} sem um bloco novo completo.
+Há quatro contadores de 5 bits (\cod{capture_count}, \cod{transfer_count}, \cod{receive_count}, \cod{output_count}); 5 bits representam o valor terminal 16 sem voltar a zero, e os índices dos bancos usam os 4 bits menos significativos. Os dois bancos \cod{storage[0:15]} não têm reset \fonte{Documentacao/DECISOES_PROJETO.md}: o reset zera contadores, estados e flags, e o conteúdo antigo fica inválido porque não há caminho para \cod{OUT_VALID} sem um bloco novo completo.
 
 \cod{RESET} é ativo alto, com ativação assíncrona e liberação síncrona por domínio (Figura~\ref{fig:reset}): cada \cod{reset_sync} tem dois FF com set assíncrono ligado a \cod{RESET}; ao descer \cod{RESET}, cada reset local só cai após duas bordas do próprio clock. Os domínios podem sair do reset em instantes diferentes sem evento espúrio, porque o Sender só sobe REQ após 16 capturas e o Receiver mantém ACK baixo até ver REQ. Os sincronizadores de REQ/ACK usam o reset local do domínio de destino.
 
@@ -160,9 +160,9 @@ Há quatro contadores de 5 bits (\cod{capture_count}, \cod{transfer_count}, \cod
 \subsection{Decisões e alternativas descartadas}
 \begin{itemize}
   \item \textbf{Sem FIFO assíncrona nem ponteiros Gray:} o enunciado pede transferência palavra a palavra; o custo é um handshake completo por palavra.
-  \item \textbf{\cod{S_LOAD} separado de \cod{S_ASSERT_REQ}; captura um estado após detectar REQ} (D09): amplia o intervalo entre carga e captura (Seção~\ref{sec:cdc}).
+  \item \textbf{\cod{S_LOAD} separado de \cod{S_ASSERT_REQ}; captura um estado após detectar REQ}: amplia o intervalo entre carga e captura (Seção~\ref{sec:cdc}).
   \item \textbf{Bundled-data:} só os controles são sincronizados; sincronizar cada bit com 2 FF seria incorreto, pois bits diferentes poderiam ser amostrados em ciclos diferentes.
-  \item \textbf{Uma transação por reset} (D11): após \cod{OUT_DONE}, o circuito fica em \cod{S_DONE}/\cod{R_DONE} até novo reset; o enunciado não define rearme.
+  \item \textbf{Uma transação por reset}: após \cod{OUT_DONE}, o circuito fica em \cod{S_DONE}/\cod{R_DONE} até novo reset; o enunciado não define rearme.
 \end{itemize}
 
 % =================================================================
@@ -188,7 +188,7 @@ O protocolo garante que \cod{DATA_LINK} está estável quando o Receiver o captu
 Todas as suítes RTL passaram (Tabela~\ref{tab:verif}), e os 19 mutantes do sistema e os 13 dos sincronizadores foram detectados. As lacunas estão na Seção~\ref{sec:lacunas}.
 \end{resumo}
 
-\textbf{Testbench de integração.} \cod{tb_handshake.sv} é autoverificável: um \emph{scoreboard} registra cada palavra aceita na entrada e compara, em ordem, a capturada no Receiver e a entregue na saída. Monitores (propriedades P01–P13 de \cod{Documentacao/PLANO_TESTES.md}) conferem a sequência REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$, a estabilidade de \cod{DATA_LINK} e de \cod{DATA_OUT}/\cod{OUT_VALID} sob \emph{backpressure}, \cod{RX_DONE}/\cod{OUT_DONE}, a ausência de 17.ª palavra, os dois FF de cada sincronizador, a liberação dos resets e um \emph{timeout}. Os clocks são gerados separadamente, com meio-período e fase configuráveis. Os 19 cenários cobrem ordem aleatória, limites dos contadores, palavras extras, lacunas em \cod{IN_VALID}, \cod{OUT_READY} baixo longo e aleatório, CLK\_A mais rápido (6/38\,ns) e mais lento (46/6\,ns) e reset na captura, nas quatro fases do handshake e na saída. \cod{tb_sender.sv} e \cod{tb_receiver.sv} testam cada bloco isolado.
+\textbf{Testbench de integração.} \cod{tb_handshake.sv} é autoverificável: um \emph{scoreboard} registra cada palavra aceita na entrada e compara, em ordem, a capturada no Receiver e a entregue na saída. Monitores (13 propriedades, \cod{Documentacao/PLANO_TESTES.md}) conferem a sequência REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$, a estabilidade de \cod{DATA_LINK} e de \cod{DATA_OUT}/\cod{OUT_VALID} sob \emph{backpressure}, \cod{RX_DONE}/\cod{OUT_DONE}, a ausência de 17.ª palavra, os dois FF de cada sincronizador, a liberação dos resets e um \emph{timeout}. Os clocks são gerados separadamente, com meio-período e fase configuráveis. Os 19 cenários cobrem ordem aleatória, limites dos contadores, palavras extras, lacunas em \cod{IN_VALID}, \cod{OUT_READY} baixo longo e aleatório, CLK\_A mais rápido (6/38\,ns) e mais lento (46/6\,ns) e reset na captura, nas quatro fases do handshake e na saída. \cod{tb_sender.sv} e \cod{tb_receiver.sv} testam cada bloco isolado.
 
 \textbf{Verificações complementares.} Estresse de clock (\cod{Scripts/estresse/}: razões de 1:20 a 20:1, períodos primos e quase iguais, bordas coincidentes, fase inicial longa); 19 mutantes do RTL (\cod{Scripts/defeitos/}: sincronizador de 1 FF, \cod{DATA_LINK} mudando no handshake, palavra pulada ou repetida, flags não limpas, ACK caindo antes de REQ, entre outros); unitários de \cod{reset_sync}/\cod{cdc_sync} (\cod{Verificacao/unitarios_cdc/}: latência de 2 bordas em 38 fases, glitch de reset, ausência de X); e metaestabilidade emulada (\cod{Verificacao/metaestabilidade/}): \cod{force}/\cod{release} faz \cod{sync_ff1} resolver para o valor antigo ou novo quando REQ/ACK muda perto da borda, em 12 pares de clock $\times$ 3 janelas $\times$ 3 probabilidades $\times$ 4 seeds.
 
@@ -220,8 +220,8 @@ As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), 
 
 \subsection{Lacunas da verificação}\label{sec:lacunas}
 \begin{itemize}
-  \item \textbf{M6a/M6b} (instabilidade de \cod{OUT_VALID}/\cod{DATA_OUT} com \cod{OUT_READY} baixo no meio do bloco) só são detectados por \cod{ordering_random} com as seeds 3, 4, 5 e 8; com as oficiais 1, 7 e 42 passam. O monitor existe; falta estímulo de espera no meio do bloco.
-  \item \textbf{Clocks:} períodos e fases fixos por configuração (20/30\,ns em duas fases, 6/38, 46/6, 14/22, 22/14 e 18/28\,ns), sem deriva de fase; há bordas coincidentes em 14/22, 22/14 e 18/28 (32, 32 e 27 na seed 1), e só 15 das 21 configurações são estímulos distintos \fonte{Documentacao/VERIFICACAO_FUNCIONAL.md}.
+  \item \textbf{Espera no meio do bloco:} os mutantes M6a/M6b de \cod{Scripts/defeitos/}, que tornam \cod{OUT_VALID}/\cod{DATA_OUT} instáveis com \cod{OUT_READY} baixo no meio do bloco, só são detectados por \cod{ordering_random} com as seeds 3, 4, 5 e 8; com as oficiais 1, 7 e 42 passam. O monitor existe; falta estímulo de espera no meio do bloco.
+  \item \textbf{Clocks:} períodos e fases fixos por configuração (20/30\,ns em duas fases, 6/38, 46/6, 14/22, 22/14 e 18/28\,ns), sem deriva de fase; há bordas coincidentes em 14/22, 22/14 e 18/28 (32, 32 e 27 na seed 1); e várias configurações repetem o mesmo estímulo (15 VCDs distintos em 21) \fonte{Documentacao/VERIFICACAO_FUNCIONAL.md}.
   \item \textbf{Sincronizador de 1 FF:} detectado por inspeção estrutural, não por falha funcional (em atraso zero é quase equivalente a 2 FF).
   \item \textbf{Emulação:} só prova tolerância do protocolo a $\pm1$ ciclo de latência; não cobre \cod{sync_ff2} metaestável, X, glitches em REQ/ACK nem a liberação de \cod{reset_sync}. Foi rodada só com Icarus 13 (Icarus 12 da VM não comprovado).
   \item \textbf{Abstração:} tudo é RTL de atraso zero; não há simulação pós-síntese ou pós-layout.
@@ -243,7 +243,7 @@ Yosys 0.68+post (sha1 \cod{a5af9d690}), com o script de síntese do ORFS e a Lib
   \input{tabelas/tab_celulas}
 \end{table}
 
-\textbf{Registradores.} Os 512 bits dos bancos não têm reset e precisam de \emph{enable} por bit. A Nangate45 não tem FF com \emph{enable}: o Yosys usa \cod{DFF_X1} + \cod{MUX2} de realimentação, enquanto a Sky130HD usa \cod{edfxtp_1}, com \emph{enable} embutido; daí a diferença de multiplexadores na Tabela~\ref{tab:celulas}. Dos 1.049 \cod{MUX2} da Nangate45, 512 são \emph{enables} de escrita, 496 formam as árvores de leitura 16:1, 32 carregam \cod{DATA_LINK}/\cod{DATA_OUT} e 9 são de contadores e controle \fonte{SinteseLogica/README.md}. Controle e interface usam FF com reset assíncrono (\cod{DFFR_X1}/\cod{dfrtp_1}).
+\textbf{Registradores.} Os 512 bits dos bancos não têm reset e precisam de \emph{enable} por bit. A Nangate45 não tem FF com \emph{enable}: o Yosys usa \cod{DFF_X1} + \cod{MUX2} de realimentação, enquanto a Sky130HD usa \cod{edfxtp_1}, com \emph{enable} embutido; daí a diferença de multiplexadores na Tabela~\ref{tab:celulas}. Dos 1.049 \cod{MUX2} da Nangate45, 512 são \emph{enables} de escrita, 496 alimentam outro mux (classificação por fanout: as 32 árvores de leitura 16:1 puras somariam 480, e a diferença é atribuída à seleção de \cod{storage[0]} no Receiver), 32 carregam \cod{DATA_LINK}/\cod{DATA_OUT} e 9 são de contadores e controle \fonte{SinteseLogica/README.md}. Controle e interface usam FF com reset assíncrono (\cod{DFFR_X1}/\cod{dfrtp_1}).
 
 \textbf{Contadores e FSMs.} Os contadores viraram 20 FF com reset, 13 meio-somadores (\cod{HA_X1}/\cod{ha_1}) e pequenas redes NAND/NOR/AOI para as comparações, menos de 1\,\% da área; \cod{transfer_count[1]} chega a 128 pinos de seleção, por buffers do ABC. Cada \cod{state} ficou com os bits \cod{state[0,1,2,3,5]}; o bit 0 (estado de reset) é FF com set (\cod{DFFS_X1}/\cod{dfstp_2}). \cod{IN_READY} é combinacional.
 
@@ -278,7 +278,7 @@ O fluxo completou nas duas plataformas sem violações na versão de referência
 \end{resumo}
 
 \subsection{Fluxo e configuração}
-ORFS (commit \cod{f5285072}, OpenROAD \cod{26Q4-518-gbc739caf43}, versão da VM~\cite{vm}) via \cod{Makefile.physical}, etapas \emph{synth} a \emph{finish}, todas com código de saída zero \fonte{SinteseFisica/*/evidencias/execucao.json}. Os dois \cod{config.mk} diferem só em \cod{PLATFORM}: utilização inicial 30\,\%, densidade 0,45, margem core–die 10\,µm, razão de aspecto 1, sem varredura. Pinos do domínio A na borda inferior, do B à direita e RESET à esquerda; CTS com árvores separadas (292 e 295 \emph{sinks} na Nangate45). Um \emph{hook} (\cod{post_final.tcl}) exporta relatórios por clock, do barramento e de recovery/removal.
+ORFS e OpenROAD 26Q4-518, versões da VM~\cite{vm}, via \cod{Makefile.physical}, etapas \emph{synth} a \emph{finish}, todas com código de saída zero \fonte{SinteseFisica/*/evidencias/execucao.json}. Os dois \cod{config.mk} diferem só em \cod{PLATFORM}: utilização inicial 30\,\%, densidade 0,45, margem core–die 10\,µm, razão de aspecto 1, sem varredura. Pinos do domínio A na borda inferior, do B à direita e RESET à esquerda; CTS com árvores separadas (292 e 295 \emph{sinks} na Nangate45). Um \emph{hook} (\cod{post_final.tcl}) exporta relatórios por clock, do barramento e de recovery/removal.
 
 \subsection{Restrições (SDC)}\label{sec:sdc}
 Os SDCs de plataforma carregam o arquivo comum \cod{restricoes_cdc.tcl}, de \cod{SinteseFisica/comum/}, resumido na Tabela~\ref{tab:sdc}. \cod{CLK_A} (20\,ns) e \cod{CLK_B} (30\,ns) são declarados separadamente; os atrasos de interface (máximo 4\,ns em A e 6\,ns em B, mínimo 0,5\,ns, carga de 10\,fF) são hipóteses acadêmicas. \textbf{Não há \cod{set_clock_groups}} nem exclusão ampla entre os domínios: o material da disciplina~\cite{slide13} apresenta o \cod{set_false_path} amplo, mas o enunciado pede tratá-lo com cuidado, e por isso as exclusões são pontuais.
@@ -292,7 +292,7 @@ A linha 192 (\cod{set_input_delay} 0 em RESET) só satisfaz o \cod{check_setup};
 
 \textbf{Barramento bundled-data.} \cod{DATA_LINK} não é excluído: dos 16 FF lançadores aos 256 pinos D do banco do Receiver valem \cod{set_max_delay 10.0} e \cod{set_min_delay 0.0}, com \cod{-ignore_clock_latency}. O máximo (com CK$\to$Q) substitui a verificação de fase inexistente e é menor que os 110\,ns da Seção~\ref{sec:cdc}; a guarda do SDC só rejeita valores $\le 0$ ou $\ge T_A+3T_B$. O mínimo 0 evita exigir hold contra uma fase fictícia.
 
-\textbf{Alternativa não adotada (Opção B).} Trocar os dois \emph{false paths} de REQ/ACK por \cod{set_max_delay} de um período do clock de destino. Não foi adotada; risco aceito, porque atrasar REQ só aumenta a margem do bundled-data e o protocolo espera níveis, mas o atraso absoluto desses fios não é verificado.
+\textbf{Alternativa não adotada.} Trocar os dois \emph{false paths} de REQ/ACK por \cod{set_max_delay} de um período do clock de destino. Não foi adotada; risco aceito, porque atrasar REQ só aumenta a margem do bundled-data e o protocolo espera níveis, mas o atraso absoluto desses fios não é verificado.
 
 \begin{table}[!htb]\centering\footnotesize
   \caption[Comandos de restrição do SDC e seu efeito]{Comandos do SDC comum (\cod{restricoes_cdc.tcl}) e seu efeito na análise.}\label{tab:sdc}
@@ -302,16 +302,16 @@ A linha 192 (\cod{set_input_delay} 0 em RESET) só satisfaz o \cod{check_setup};
 \subsection{Temporização, removal e sensibilidade à versão}\label{sec:versao}
 Setup fecha com folga (pior +9,76 e +9,10\,ns, no grupo do barramento), TNS de setup e hold é zero, e não há DRC do roteador, antena nem violação de slew/cap/fanout \fonte{6_report.json, 5_2_route.json}. O caminho máximo do barramento chega em 0,205\,ns (Nangate45) e 0,645\,ns (Sky130HD), contra 10\,ns \fonte{cdc_bundled_max.rpt}.
 
-Na Nangate45, o pior “hold” do \cod{6_report.json} (+2,1\,ps) é o \emph{removal} de \cod{u_reset_a.reset_ff2} até RN de \cod{u_sender.DATA_LINK[14]}, obtido com seis buffers de hold, só no corner típico; o pior hold de dado é +30\,ps. Na Sky130HD: removal +342\,ps, hold de dado +291\,ps \fonte{cdc_recovery_removal.rpt, timing_CLK_*_min.rpt}.
+Na Nangate45, o pior “hold” do \cod{6_report.json} (+2,1\,ps) é o \emph{removal} da liberação do reset do domínio A até um FF de \cod{DATA_LINK}, obtido com buffers de hold, só no corner típico; o pior hold de dado é +30\,ps. Na Sky130HD: removal +342\,ps, hold de dado +291\,ps \fonte{cdc_recovery_removal.rpt, timing_CLK_*_min.rpt}.
 
-\textbf{O removal da Nangate45 é sensível à versão:} reexecutado com OpenROAD \cod{26Q4-2853} (imagem \cod{openroad/orfs:latest}) e o SDC entregue, fica em $-3{,}1$\,ps, TNS $-9{,}3$\,ps, 7 violações (de \cod{u_reset_b.reset_ff2} a pinos RN), com buffers de hold diferentes; a Sky130HD fecha (hold WS +0,18\,ns) \fonte{SinteseFisica/nangate45/README.md}. Margem explícita de hold e análise multi-corner seriam o tratamento adequado.
+\textbf{O removal da Nangate45 é sensível à versão:} com OpenROAD 26Q4-2853 e o SDC entregue fica em $-3{,}1$\,ps (TNS $-9{,}3$\,ps, 7 violações), contra +2,1\,ps na 26Q4-518; a Sky130HD fecha nas duas \fonte{SinteseFisica/nangate45/README.md}. Margem explícita de hold e análise multi-corner seriam o tratamento adequado.
 
 \subsection{Potência, avisos e proveniência}\label{sec:potencia}
-\textbf{Potência} é estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW (Nangate45) e 2,558\,mW (Sky130HD). Na Sky130HD o valor não se reproduz (2,26\,mW numa reprodução, com aviso STA-2402; 2,2275\,mW com 26Q4-2853) e é tratado como faixa indicativa 2,23–2,56\,mW; essas leituras estão nos READMEs, sem logs no repositório.
+\textbf{Potência} é estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW (Nangate45) e 2,558\,mW (Sky130HD). Na Sky130HD o valor não se reproduz (2,26 e 2,2275\,mW em reproduções registradas nos READMEs, sem log no repositório) e é tratado como faixa indicativa 2,23–2,56\,mW.
 
 \textbf{Avisos.} O 0/0 do \cod{6_report.json} vale só para a etapa \emph{finish}; nos logs de todas as etapas há 579 avisos na Nangate45 (572 RSZ-0104, saídas sem carga) e 33 na Sky130HD, nenhum erro (nota c da Tabela~\ref{tab:comp}).
 
-\textbf{Proveniência.} As evidências foram geradas com 26Q4-518 e com a versão do SDC anterior à linha 192 (sha256 \cod{650bc789…}; entregue: \cod{6c0f523b…}). Os READMEs registram reprodução com slacks idênticos com e sem a linha, mas sem log no repositório: a equivalência é afirmada, não verificável aqui.
+\textbf{Proveniência.} As evidências foram geradas com 26Q4-518 e com o SDC anterior à linha 192 (sem efeito de temporização, Seção~\ref{sec:sdc}); os READMEs registram folgas idênticas com e sem a linha, sem log no repositório.
 
 \subsection{Layout final}
 A Figura~\ref{fig:layout} mostra o layout final; fillers (3.648 e 6.891) ocupam o core fora das células. GDS, DEF, ODB, netlist, SDC exportado e SPEF estão em \cod{SinteseFisica/<plataforma>/evidencias/artefatos/results/}.
@@ -326,7 +326,7 @@ A Figura~\ref{fig:layout} mostra o layout final; fillers (3.648 e 6.891) ocupam 
 \begin{itemize}
   \item A STA não modela metaestabilidade nem calcula MTBF; os caminhos até \cod{sync_ff1} estão excluídos justamente por não haver análise de fase válida.
   \item No barramento, verifica só o atraso máximo absoluto (10\,ns): não a ordem dado/REQ (REQ está em \emph{false path}) nem a retenção (\cod{set_min_delay} 0 é trivial: chegada mínima de 0,179\,ns na Nangate45). Essas propriedades vêm do protocolo e só foram verificadas em simulação RTL.
-  \item Os fios REQ/ACK até \cod{sync_ff1} não têm limite de atraso (Opção B não adotada).
+  \item Os fios REQ/ACK até \cod{sync_ff1} não têm limite de atraso (alternativa não adotada, Seção~\ref{sec:sdc}).
   \item Corner típico único: sem MCMM, LVS, signoff de foundry ou verificação CDC estrutural dedicada; DRC zero é do roteador.
   \item O \cod{check_setup} do fluxo roda só no floorplan; sobre os artefatos finais (fora do fluxo, OpenROAD 2853) só acusou RESET sem atraso de entrada, resolvido pela linha 192.
 \end{itemize}
@@ -350,7 +350,7 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
 % =================================================================
 \section{Dificuldades e trabalho futuro}\label{sec:dific}
 
-\textbf{Dificuldades.} (i) SDC: a primeira versão usava pinos Q como origem do \cod{set_max_delay} e gerava avisos STA-1554; variáveis em escopo local eram trocadas ao carregar pelo \emph{hook}; a carga supunha pF na Nangate45, cuja unidade é fF. (ii) Métricas: o \cod{6_report.json} tem chaves duplicadas, os JSON do OpenSTA usam segundos, e o “hold WS” da Nangate45 só foi entendido como removal ao abrir o caminho. (iii) Reprodutibilidade: fora da VM, com OpenROAD mais novo, o removal da Nangate45 mudou de sinal e a potência da Sky130HD mudou (Seções~\ref{sec:versao} e~\ref{sec:potencia}).
+\textbf{Dificuldades.} (i) SDC: acertar os pontos de origem do \cod{set_max_delay} e a unidade de carga de cada biblioteca exigiu iterações. (ii) Métricas: o “hold WS” da Nangate45 só foi entendido como removal ao abrir o caminho. (iii) Reprodutibilidade: fora da VM, com OpenROAD mais novo, o removal da Nangate45 mudou de sinal e a potência da Sky130HD mudou (Seções~\ref{sec:versao} e~\ref{sec:potencia}).
 
 \textbf{Limitações} estão declaradas uma vez, onde se aplicam: arquitetura na Seção~\ref{sec:arq}, verificação na Seção~\ref{sec:lacunas}, STA e implementação física nas Seções~\ref{sec:versao}–\ref{sec:limsta}.
 
@@ -361,11 +361,11 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
 
 \textbf{Resultados.} O circuito implementa a especificação com duas FSMs, bancos de registradores, sincronizadores de 2 FF só em REQ/ACK, barramento bundled-data e reset por domínio. Em simulação RTL passaram 63 execuções de integração, 57 unitárias, 120 de estresse e 432 de metaestabilidade emulada, e os 19 mutantes foram detectados. A síntese lógica dá 587 FF. O fluxo físico terminou nas duas plataformas sem violações na versão de referência, com o SDC excluindo só os D dos primeiros FF de REQ/ACK e os sets dos sincronizadores de reset.
 
-\textbf{O que não foi provado.} Ausência de metaestabilidade e correção física; a cobertura de M6a/M6b pelas seeds oficiais (Seção~\ref{sec:lacunas}); o removal da Nangate45 em outra versão da ferramenta (Seção~\ref{sec:versao}).
+\textbf{O que não foi provado.} Ausência de metaestabilidade e correção física; a detecção de M6a/M6b pelas seeds oficiais (Seção~\ref{sec:lacunas}); o removal da Nangate45 em outra versão da ferramenta (Seção~\ref{sec:versao}).
 
 \textbf{Reprodução} (na raiz do repositório):
 \begin{itemize}
-  \item verificação: \cod{make -f Makefile.simulation all};
+  \item verificação: \cod{make -f Makefile.simulation all}; os 13 mutantes dos sincronizadores, com \cod{bash Verificacao/unitarios_cdc/run.sh --mutantes};
   \item síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh};
   \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e \cod{make -f Makefile.physical reports} com o mesmo \cod{RUN_ID};
   \item relatório: \cod{REGERAR_DADOS=1 bash Relatorio/compilar.sh} (tabelas e PDF).
@@ -393,7 +393,7 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
 
 \begin{figure}[H]\centering
   \includegraphics[width=\linewidth]{figuras/ondas/onda_handshake.png}
-  \caption[Forma de onda: handshake de uma palavra]{Handshake da palavra 3 (\cod{003_nominal_complete}): \cod{data_link} muda em LOAD, antes de REQ, e fica estável nas quatro fases; REQ passa por \cod{ff1}$\to$\cod{ff2} em CLK\_B antes da captura; ACK passa por \cod{ff1}$\to$\cod{ff2} em CLK\_A antes de REQ cair.}\label{fig:onda_hs}
+  \caption[Forma de onda: handshake de uma palavra]{Handshake da palavra 2, a terceira (835A; numeração da Figura~\ref{fig:hs}), em \cod{003_nominal_complete}: \cod{data_link} muda em LOAD, antes de REQ, e fica estável nas quatro fases; REQ passa por \cod{ff1}$\to$\cod{ff2} em CLK\_B antes da captura; ACK passa por \cod{ff1}$\to$\cod{ff2} em CLK\_A antes de REQ cair.}\label{fig:onda_hs}
 \end{figure}
 
 \begin{figure}[H]\centering

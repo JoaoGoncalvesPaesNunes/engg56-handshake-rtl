@@ -210,8 +210,6 @@ def tabela_comparativa():
         si(M[s]["bund_hold"] * 1000, "ps", 1, True))
     lin("Removal do reset (pior), evidência 518", si(M[n]["removal"] * 1000, "ps", 1, True),
         si(M[s]["removal"] * 1000, "ps", 1, True), nota="\\textsuperscript{a}")
-    lin("Removal, reexecução 26Q4-2853",
-        "$-3{,}1$\\,ps", "fecha", nota="\\textsuperscript{a}")
     lin("Recovery do reset (pior)", si(M[n]["recovery"], "ns", 2, True), si(M[s]["recovery"], "ns", 2, True))
     lin("TNS de setup / hold", "0 / 0" if g(n, "finish__timing__setup__tns") == 0 and g(n, "finish__timing__hold__tns") == 0 else "ver JSON",
         "0 / 0" if g(s, "finish__timing__setup__tns") == 0 and g(s, "finish__timing__hold__tns") == 0 else "ver JSON")
@@ -225,9 +223,7 @@ def tabela_comparativa():
     lin("Potência total (fluxo ORFS)", si(g(n, "finish__power__total") * 1e3, "mW", 3),
         si(g(s, "finish__power__total") * 1e3, "mW", 3),
         razao(g(n, "finish__power__total"), g(s, "finish__power__total"), 1), nota="\\textsuperscript{b}")
-    lin("Faixa registrada (reproduções)", "0,366 a 0,369\\,mW", "2,23 a 2,56\\,mW", "6,1 a 7,0",
-        nota="\\textsuperscript{b}")
-    pw = lambda p, k: f"\\num[round-mode=figures,round-precision=3]{{{g(p, k) * 1e6!r}}}"
+    pw = lambda p, k: f"\\num[round-mode=figures,round-precision=3,group-digits=none]{{{g(p, k) * 1e6!r}}}"
     lin("\\quad interna / chaveamento / fuga (\\si{\\micro\\watt})",
         f"{pw(n,'finish__power__internal__total')} / {pw(n,'finish__power__switching__total')} / {pw(n,'finish__power__leakage__total')}",
         f"{pw(s,'finish__power__internal__total')} / {pw(s,'finish__power__switching__total')} / {pw(s,'finish__power__leakage__total')}")
@@ -252,8 +248,8 @@ def tabela_comparativa():
     L.append("\\par\\vspace{1pt}")
     L.append("{\\footnotesize\\raggedright")
     rsz = dict(AV[n][2]).get("RSZ-0104", 0)
-    L.append("\\textsuperscript{a}~Na Nangate45 é \\emph{removal} do reset, não hold de dado; sensível à versão do OpenROAD (Seção~\\ref{sec:versao}).\\par")
-    L.append("\\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; o valor da Sky130HD não se reproduz, daí a faixa (Seção~\\ref{sec:potencia}).\\par")
+    L.append("\\textsuperscript{a}~Na Nangate45 é \\emph{removal} do reset, não hold de dado; com OpenROAD 26Q4-2853 fica em $-3{,}1$\\,ps na Nangate45 (Seção~\\ref{sec:versao}).\\par")
+    L.append("\\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; indicativa. Em reproduções, 0,366–0,369\\,mW e 2,23–2,56\\,mW (razão 6,1 a 7,0; Seção~\\ref{sec:potencia}).\\par")
     L.append(f"\\textsuperscript{{c}}~Todas as etapas; o 0/0 da linha anterior é só da etapa \\emph{{finish}}. Na Nangate45, {rsz} são RSZ-0104 (saídas sem carga); "
              "classes descritas em \\texttt{SinteseFisica/nangate45/README.md}.\\par")
     L.append("}")
@@ -438,12 +434,12 @@ def tabela_verificacao():
          f"  Unitários \\texttt{{reset\\_sync}} e \\texttt{{cdc\\_sync}} & PASS & {N(int(m_rs.group(1))+int(m_cd.group(1)))} & "
          f"{N(m_rs.group(1))} e {N(m_cd.group(1))} verificações; {n_mut}/{n_mut} mutantes detectados. \\\\",
          f"  Mutantes no sistema (defeito injetado) & {N(mut['detectados'])}/{N(mut['total'])} & — & "
-         f"{', '.join(tex(i.split('_')[0]) for i in nao_of)} só com seeds {seeds_txt} (Seção~\\ref{{sec:lacunas}}). \\\\",
+         f"{len(nao_of)} de estabilidade da saída só com as seeds extras {seeds_txt} (Seção~\\ref{{sec:lacunas}}). \\\\",
          f"  Metaestabilidade em \\texttt{{sync\\_ff1}} (injeção por \\texttt{{force}}) & {N(m_dut.group(2))}/{N(m_dut.group(1))} & — & "
-         f"controle: {m_ctl.group(1)} execuções, {m_ctl.group(2)} falhas; mutante de 1 FF: {m_1ff.group(1)}/{m_1ff.group(2)} (estrutural), "
-         f"{m_1ff.group(3)}/{m_1ff.group(4)} (funcional). \\\\",
+         f"controle: {m_ctl.group(1)} execuções, {m_ctl.group(2)} falhas; sincronizador de 1 FF acusado só pelo monitor estrutural "
+         f"({m_1ff.group(1)}/{m_1ff.group(2)}), sem falha funcional ({m_1ff.group(3)}/{m_1ff.group(4)}). \\\\",
          "  \\bottomrule", "\\end{tabularx}", "\\par\\smallskip",
-         "{\\footnotesize\\raggedright Simulação RTL de atraso zero (Icarus); \\texttt{RUN\\_ID} \\texttt{unit\\_20261210\\_01}. "
+         "{\\footnotesize\\raggedright Simulação RTL de atraso zero (Icarus). "
          "\\textsuperscript{a}~Verificações = total do \\texttt{test\\_all} menos os unitários.\\par}"]
     escrever(TAB / "tab_verificacao.tex", fontes, "\n".join(L) + "\n")
 

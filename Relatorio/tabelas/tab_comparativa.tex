@@ -50,7 +50,6 @@
   Hold de dado em CLK\_B & \SI{+30.3}{ps} & \SI{+291.3}{ps} &  \\
   Hold: DATA\_LINK & \SI{+174.5}{ps} & \SI{+769.9}{ps} &  \\
   Removal do reset (pior), evidência 518\textsuperscript{a} & \SI{+2.1}{ps} & \SI{+342.3}{ps} &  \\
-  Removal, reexecução 26Q4-2853\textsuperscript{a} & $-3{,}1$\,ps & fecha &  \\
   Recovery do reset (pior) & \SI{+19.55}{ns} & \SI{+19.07}{ns} &  \\
   TNS de setup / hold & 0 / 0 & 0 / 0 &  \\
   Skew de clock (setup / hold) & \num{103} / \SI{53}{ps} & \num{117} / \SI{70}{ps} &  \\
@@ -58,8 +57,7 @@
   \midrule
   \multicolumn{4}{@{}l}{\textit{Potência (estimativa, atividade padrão do OpenSTA)}} \\
   Potência total (fluxo ORFS)\textsuperscript{b} & \SI{0.366}{mW} & \SI{2.558}{mW} & \num{7.0} \\
-  Faixa registrada (reproduções)\textsuperscript{b} & 0,366 a 0,369\,mW & 2,23 a 2,56\,mW & 6,1 a 7,0 \\
-  \quad interna / chaveamento / fuga (\si{\micro\watt}) & \num[round-mode=figures,round-precision=3]{219.189} / \num[round-mode=figures,round-precision=3]{57.4394} / \num[round-mode=figures,round-precision=3]{88.9683} & \num[round-mode=figures,round-precision=3]{1894.91} / \num[round-mode=figures,round-precision=3]{662.843} / \num[round-mode=figures,round-precision=3]{0.00852336} &  \\
+  \quad interna / chaveamento / fuga (\si{\micro\watt}) & \num[round-mode=figures,round-precision=3,group-digits=none]{219.189} / \num[round-mode=figures,round-precision=3,group-digits=none]{57.4394} / \num[round-mode=figures,round-precision=3,group-digits=none]{88.9683} & \num[round-mode=figures,round-precision=3,group-digits=none]{1894.91} / \num[round-mode=figures,round-precision=3,group-digits=none]{662.843} / \num[round-mode=figures,round-precision=3,group-digits=none]{0.00852336} &  \\
   \midrule
   \multicolumn{4}{@{}l}{\textit{Verificações físicas}} \\
   DRC do roteador detalhado & \num{0} & \num{0} &  \\
@@ -71,8 +69,8 @@
 \end{tabularx}
 \par\vspace{1pt}
 {\footnotesize\raggedright
-\textsuperscript{a}~Na Nangate45 é \emph{removal} do reset, não hold de dado; sensível à versão do OpenROAD (Seção~\ref{sec:versao}).\par
-\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; o valor da Sky130HD não se reproduz, daí a faixa (Seção~\ref{sec:potencia}).\par
+\textsuperscript{a}~Na Nangate45 é \emph{removal} do reset, não hold de dado; com OpenROAD 26Q4-2853 fica em $-3{,}1$\,ps na Nangate45 (Seção~\ref{sec:versao}).\par
+\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; indicativa. Em reproduções, 0,366–0,369\,mW e 2,23–2,56\,mW (razão 6,1 a 7,0; Seção~\ref{sec:potencia}).\par
 \textsuperscript{c}~Todas as etapas; o 0/0 da linha anterior é só da etapa \emph{finish}. Na Nangate45, 572 são RSZ-0104 (saídas sem carga); classes descritas em \texttt{SinteseFisica/nangate45/README.md}.\par
 }
 \endgroup
