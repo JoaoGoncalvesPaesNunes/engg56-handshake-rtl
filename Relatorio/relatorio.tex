@@ -75,7 +75,7 @@
 
 O enunciado~\cite{enunciado} pede um circuito digital, em um único die, que captura 16 palavras de 16 bits por uma interface valid/ready no domínio \cod{CLK_A}, transfere o bloco ao domínio \cod{CLK_B} por um handshake REQ/ACK de quatro fases e, depois da recepção completa, entrega as palavras por outra interface valid/ready. Os dois clocks são independentes, sem relação de frequência ou fase. O projeto foi descrito em SystemVerilog, simulado com Icarus Verilog~\cite{iverilog}, sintetizado com Yosys~\cite{yosys} e implementado com OpenROAD/ORFS~\cite{orfs} nas plataformas Nangate45~\cite{nangate} e Sky130HD~\cite{sky130}, conforme o Guia~\cite{guia}.
 
-Os números são lidos de arquivos do repositório entregue~\cite{repo}, com a fonte entre colchetes e caminho abreviado; as exceções (a reexecução com OpenROAD 26Q4-2853 e duas leituras de potência da Sky130HD, registradas nos READMEs sem log) estão declaradas nas Seções~\ref{sec:versao} e~\ref{sec:potencia}. As tabelas de resultados são geradas por \cod{Relatorio/gerar_dados.py}, que registra as fontes no cabeçalho de cada arquivo. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
+Os números são lidos de arquivos do repositório entregue~\cite{repo}, com a fonte entre colchetes e caminho abreviado; as exceções (a reexecução com OpenROAD 26Q4-2853 e duas leituras de potência da Sky130HD, registradas nos READMEs sem log) estão declaradas nas Seções~\ref{sec:versao} e~\ref{sec:potencia}. As tabelas de resultados foram geradas por script a partir desses arquivos. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
 
 \begin{table}[!htb]\centering\footnotesize
 \caption[Requisitos do enunciado e evidências]{Requisitos do enunciado e onde estão as evidências.}\label{tab:matriz}
@@ -148,7 +148,7 @@ As duas FSMs têm seis estados, próximo estado em \cod{always_comb} e registrad
 \end{figure}
 
 \subsection{Contadores, armazenamento e reset}
-Há quatro contadores de 5 bits (\cod{capture_count}, \cod{transfer_count}, \cod{receive_count}, \cod{output_count}); 5 bits representam o valor terminal 16 sem voltar a zero, e os índices dos bancos usam os 4 bits menos significativos. Os dois bancos \cod{storage[0:15]} não têm reset \fonte{Documentacao/DECISOES_PROJETO.md}: o reset zera contadores, estados e flags, e o conteúdo antigo fica inválido porque não há caminho para \cod{OUT_VALID} sem um bloco novo completo.
+Há quatro contadores de 5 bits (\cod{capture_count}, \cod{transfer_count}, \cod{receive_count}, \cod{output_count}); 5 bits representam o valor terminal 16 sem voltar a zero, e os índices dos bancos usam os 4 bits menos significativos. Os dois bancos \cod{storage[0:15]} não têm reset: o reset zera contadores, estados e flags, e o conteúdo antigo fica inválido porque não há caminho para \cod{OUT_VALID} sem um bloco novo completo.
 
 \cod{RESET} é ativo alto, com ativação assíncrona e liberação síncrona por domínio (Figura~\ref{fig:reset}): cada \cod{reset_sync} tem dois FF com set assíncrono ligado a \cod{RESET}; ao descer \cod{RESET}, cada reset local só cai após duas bordas do próprio clock. Os domínios podem sair do reset em instantes diferentes sem evento espúrio, porque o Sender só sobe REQ após 16 capturas e o Receiver mantém ACK baixo até ver REQ. Os sincronizadores de REQ/ACK usam o reset local do domínio de destino.
 
@@ -177,7 +177,7 @@ O protocolo garante que \cod{DATA_LINK} está estável quando o Receiver o captu
 
 \textbf{Sincronizadores.} \cod{cdc_sync} são dois FF em série no domínio de destino, com reset pelo reset local; só \cod{sync_ff2} alimenta a FSM, e a síntese preserva a estrutura (Seção~\ref{sec:yosys}). Como REQ e ACK são níveis mantidos até a confirmação, variar a latência do sincronizador em um ciclo atrasa ou adianta a fase, mas não perde o evento.
 
-\textbf{Estabilidade do barramento.} No modelo ideal, o menor intervalo entre a borda de A que carrega \cod{DATA_LINK} e a borda de B que o captura é $T_A + 3T_B$ (um ciclo de A até REQ, dois de B no sincronizador, um de B até \cod{R_CAPTURE}): 110\,ns com 20/30\,ns \fonte{Documentacao/RESET_E_CDC.md}; na Figura~\ref{fig:hs} medem-se 132\,ns. Após a captura o dado só muda quando o Sender vê ACK baixo, o que dá a retenção do lado do Receiver.
+\textbf{Estabilidade do barramento.} No modelo ideal, o menor intervalo entre a borda de A que carrega \cod{DATA_LINK} e a borda de B que o captura é $T_A + 3T_B$ (um ciclo de A até REQ, dois de B no sincronizador, um de B até \cod{R_CAPTURE}): 110\,ns com 20/30\,ns; na Figura~\ref{fig:hs} medem-se 132\,ns. Após a captura o dado só muda quando o Sender vê ACK baixo, o que dá a retenção do lado do Receiver.
 
 \textbf{Limite da garantia.} Por construção e em simulação, REQ/ACK passam por dois FF, \cod{DATA_LINK} não muda durante o handshake e a captura ocorre um estado após a detecção de REQ. Não há garantia de ausência de metaestabilidade (não foi calculado MTBF: faltam $\tau$ e $T_0$ das células), e a ordem “dado estável antes de REQ chegar” depende de o atraso físico do barramento ser menor que esse intervalo, o que a STA só cobre em parte (Seção~\ref{sec:limsta}).
 
@@ -188,7 +188,7 @@ O protocolo garante que \cod{DATA_LINK} está estável quando o Receiver o captu
 Todas as suítes RTL passaram (Tabela~\ref{tab:verif}), e os 19 mutantes do sistema e os 13 dos sincronizadores foram detectados. As lacunas estão na Seção~\ref{sec:lacunas}.
 \end{resumo}
 
-\textbf{Testbench de integração.} \cod{tb_handshake.sv} é autoverificável: um \emph{scoreboard} registra cada palavra aceita na entrada e compara, em ordem, a capturada no Receiver e a entregue na saída. Monitores (13 propriedades, \cod{Documentacao/PLANO_TESTES.md}) conferem a sequência REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$, a estabilidade de \cod{DATA_LINK} e de \cod{DATA_OUT}/\cod{OUT_VALID} sob \emph{backpressure}, \cod{RX_DONE}/\cod{OUT_DONE}, a ausência de 17.ª palavra, os dois FF de cada sincronizador, a liberação dos resets e um \emph{timeout}. Os clocks são gerados separadamente, com meio-período e fase configuráveis. Os 19 cenários cobrem ordem aleatória, limites dos contadores, palavras extras, lacunas em \cod{IN_VALID}, \cod{OUT_READY} baixo longo, aleatório e em todas as palavras do bloco (\cod{backpressure_stability}), CLK\_A mais rápido (6/38\,ns) e mais lento (46/6\,ns) e reset na captura, nas quatro fases do handshake e na saída. \cod{tb_sender.sv} e \cod{tb_receiver.sv} testam cada bloco isolado.
+\textbf{Testbench de integração.} \cod{tb_handshake.sv} é autoverificável: um \emph{scoreboard} registra cada palavra aceita na entrada e compara, em ordem, a capturada no Receiver e a entregue na saída. Monitores (13 propriedades) conferem a sequência REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$, a estabilidade de \cod{DATA_LINK} e de \cod{DATA_OUT}/\cod{OUT_VALID} sob \emph{backpressure}, \cod{RX_DONE}/\cod{OUT_DONE}, a ausência de 17.ª palavra, os dois FF de cada sincronizador, a liberação dos resets e um \emph{timeout}. Os clocks são gerados separadamente, com meio-período e fase configuráveis. Os 19 cenários cobrem ordem aleatória, limites dos contadores, palavras extras, lacunas em \cod{IN_VALID}, \cod{OUT_READY} baixo longo, aleatório e em todas as palavras do bloco (\cod{backpressure_stability}), CLK\_A mais rápido (6/38\,ns) e mais lento (46/6\,ns) e reset na captura, nas quatro fases do handshake e na saída. \cod{tb_sender.sv} e \cod{tb_receiver.sv} testam cada bloco isolado.
 
 \textbf{Verificações complementares.} Estresse de clock (\cod{Scripts/estresse/}: razões de 1:20 a 20:1, períodos primos e quase iguais, bordas coincidentes, fase inicial longa); 19 mutantes do RTL (\cod{Scripts/defeitos/}: sincronizador de 1 FF, \cod{DATA_LINK} mudando no handshake, palavra pulada ou repetida, flags não limpas, ACK caindo antes de REQ, entre outros); unitários de \cod{reset_sync}/\cod{cdc_sync} (\cod{Verificacao/unitarios_cdc/}: latência de 2 bordas em 38 fases, glitch de reset, ausência de X); e metaestabilidade emulada (\cod{Verificacao/metaestabilidade/}): \cod{force}/\cod{release} faz \cod{sync_ff1} resolver para o valor antigo ou novo quando REQ/ACK muda perto da borda, em 12 pares de clock $\times$ 3 janelas $\times$ 3 probabilidades $\times$ 4 seeds.
 
@@ -201,7 +201,7 @@ Na metaestabilidade emulada houve 2.485 resoluções para o valor antigo (latên
 \end{table}
 
 \subsection{Formas de onda}\label{sec:ondas}
-As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), desenhadas por \cod{Relatorio/figuras/gerar_ondas.py} com menos sinais por painel; o handshake de uma palavra com os estágios dos sincronizadores e o reset inicial estão no Apêndice~\ref{ap:ondas}, e as versões completas em \cod{Documentacao/Figuras/}.
+As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), desenhadas por script com menos sinais por painel; o handshake de uma palavra com os estágios dos sincronizadores e o reset inicial estão no Apêndice~\ref{ap:ondas}, e as versões completas em \cod{Documentacao/Figuras/}.
 
 \begin{figure}[!htb]\centering
   \includegraphics[width=\linewidth]{figuras/ondas/onda_visao_geral.png}
@@ -220,7 +220,7 @@ As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), 
 
 \subsection{Lacunas da verificação}\label{sec:lacunas}
 \begin{itemize}
-  \item \textbf{Clocks:} períodos e fases fixos por configuração (20/30\,ns em duas fases, 6/38, 46/6, 14/22, 22/14 e 18/28\,ns), sem deriva de fase; há bordas coincidentes em 14/22, 22/14 e 18/28 (32, 32 e 27 na seed 1); e várias configurações repetem o mesmo estímulo (16 VCDs distintos em 21) \fonte{Documentacao/VERIFICACAO_FUNCIONAL.md}.
+  \item \textbf{Clocks:} períodos e fases fixos por configuração (20/30\,ns em duas fases, 6/38, 46/6, 14/22, 22/14 e 18/28\,ns), sem deriva de fase; há bordas coincidentes em 14/22, 22/14 e 18/28 (32, 32 e 27 na seed 1); e 15 das 21 configurações usam 20/30\,ns com as mesmas fases \fonte{Simulacao/Integracao/unit_20261212_m6/}.
   \item \textbf{Sincronizador de 1 FF:} detectado por inspeção estrutural, não por falha funcional (em atraso zero é quase equivalente a 2 FF).
   \item \textbf{Emulação:} só prova tolerância do protocolo a $\pm1$ ciclo de latência; não cobre \cod{sync_ff2} metaestável, X, glitches em REQ/ACK nem a liberação de \cod{reset_sync}. Foi rodada só com Icarus 13 (Icarus 12 da VM não comprovado).
   \item \textbf{Abstração:} tudo é RTL de atraso zero; não há simulação pós-síntese ou pós-layout.
@@ -246,7 +246,7 @@ Yosys 0.68+post (sha1 \cod{a5af9d690}), com o script de síntese do ORFS e a Lib
 
 \textbf{Contadores e FSMs.} Os contadores viraram 20 FF com reset, 13 meio-somadores (\cod{HA_X1}/\cod{ha_1}) e pequenas redes NAND/NOR/AOI para as comparações, menos de 1\,\% da área; \cod{transfer_count[1]} chega a 128 pinos de seleção, por buffers do ABC. Cada \cod{state} ficou com os bits \cod{state[0,1,2,3,5]}; o bit 0 (estado de reset) é FF com set (\cod{DFFS_X1}/\cod{dfstp_2}). \cod{IN_READY} é combinacional.
 
-\textbf{Sincronizadores.} A Tabela~\ref{tab:netlist} classifica os 587 FF pelo nome da instância; o trecho abaixo mostra a cadeia de REQ e o último FF do reset do domínio B. Em REQ e ACK, \cod{sync_ff1} recebe o sinal do outro domínio direto no D, e \cod{sync_ff2} recebe só \cod{sync_ff1}; o reset (\cod{RN}) vem do \cod{QN} de \cod{reset_ff2} do domínio de destino. O atributo \cod{ASYNC_REG} não altera o mapeamento no Yosys; a cadeia se mantém porque nenhuma otimização a funde, e \cod{gerar_dados.py} confere essas ligações na netlist.
+\textbf{Sincronizadores.} A Tabela~\ref{tab:netlist} classifica os 587 FF pelo nome da instância; o trecho abaixo mostra a cadeia de REQ e o último FF do reset do domínio B. Em REQ e ACK, \cod{sync_ff1} recebe o sinal do outro domínio direto no D, e \cod{sync_ff2} recebe só \cod{sync_ff1}; o reset (\cod{RN}) vem do \cod{QN} de \cod{reset_ff2} do domínio de destino. O atributo \cod{ASYNC_REG} não altera o mapeamento no Yosys; a cadeia se mantém porque nenhuma otimização a funde, o que se confere nas ligações da netlist.
 
 \par\smallskip
 \noindent\textit{Trecho da netlist mapeada.} De \cod{SinteseLogica/orfs_nangate45/1_2_yosys.v} (linhas 12907–12953, formatação compactada, sem atributos \cod{src}). O \cod{QN} de \cod{u_reset_b.reset_ff2} (rede \cod{_0008_}) é o reset ativo baixo (\cod{RN}) dos dois FF da cadeia; \cod{_0052_} é \cod{RESET} invertido.
@@ -367,7 +367,6 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
   \item verificação: \cod{make -f Makefile.simulation all}; os 13 mutantes dos sincronizadores, com \cod{bash Verificacao/unitarios_cdc/run.sh --mutantes};
   \item síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh};
   \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e \cod{make -f Makefile.physical reports} com o mesmo \cod{RUN_ID};
-  \item relatório: \cod{REGERAR_DADOS=1 bash Relatorio/compilar.sh} (tabelas e PDF).
 \end{itemize}
 
 
