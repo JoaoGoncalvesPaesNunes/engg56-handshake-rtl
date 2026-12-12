@@ -201,7 +201,7 @@ Na metaestabilidade emulada houve 2.485 resoluções para o valor antigo (latên
 \end{table}
 
 \subsection{Formas de onda}\label{sec:ondas}
-As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), desenhadas por \cod{Relatorio/figuras/gerar_ondas.py} com menos sinais por painel; o handshake de uma palavra com os estágios dos sincronizadores e o reset inicial estão no Apêndice~\ref{ap:ondas}, e as versões completas em \cod{Documentacao/Figuras/}.
+As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), desenhadas por \cod{Relatorio/figuras/gerar_ondas.py} com menos sinais por painel; as versões completas, incluindo o handshake de uma palavra com os estágios dos sincronizadores e o reset inicial, estão em \cod{Documentacao/Figuras/}.
 
 \begin{figure}[!htb]\centering
   \includegraphics[width=\linewidth]{figuras/ondas/onda_visao_geral.png}
@@ -387,18 +387,5 @@ DFFS_X1 \u_reset_b.reset_ff2$_DFF_PP1_ (.CK(CLK_B),
         .D(\u_reset_b.reset_ff1 ), .Q(\u_reset_b.reset_ff2 ),
         .QN(_0008_), .SN(_0052_));
 \end{verbatim}}
-
-\section{Formas de onda complementares}\label{ap:ondas}
-
-\begin{figure}[H]\centering
-  \includegraphics[width=\linewidth]{figuras/ondas/onda_handshake.png}
-  \caption[Forma de onda: handshake de uma palavra]{Handshake da palavra 3 (\cod{003_nominal_complete}): \cod{data_link} muda em LOAD, antes de REQ, e fica estável nas quatro fases; REQ passa por \cod{ff1}$\to$\cod{ff2} em CLK\_B antes da captura; ACK passa por \cod{ff1}$\to$\cod{ff2} em CLK\_A antes de REQ cair.}\label{fig:onda_hs}
-\end{figure}
-
-\begin{figure}[H]\centering
-  \includegraphics[width=\linewidth]{figuras/ondas/onda_reset_inicial.png}
-  \caption[Forma de onda: reset inicial]{Reset inicial (\cod{001_reset_initial}): RESET sobe em 1\,ps e os resets locais sobem sem clock (zoom à direita, em ps); na faixa amarela o testbench para CLK\_B, e o domínio A libera o reset antes do B. \cod{IN_READY} só sobe após \cod{reset_sender} cair.}\label{fig:onda_reset}
-\end{figure}
-
 
 \end{document}
