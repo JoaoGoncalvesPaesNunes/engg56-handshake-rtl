@@ -251,22 +251,11 @@ def tabela_comparativa():
     L.append("\\end{tabularx}")
     L.append("\\par\\vspace{1pt}")
     L.append("{\\footnotesize\\raggedright")
-    L.append("\\textsuperscript{a}~Na Nangate45 a menor folga de hold do JSON (" +
-             si(g(n, "finish__timing__hold__ws") * 1000, "ps", 2, True) +
-             ") é um \\emph{removal} do reset assíncrono, não um hold de dado; ele foi obtido com seis buffers de hold, só no corner típico, e "
-             "\\textbf{não se reproduz} com OpenROAD 26Q4-2853, em que fica em $-3{,}1$\\,ps (a evidência commitada usa 26Q4-518, a versão da VM de referência). "
-             "Na Sky130HD o pior hold do JSON (" + si(g(s, "finish__timing__hold__ws") * 1000, "ps", 1, True) +
-             ") é hold de dado. Por isso os dois “hold WS” do JSON não são comparáveis entre si.\\par")
-    L.append("\\textsuperscript{b}~Estimativa do OpenSTA com atividade padrão, sem VCD/SAIF; indicativa. Na Sky130HD o valor do fluxo "
-             "(2,558\\,mW) não é reproduzível: 2,26\\,mW na reprodução independente (aviso STA-2402) e 2,2275\\,mW "
-             "na reexecução completa com 26Q4-2853, daí a faixa 2,23 a 2,56\\,mW. A razão S/N varia de 6,1 a 7,0.\\par")
-    desc = lambda p: ", ".join(f"{q} {c}" for c, q in AV[p][2])
-    L.append("\\textsuperscript{c}~Contagem de linhas \\texttt{[WARNING ...]} e \\texttt{[ERROR ...]} nos logs commitados de todas as etapas "
-             "(a métrica do \\emph{finish} conta só a última). Nangate45: " + desc(n) + "; Sky130HD: " + desc(s) + ". "
-             "RSZ-0104: redes de um só pino, isto é, saídas sem carga (QN de FF e S de meio-somador na Nangate45; SUM de \\texttt{ha\\_1} na Sky130HD, conferido em \\texttt{6\\_final.v}); FLW-0010: atualização de SDC pulada por haver dois clocks; "
-             "GRT-0246: plataforma sem célula de diodo (0 antenas violadas); DRT-0349: regra LEF58 de via4 não suportada pelo roteador; "
-             "IFP-0028: origem do core ajustada à grade; EST-0027: floorplan sem parasitas; PDN-1051: grades de macro sem macros. "
-             "Interpretação detalhada em \\texttt{SinteseFisica/nangate45/README.md}.\\par")
+    rsz = dict(AV[n][2]).get("RSZ-0104", 0)
+    L.append("\\textsuperscript{a}~Na Nangate45 é \\emph{removal} do reset, não hold de dado; sensível à versão do OpenROAD (Seção~\\ref{sec:versao}).\\par")
+    L.append("\\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; o valor da Sky130HD não se reproduz, daí a faixa (Seção~\\ref{sec:potencia}).\\par")
+    L.append(f"\\textsuperscript{{c}}~Todas as etapas; o 0/0 da linha anterior é só da etapa \\emph{{finish}}. Na Nangate45, {rsz} são RSZ-0104 (saídas sem carga); "
+             "classes descritas em \\texttt{SinteseFisica/nangate45/README.md}.\\par")
     L.append("}")
     L.append("\\endgroup")
     escrever(TAB / "tab_comparativa.tex", sorted(set(fontes)), "\n".join(L) + "\n")
@@ -434,34 +423,28 @@ def tabela_verificacao():
     N = lambda x: num(int(x))
     L = ["\\begin{tabularx}{\\linewidth}{@{}>{\\raggedright\\arraybackslash}p{3.4cm} r r >{\\raggedright\\arraybackslash}X@{}}",
          "  \\toprule",
-         "  Suíte & Resultado & Verificações & Escopo e lacunas declaradas \\\\",
+         "  Suíte & Resultado & Verificações & Escopo \\\\",
          "  \\midrule",
          f"  Integração (\\texttt{{tb\\_handshake}}) & {N(integ['passed'])}/{N(integ['passed']+integ['failed'])} & {N(chk_int)} & "
-         f"{integ['distinct_scenarios']} nomes de cenário ({integ['required_scenarios']} do plano original + 1 novo), {integ['configuration_count']} configurações "
-         f"$\\times$ seeds 1, 7 e 42 = {integ['passed']} execuções; inclui reset em captura, handshake e saída. "
-         "(Verificações da integração = total do \\texttt{test\\_all} menos Sender e Receiver, pois o resumo da integração não as totaliza.) \\\\",
+         f"{integ['distinct_scenarios']} cenários, {integ['configuration_count']} configurações $\\times$ seeds 1, 7 e 42.\\textsuperscript{{a}} \\\\",
          f"  Unitários do Sender & {N(snd['passed'])}/{N(snd['passed']+snd['failed'])} & {N(snd['automatic_checks'])} & "
          f"{snd['distinct_scenarios']} cenários $\\times$ 3 seeds. \\\\",
          f"  Unitários do Receiver & {N(rcv['passed'])}/{N(rcv['passed']+rcv['failed'])} & {N(rcv['automatic_checks'])} & "
          f"{rcv['distinct_scenarios']} cenários $\\times$ 3 seeds. \\\\",
          f"  \\textbf{{Conjunto \\texttt{{test\\_all}}}} & \\textbf{{{N(tot['passed'])}/{N(tot['passed']+tot['failed'])}}} & "
-         f"\\textbf{{{N(tot['automatic_checks'])}}} & soma das três linhas anteriores. \\\\",
+         f"\\textbf{{{N(tot['automatic_checks'])}}} & soma das três linhas acima. \\\\",
          f"  Estresse de clock & {N(est['pass_'])}/{N(est['execucoes'])} & {N(est_chk)} & "
-         f"{est['configuracoes']} configurações (razões de 1:20 a 20:1, períodos primos, bordas coincidentes) $\\times$ 2 casos $\\times$ 3 seeds. \\\\",
+         f"{est['configuracoes']} configurações (1:20 a 20:1) $\\times$ 2 casos $\\times$ 3 seeds. \\\\",
          f"  Unitários \\texttt{{reset\\_sync}} e \\texttt{{cdc\\_sync}} & PASS & {N(int(m_rs.group(1))+int(m_cd.group(1)))} & "
          f"{N(m_rs.group(1))} e {N(m_cd.group(1))} verificações; {n_mut}/{n_mut} mutantes detectados. \\\\",
          f"  Mutantes no sistema (defeito injetado) & {N(mut['detectados'])}/{N(mut['total'])} & — & "
-         f"Lacuna: {', '.join(tex(i.split('_')[0]) for i in nao_of)} (estabilidade de \\texttt{{OUT\\_VALID}}/\\texttt{{DATA\\_OUT}} com "
-         f"\\texttt{{OUT\\_READY}}=0 no meio do bloco) só são detectados em \\texttt{{ordering\\_random}} com as seeds {seeds_txt}; com as seeds "
-         "oficiais (1, 7, 42) sobrevivem. \\\\",
+         f"{', '.join(tex(i.split('_')[0]) for i in nao_of)} só com seeds {seeds_txt} (Seção~\\ref{{sec:lacunas}}). \\\\",
          f"  Metaestabilidade em \\texttt{{sync\\_ff1}} (injeção por \\texttt{{force}}) & {N(m_dut.group(2))}/{N(m_dut.group(1))} & — & "
-         f"controle sem injeção: {m_ctl.group(1)} execuções, {m_ctl.group(2)} falhas. O mutante de 1 FF falha em {m_1ff.group(1)}/{m_1ff.group(2)} "
-         f"execuções pela verificação estrutural e em {m_1ff.group(3)}/{m_1ff.group(4)} pelas verificações funcionais e de protocolo. "
-         "É modelo digital de resolução 0/1, não análise analógica nem MTBF. \\\\",
+         f"controle: {m_ctl.group(1)} execuções, {m_ctl.group(2)} falhas; mutante de 1 FF: {m_1ff.group(1)}/{m_1ff.group(2)} (estrutural), "
+         f"{m_1ff.group(3)}/{m_1ff.group(4)} (funcional). \\\\",
          "  \\bottomrule", "\\end{tabularx}", "\\par\\smallskip",
-         "{\\footnotesize\\raggedright Todas as simulações são RTL, com atraso zero, no Icarus Verilog; não há simulação pós-layout nem "
-         "signoff CDC (ver \\texttt{SinteseFisica/comum}). Contagens lidas dos arquivos listados no cabeçalho deste arquivo; a regressão de integração, o Sender e "
-         "o Receiver usam o \\texttt{RUN\\_ID} \\texttt{unit\\_20261210\\_01} versionado.\\par}"]
+         "{\\footnotesize\\raggedright Simulação RTL de atraso zero (Icarus); \\texttt{RUN\\_ID} \\texttt{unit\\_20261210\\_01}. "
+         "\\textsuperscript{a}~Verificações = total do \\texttt{test\\_all} menos os unitários.\\par}"]
     escrever(TAB / "tab_verificacao.tex", fontes, "\n".join(L) + "\n")
 
 
@@ -493,41 +476,35 @@ def tabela_sdc():
     )
     assert "set_clock_groups" not in ler(arq), "o SDC passou a usar set_clock_groups; revisar a tabela"
     W = lambda a, b=None: f"{a}" if b is None or a == b else f"{a}–{b}"
-    L = ["\\begin{tabularx}{\\linewidth}{@{}l >{\\raggedright\\arraybackslash}p{4.4cm} >{\\raggedright\\arraybackslash}X >{\\raggedright\\arraybackslash}X@{}}",
+    L = ["\\begin{tabularx}{\\linewidth}{@{}l >{\\raggedright\\arraybackslash}p{5.2cm} >{\\raggedright\\arraybackslash}X >{\\raggedright\\arraybackslash}X@{}}",
          "  \\toprule",
          "  Linhas & Comando & O que exclui ou limita & O que continua temporizado \\\\",
          "  \\midrule",
          f"  {W(ln['clkA'], ln['clkB'])} & \\texttt{{create\\_clock}} CLK\\_A e CLK\\_B, declarados separadamente (20 e 30\\,ns) & "
-         "Nada. Não há \\texttt{set\\_clock\\_groups} nem exclusão geral entre os dois clocks. & "
-         "Todos os caminhos, inclusive os que cruzam A$\\leftrightarrow$B. \\\\",
+         "Nada; sem \\texttt{set\\_clock\\_groups}. & Todos, inclusive A$\\leftrightarrow$B. \\\\",
          f"  {W(ln['unc_s'], ln['unc_h'])}, {ln['trans']} & \\texttt{{set\\_clock\\_uncertainty}} setup {si(float(ex['SETUP_UNCERTAINTY']),'ns')} e hold {si(float(ex['HOLD_UNCERTAINTY']),'ns')}; "
-         "\\texttt{set\\_clock\\_transition} & Nada (acrescentam margem). & Todos. \\\\",
+         "\\texttt{set\\_clock\\_transition} & Nada (margem). & Todos. \\\\",
          f"  {W(ln['ind'], ln['outd'])}, {ln['load']} & \\texttt{{set\\_input\\_delay}} e \\texttt{{set\\_output\\_delay}}: domínio A máx. {si(float(ex['IO_A_MAX']),'ns')}, "
-         f"domínio B máx. {si(float(ex['IO_B_MAX']),'ns')}, mín. {si(float(ex['IO_MIN']),'ns')}; \\texttt{{set\\_load}} & Nada. Hipóteses acadêmicas de interface, "
-         "não especificações do professor. & Entradas e saídas, cada uma contra o clock do seu domínio. \\\\",
+         f"domínio B máx. {si(float(ex['IO_B_MAX']),'ns')}, mín. {si(float(ex['IO_MIN']),'ns')}; \\texttt{{set\\_load}} & Nada (hipóteses de interface). & "
+         "Cada porta contra o clock do seu domínio. \\\\",
          f"  {ln['fp_req']} & \\texttt{{set\\_false\\_path -to}} D do primeiro FF de \\texttt{{u\\_req\\_sync}} & "
-         "Só os caminhos que terminam no pino D de \\texttt{sync\\_ff1} da cadeia de REQ (A$\\to$B). & "
+         "Fio REQ$\\to$D de \\texttt{sync\\_ff1} (A$\\to$B). & "
          "\\texttt{sync\\_ff1}$\\to$\\texttt{sync\\_ff2} e \\texttt{sync\\_ff2}$\\to$FSM do Receiver. \\\\",
          f"  {ln['fp_ack']} & \\texttt{{set\\_false\\_path -to}} D do primeiro FF de \\texttt{{u\\_ack\\_sync}} & "
-         "Só os caminhos que terminam no pino D de \\texttt{sync\\_ff1} da cadeia de ACK (B$\\to$A). & "
+         "Fio ACK$\\to$D de \\texttt{sync\\_ff1} (B$\\to$A). & "
          "\\texttt{sync\\_ff1}$\\to$\\texttt{sync\\_ff2} e \\texttt{sync\\_ff2}$\\to$FSM do Sender. \\\\",
          f"  {ln['rst_in']} & \\texttt{{set\\_input\\_delay}} 0,0 em \\texttt{{RESET}} (clock A) & "
-         "Nada: serve só para o \\texttt{check\\_setup} não acusar a porta sem atraso de entrada. "
-         "Não tem efeito de temporização, pois os caminhos de RESET estão no false path seguinte. & "
-         "—. \\\\",
+         "Nada (só satisfaz o \\texttt{check\\_setup}; RESET está em false path). & — \\\\",
          f"  {ln['fp_rst']} & \\texttt{{set\\_false\\_path -from RESET -to}} os 4 pinos assíncronos dos FF de \\texttt{{u\\_reset\\_a}} e \\texttt{{u\\_reset\\_b}} & "
-         "RESET externo (assíncrono) até os pinos de set dos dois FF de cada cadeia de reset. & "
-         "Recovery e removal de \\texttt{reset\\_ff2}$\\to$resets funcionais (Sender, Receiver e sincronizadores); a exceção não os cobre. \\\\",
+         "RESET (assíncrono) até os sets dos sincronizadores de reset. & "
+         "Recovery/removal de \\texttt{reset\\_ff2}$\\to$resets funcionais. \\\\",
          f"  {W(ln['maxd'], ln['mind'] + 1)} & \\texttt{{set\\_max\\_delay}} {si(float(ex['BUNDLED_MAX_DELAY']),'ns')} e \\texttt{{set\\_min\\_delay}} 0,0 "
-         "(\\texttt{-ignore\\_clock\\_latency}) dos 16 FF de \\texttt{DATA\\_LINK} aos 256 D do banco do Receiver & "
-         "Não é exclusão. Substitui a verificação de fase entre clocks independentes por um limite de atraso de 10\\,ns "
-         "(inclui CK$\\to$Q e roteamento); \\texttt{set\\_min\\_delay} 0 evita exigir uma fase periódica fictícia. & "
-         "O barramento é analisado como \\texttt{path delay} (setup e hold). A retenção após a captura vem do protocolo e não "
-         "da STA; 10\\,ns é limite de implementação, não prova de MTBF. \\\\",
+         "dos 16 FF de \\texttt{DATA\\_LINK} aos 256 D do banco do Receiver & "
+         "Não exclui: troca a verificação de fase por um limite absoluto (inclui CK$\\to$Q). & "
+         "O barramento, como \\emph{path delay}; a retenção vem do protocolo. \\\\",
          "  \\bottomrule", "\\end{tabularx}", "\\par\\smallskip",
-         "{\\footnotesize\\raggedright Contagens verificadas em tempo de execução pelo próprio SDC (\\texttt{require\\_count}): "
-         "16 lançadores de \\texttt{DATA\\_LINK}, 256 pinos D do banco do Receiver, 8 FF das quatro cadeias e 4 pinos de reset externo; "
-         "coleção vazia ou de tamanho diferente interrompe o fluxo.\\par}"]
+         "{\\footnotesize\\raggedright O SDC interrompe o fluxo se alguma coleção vier vazia ou com tamanho diferente do esperado "
+         "(16 lançadores, 256 pinos D, 8 FF de sincronizador, 4 pinos de reset).\\par}"]
     # confere as contagens citadas
     txt = ler(arq)
     for n in ("dezesseis lancadores DATA_LINK\" $link_nets 16", "$bank_nets 256", "oito FF das quatro cadeias\" $synchronizer_cells 8",
