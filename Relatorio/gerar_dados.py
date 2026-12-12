@@ -356,7 +356,7 @@ def tabela_verificacao():
          "  Suíte & Resultado & Verificações & Escopo e lacunas declaradas \\\\",
          "  \\midrule",
          f"  Integração (\\texttt{{tb\\_handshake}}) & {N(integ['passed'])}/{N(integ['passed']+integ['failed'])} & {N(chk_int)} & "
-         f"{integ['required_scenarios']} cenários exigidos; {integ['distinct_scenarios']} distintos, {integ['configuration_count']} configurações "
+         f"{integ['distinct_scenarios']} nomes de cenário ({integ['required_scenarios']} do plano original + 1 novo), {integ['configuration_count']} configurações "
          f"$\\times$ seeds 1, 7 e 42 = {integ['passed']} execuções; inclui reset em captura, handshake e saída. "
          "(Verificações da integração = total do \\texttt{test\\_all} menos Sender e Receiver, pois o resumo da integração não as totaliza.) \\\\",
          f"  Unitários do Sender & {N(snd['passed'])}/{N(snd['passed']+snd['failed'])} & {N(snd['automatic_checks'])} & "
