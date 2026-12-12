@@ -24,7 +24,7 @@
 % fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/timing_CLK_B_min.json
 % fonte: SinteseFisica/sky130hd/handshake_top.sdc
 % Gerado por Relatorio/gerar_dados.py; não editar à mão.
-\begingroup\small\renewcommand{\arraystretch}{1.1}
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.0}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
   \toprule
   Grandeza & Nangate45 & Sky130HD & Razão S/N \\
@@ -69,7 +69,7 @@
   Avisos / erros em todos os logs do fluxo\textsuperscript{c} & 579 / 0 & 33 / 0 &  \\
   \bottomrule
 \end{tabularx}
-\par\smallskip
+\par\vspace{1pt}
 {\footnotesize\raggedright
 \textsuperscript{a}~Na Nangate45 a menor folga de hold do JSON (\SI{+2.12}{ps}) é um \emph{removal} do reset assíncrono, não um hold de dado; ele foi obtido com seis buffers de hold, só no corner típico, e \textbf{não se reproduz} com OpenROAD 26Q4-2853, em que fica em $-3{,}1$\,ps (a evidência commitada usa 26Q4-518, a versão da VM de referência). Na Sky130HD o pior hold do JSON (\SI{+291.3}{ps}) é hold de dado. Por isso os dois “hold WS” do JSON não são comparáveis entre si.\par
 \textsuperscript{b}~Estimativa do OpenSTA com atividade padrão, sem VCD/SAIF; indicativa. Na Sky130HD o valor do fluxo (2,558\,mW) não é reproduzível: 2,26\,mW na reprodução independente (aviso STA-2402) e 2,2275\,mW na reexecução completa com 26Q4-2853, daí a faixa 2,23 a 2,56\,mW. A razão S/N varia de 6,1 a 7,0.\par

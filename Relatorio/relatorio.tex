@@ -1,7 +1,7 @@
 % Relatório técnico final — ENGG56 2026.2 — Handshake assíncrono REQ/ACK
 % Compilar com:  bash Relatorio/compilar.sh   (xelatex, 3 passagens)
-\documentclass[11pt,a4paper]{article}
-\usepackage[a4paper,top=3cm,left=3cm,bottom=2cm,right=2cm]{geometry}
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=3cm,left=3cm,bottom=2cm,right=2cm,headheight=15pt,headsep=0.8cm]{geometry}
 \input{figuras/pacotes_figuras}
 \input{figuras/estilo}
 \usepackage{float}
@@ -10,7 +10,20 @@
 \usepackage{microtype}
 \usepackage{ragged2e}
 \usepackage[hidelinks]{hyperref}
-\captionsetup{font=small,labelfont=bf,margin=0.3cm}
+\captionsetup{font=footnotesize,labelfont=bf,margin=0.3cm}
+% ABNT NBR 14724: entrelinha 1,5 no texto; flutuantes e notas em espaço simples (setspace).
+\usepackage{setspace}\onehalfspacing
+% Número da página no canto superior direito; pré-textuais contam mas não mostram.
+\usepackage{fancyhdr}
+\fancypagestyle{abnt}{\fancyhf{}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+% Títulos: seção primária em caixa alta e negrito; secundária em negrito; terciária em itálico.
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{0.6em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{10pt plus 2pt}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{6pt plus 2pt}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
 \setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
 \setlength{\parskip}{5pt plus 1pt}
 \renewcommand{\arraystretch}{1.15}
@@ -32,7 +45,8 @@
 \begin{document}
 
 % ================================ CAPA ==========================
-\pagenumbering{roman}
+\pagestyle{empty}
+\hypersetup{pageanchor=false}
 \begin{titlepage}
   \centering
   {\large UNIVERSIDADE FEDERAL DA BAHIA\\[2pt]
@@ -48,6 +62,7 @@
   \vfill
   {\large Salvador\\[2pt] 12/12/2026}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 % ============================ FOLHA DE ROSTO ====================
 \thispagestyle{empty}
@@ -76,7 +91,7 @@
 \listoftables
 \clearpage
 
-\pagenumbering{arabic}
+\pagestyle{abnt}
 % =================================================================
 \section{Introdução e requisitos}\label{sec:intro}
 
@@ -97,7 +112,7 @@ Os números foram lidos de arquivos do repositório entregue~\cite{repo}; a font
 \subsection{Requisitos e evidências}
 A Tabela~\ref{tab:matriz} relaciona os requisitos do enunciado às evidências do repositório e às seções deste relatório.
 
-\begin{table}[!htb]\centering\small
+\begin{table}[!htb]\centering\footnotesize
 \caption[Requisitos do enunciado e evidências]{Requisitos do enunciado e onde estão as evidências.}\label{tab:matriz}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}X l@{}}
 \toprule
@@ -121,7 +136,10 @@ Tabela comparativa entre plataformas & Tab.~\ref{tab:comp} & \ref{sec:comp} \\
 \end{table}
 
 % =================================================================
+% Sem a barreira de seção aqui: a Tab. 1 ocupa quase uma página e deixaria a anterior meio vazia.
+\let\barreiraSecao\FloatBarrier\let\FloatBarrier\relax
 \section{Arquitetura e decisões de projeto}\label{sec:arq}
+\let\FloatBarrier\barreiraSecao
 
 O circuito tem dois blocos funcionais, um por domínio de clock, ligados por dois sinais de controle sincronizados e um barramento de dados não sincronizado. Esta seção apresenta os blocos, a interface, as duas FSMs, os contadores, o reset e as decisões que levaram a essa forma.
 
@@ -147,7 +165,7 @@ A Tabela~\ref{tab:portas} documenta as portas de \cod{handshake_top} e os sinais
   \item Os períodos nominais adotados são 20\,ns em CLK\_A e 30\,ns em CLK\_B; eles aparecem só no testbench e no SDC.
 \end{itemize}
 
-\begin{table}[!htb]\centering\small
+\begin{table}[!htb]\centering\footnotesize
 \caption[Portas do topo e sinais internos]{Portas do topo e sinais internos principais, lidos de \cod{handshake_top.sv}, \cod{sender.sv} e \cod{receiver.sv}. Reg.: saída de flip-flop; comb.: combinacional; $\uparrow$: borda de subida.}\label{tab:portas}
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}l l r l l >{\raggedright\arraybackslash}X@{}}
@@ -321,7 +339,7 @@ A Tabela~\ref{tab:verif} reúne os resultados; todas as suítes passaram.
   \item Na integração, os monitores registraram 45.216 verificações das cadeias de sincronização e 928 de \emph{backpressure} \fonte{Documentacao/VERIFICACAO_FUNCIONAL.md}.
 \end{itemize}
 
-\begin{table}[!htb]\centering\small
+\begin{table}[!htb]\centering\footnotesize
   \caption[Resultados da verificação]{Resultados da verificação (simulação RTL, Icarus Verilog). “Verificações” são checagens procedurais contadas pelos testbenches.}\label{tab:verif}
   \input{tabelas/tab_verificacao}
 \end{table}
@@ -362,7 +380,6 @@ As demais (lacunas em \cod{IN_VALID}, reset na saída, clocks extremos) estão e
   \caption[Forma de onda: reset durante o handshake]{Reset durante o handshake (\cod{011_reset_during_handshake}), aplicado 123\,ps depois de cada uma das quatro transições (REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$); zoom de $\pm$400\,ps em torno do RESET. Em todos os casos REQ, ACK, os sincronizadores e os estados voltam ao repouso no instante do RESET, sem esperar borda de clock. A liberação, separada por domínio, aparece na Figura~\ref{fig:onda_reset} e na versão completa em \cod{Documentacao/Figuras/onda_09_reset_durante_handshake.png}.}\label{fig:onda_hsreset}
 \end{figure}
 
-\FloatBarrier
 \subsection{Lacunas da verificação}
 \begin{itemize}
   \item \textbf{Mutantes M6a/M6b} (instabilidade de \cod{OUT_VALID}/\cod{DATA_OUT} com \cod{OUT_READY} baixo no meio do bloco) só são detectados por \cod{ordering_random} com as seeds 3, 4, 5 e 8; com as seeds oficiais 1, 7 e 42 eles passam. O monitor existe (o mesmo defeito na 1.ª palavra é detectado); falta estímulo de espera no meio do bloco.
@@ -390,8 +407,9 @@ O \cod{check} final não encontrou problemas, e nenhum latch foi inferido \fonte
 \subsection{Genérica \texorpdfstring{$\times$}{×} mapeada: de 583 para 587 flip-flops}
 A síntese genérica (sem biblioteca) já define o número de flip-flops: 583 sem o passo \cod{fsm} e 587 com ele \fonte{SinteseLogica/generica/}. A conta de 583 é direta do RTL:
 \begin{center}
-512 (bancos) + 16 (\cod{DATA_LINK}) + 16 (\cod{DATA_OUT}) + 20 (contadores) + 6 (dois \cod{state} de 3 bits)\\
-+ 5 (\cod{REQ}, \cod{ACK}, \cod{OUT_VALID}, \cod{RX_DONE}, \cod{OUT_DONE}) + 4 (sincronizadores) + 4 (\cod{reset_sync}) = 583.
+512 (bancos) + 16 (\cod{DATA_LINK}) + 16 (\cod{DATA_OUT}) + 20 (contadores)\\
++ 6 (dois \cod{state} de 3 bits) + 5 (\cod{REQ}, \cod{ACK}, \cod{OUT_VALID}, \cod{RX_DONE}, \cod{OUT_DONE})\\
++ 4 (sincronizadores) + 4 (\cod{reset_sync}) = 583.
 \end{center}
 O passo \cod{fsm} recodifica cada FSM em \emph{one-hot} de 6 bits; o bit do estado terminal DONE não tem carga e é removido, e o estado DONE passa a ser “todos os bits em 0”. Cada FSM fica com 5 FF, ou seja, +2 por FSM, o que dá 587.
 
@@ -400,7 +418,7 @@ O mapeamento não altera o número de FF; decide como realizar o \emph{enable} d
 \subsection{Células por categoria}
 A Tabela~\ref{tab:celulas} mostra que os flip-flops dominam a área nas duas plataformas.
 
-\begin{table}[!htb]\centering\small
+\begin{table}[!htb]\centering\footnotesize
   \caption[Células por categoria após o mapeamento]{Células por categoria após o mapeamento (netlist \cod{1_2_yosys.v}).}\label{tab:celulas}
   \input{tabelas/tab_celulas}
 \end{table}
@@ -422,7 +440,7 @@ Os registradores de controle e de interface (\cod{DATA_LINK}, \cod{DATA_OUT}, fl
 \subsection{Inspeção da netlist e sincronizadores}
 A Tabela~\ref{tab:netlist} classifica os 587 FF da netlist mapeada pelo nome da instância (que preserva o registrador do RTL) e mostra a célula escolhida em cada plataforma; o Apêndice~\ref{ap:netlist} traz um trecho literal da netlist com a cadeia de REQ e o FF de reset que a alimenta.
 
-\begin{table}[!htb]\centering\small
+\begin{table}[!htb]\centering\footnotesize
   \caption[Tipo de célula por grupo de registradores]{Tipo de célula por grupo de registradores na netlist mapeada (\cod{1_2_yosys.v} de cada plataforma), agrupado pelo nome da instância.}\label{tab:netlist}
   \input{tabelas/tab_netlist}
 \end{table}
@@ -455,7 +473,7 @@ O fluxo ORFS (commit \cod{f5285072}, OpenROAD \cod{26Q4-518-gbc739caf43}, versã
 \end{itemize}
 
 \subsection{Restrições (SDC)}\label{sec:sdc}
-Os dois SDCs de plataforma (\cod{SinteseFisica/<plataforma>/handshake_top.sdc}) definem parâmetros e carregam um arquivo comum, \cod{SinteseFisica/comum/restricoes_cdc.tcl}. Esse arquivo localiza na netlist os objetos de cada exceção e interrompe o fluxo se alguma coleção vier vazia ou com tamanho diferente do esperado (16 lançadores de \cod{DATA_LINK}, 256 pinos D do banco do Receiver, 8 FF das quatro cadeias, 4 pinos de reset). A Tabela~\ref{tab:sdc} lista todos os comandos, com número de linha, o que cada um exclui ou limita e o que continua temporizado.
+Os dois SDCs de plataforma (\cod{SinteseFisica/<plataforma>/handshake_top.sdc}) definem parâmetros e carregam um arquivo comum, \cod{restricoes_cdc.tcl}, de \cod{SinteseFisica/comum/}. Esse arquivo localiza na netlist os objetos de cada exceção e interrompe o fluxo se alguma coleção vier vazia ou com tamanho diferente do esperado (16 lançadores de \cod{DATA_LINK}, 256 pinos D do banco do Receiver, 8 FF das quatro cadeias, 4 pinos de reset). A Tabela~\ref{tab:sdc} lista todos os comandos, com número de linha, o que cada um exclui ou limita e o que continua temporizado.
 
 \subsubsection*{Clocks e interface}
 \cod{CLK_A} (20\,ns) e \cod{CLK_B} (30\,ns) são declarados separadamente com \cod{create_clock}, com incerteza de 0,10\,ns (setup) e 0,05\,ns (hold). Os atrasos de entrada e saída são hipóteses acadêmicas (máximo de 4\,ns no domínio A e 6\,ns no B, mínimo de 0,5\,ns; carga de 10\,fF por saída), cada porta referida ao clock do seu domínio. \textbf{Não há \cod{set_clock_groups}} nem exclusão ampla dos caminhos entre os domínios. O material da disciplina~\cite{slide13} apresenta o \cod{set_false_path} amplo entre clocks como forma de tratar clocks assíncronos; seguimos o enunciado~\cite{enunciado}, que pede tratar essa exclusão com cuidado e documentá-la, e por isso as exclusões são pontuais e listadas na Tabela~\ref{tab:sdc}.
@@ -479,7 +497,7 @@ O arquivo entregue tem também \cod{set_input_delay -clock CLK_A 0.0} em RESET (
 \subsubsection*{Alternativa não adotada}
 Os fios REQ$\to$\cod{sync_ff1} e ACK$\to$\cod{sync_ff1} ficam sem limite de atraso. A alternativa seria trocar os dois \emph{false paths} por \cod{set_max_delay} de um período do clock de destino. Ela não foi adotada; o risco foi aceito porque atrasar REQ só aumenta a margem do bundled-data e o protocolo de quatro fases espera níveis, mas o atraso absoluto desses dois fios não é verificado.
 
-\begin{table}[!htb]\centering\small
+\begin{table}[!htb]\centering\footnotesize
   \caption[Comandos de restrição do SDC e seu efeito]{Comandos de restrição do SDC comum (\cod{restricoes_cdc.tcl}) e seu efeito na análise.}\label{tab:sdc}
   \input{tabelas/tab_sdc}
 \end{table}
@@ -531,7 +549,7 @@ A Figura~\ref{fig:layout} mostra o layout final de cada plataforma, exportado pe
 
 As duas execuções usam o mesmo RTL, o mesmo SDC comum, os mesmos períodos e a mesma configuração de floorplan; diferem a biblioteca e o processo (Nangate45 típica a 1,1\,V; Sky130HD TT, 25\,°C, 1,8\,V). A Tabela~\ref{tab:comp} reúne os resultados.
 
-\begin{table}[!htbp]\centering
+\begin{table}[!htbp]\centering\captionsetup{skip=2pt}% Tab. 7 ocupa a página inteira
   \caption[Comparação entre Nangate45 e Sky130HD]{Comparação entre as plataformas (execuções de referência, OpenROAD 26Q4-518, corner típico). Fontes listadas no cabeçalho de \cod{tabelas/tab_comparativa.tex}.}\label{tab:comp}
   \input{tabelas/tab_comparativa}
 \end{table}
@@ -628,7 +646,7 @@ Copiado de \cod{SinteseLogica/orfs_nangate45/1_2_yosys.v} (linhas 12907–12953;
   \item O \cod{QN} de \cod{u_reset_b.reset_ff2} (rede \cod{_0008_}) é o reset ativo em nível baixo (\cod{RN}) dos dois FF da cadeia.
   \item \cod{_0052_} é \cod{RESET} invertido.
 \end{itemize}
-{\small\begin{verbatim}
+{\footnotesize\begin{verbatim}
 DFFR_X1 \u_req_sync.sync_ff1$_DFF_PP0_ (.CK(CLK_B), .D(req),
         .Q(\u_req_sync.sync_ff1 ), .QN(_1398_), .RN(_0008_));
 DFFR_X1 \u_req_sync.sync_ff2$_DFF_PP0_ (.CK(CLK_B),

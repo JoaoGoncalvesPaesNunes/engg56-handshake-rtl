@@ -168,7 +168,7 @@ def tabela_comparativa():
         L.append("  \\midrule")
         L.append(f"  \\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{t}}}}} \\\\")
 
-    L.append("\\begingroup\\small\\renewcommand{\\arraystretch}{1.1}")
+    L.append("\\begingroup\\footnotesize\\renewcommand{\\arraystretch}{1.0}")
     L.append("\\begin{tabularx}{\\linewidth}{@{}>{\\raggedright\\arraybackslash}Xrrr@{}}")
     L.append("  \\toprule")
     L.append("  Grandeza & Nangate45 & Sky130HD & Razão S/N \\\\")
@@ -249,7 +249,7 @@ def tabela_comparativa():
         nota="\\textsuperscript{c}")
     L.append("  \\bottomrule")
     L.append("\\end{tabularx}")
-    L.append("\\par\\smallskip")
+    L.append("\\par\\vspace{1pt}")
     L.append("{\\footnotesize\\raggedright")
     L.append("\\textsuperscript{a}~Na Nangate45 a menor folga de hold do JSON (" +
              si(g(n, "finish__timing__hold__ws") * 1000, "ps", 2, True) +
