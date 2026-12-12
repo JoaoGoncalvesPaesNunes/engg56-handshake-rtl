@@ -336,7 +336,7 @@ A Figura~\ref{fig:layout} mostra o layout final; fillers (3.648 e 6.891) ocupam 
 Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangate45 típica, 1,1\,V; Sky130HD TT, 25\,°C, 1,8\,V). A Tabela~\ref{tab:comp} reúne os resultados.
 
 \begin{table}[!htb]\centering\captionsetup{skip=2pt}
-  \caption[Comparação entre Nangate45 e Sky130HD]{Comparação entre as plataformas (OpenROAD 26Q4-518, corner típico). Fontes no cabeçalho de \cod{tabelas/tab_comparativa.tex}.}\label{tab:comp}
+  \caption[Comparação entre Nangate45 e Sky130HD]{Comparação entre as plataformas (OpenROAD 26Q4-518, corner típico). Fontes: relatórios e logs de cada plataforma em \cod{SinteseFisica/}.}\label{tab:comp}
   \input{tabelas/tab_comparativa}
 \end{table}
 
@@ -366,7 +366,7 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
 \begin{itemize}
   \item verificação: \cod{make -f Makefile.simulation all}; os 13 mutantes dos sincronizadores, com \cod{bash Verificacao/unitarios_cdc/run.sh --mutantes};
   \item síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh};
-  \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e o alvo \cod{reports} com o mesmo \cod{RUN_ID};
+  \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e o alvo \cod{reports} com o mesmo \cod{RUN_ID}.
 \end{itemize}
 
 
