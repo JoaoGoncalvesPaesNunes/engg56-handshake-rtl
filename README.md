@@ -4,7 +4,7 @@ Projeto acadêmico de circuitos integrados digitais da UFBA, disciplina ENGG56, 
 
 O RTL transfere um bloco de **16 palavras de 16 bits** entre Sender/CLK_A e Receiver/CLK_B usando REQ/ACK de quatro fases e bundled-data. As interfaces externas usam valid/ready. Há uma transação por reset, sincronizadores de dois FF para controles e liberação de reset independente por domínio.
 
-**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 nomes de CASE (nem todos com estímulo distinto), seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches. A implementação física de Nangate45 e Sky130HD foi concluída até o GDS; os resultados da Pessoa A estão em [SinteseFisica](SinteseFisica/README.md). A síntese lógica independente e o relatório técnico têm issues próprias.
+**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 nomes de CASE (nem todos com estímulo distinto), seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches. A implementação física de Nangate45 e Sky130HD foi concluída até o GDS (resultados e limites em [SinteseFisica](SinteseFisica/README.md)) e a síntese lógica independente está em [SinteseLogica](SinteseLogica/README.md). O relatório técnico é um entregável à parte.
 
 **Verificação ampliada aprovada na VM:** 120 execuções, zero falhas, seeds 1/7/42 e 654.596 checagens procedurais. Sender: 9 nomes de CASE/27 execuções; Receiver: 10/30; integração: 19/63. Por seed, as 40 configurações geram apenas 33 simulações distintas (Sender 8, Receiver 10, integração 15; ver seção 8 da metodologia). Os 60 PASS históricos permanecem preservados e separados. Veja [metodologia e resultados](Documentacao/VERIFICACAO_FUNCIONAL.md) e a [matriz rastreável](Documentacao/Verificacao/unit_20261210_01/MATRIZ_TESTES.md).
 
@@ -12,7 +12,7 @@ O RTL transfere um bloco de **16 palavras de 16 bits** entre Sender/CLK_A e Rece
 
 O [guia em PDF](Documentacao/Guias/ENGG56_Guia_dos_Tres_Testbenches.pdf) explica Sender, Receiver e integração, todos os cenários, as 120 execuções aprovadas e os comandos para cada teste na VM. Inclui formas de onda, roteiro de apresentação e as pendências verificadas no GitHub em 12/12/2026. É material de estudo, separado do relatório final da disciplina.
 
-Os testbenches ampliados (origem: [PR #13](https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/13)) fazem parte desta versão integrada; use o conteúdo da pasta ou branch de entrega, sem precisar de outra branch.
+Os testbenches ampliados fazem parte desta versão integrada.
 
 ## Obter o projeto
 
@@ -95,8 +95,8 @@ Cada cenário tem VCD, configuração GTKWave, logs, comando e resultado JSON pr
 - `Documentacao/Diagramas/`: cinco diagramas Mermaid editáveis.
 - `Simulacao/etapa2_reg_02/`: 60 execuções finais preservadas, incluindo VCDs.
 - `LOGS/`: checagem Yosys preliminar, validação GTKWave e versões das ferramentas.
-- `SinteseLogica/`: síntese lógica independente, em issue própria.
-- `SinteseFisica/`: configurações, SDC, layouts e resultados da implementação física da Pessoa A.
+- `SinteseLogica/`: síntese lógica independente (Yosys/ORFS, Nangate45 e Sky130HD).
+- `SinteseFisica/`: configurações, SDC, layouts e resultados da implementação física.
 
 O [relatório de testes](Documentacao/RESULTADOS_TESTES.md) documenta 395.201 verificações procedurais e 63 transações completas nos 60 testes, incluindo reinícios e resets que abortam blocos parciais. Cada transação concluída foi conferida em 16 entradas, 16 capturas e 16 saídas, com ordem e conteúdo preservados.
 

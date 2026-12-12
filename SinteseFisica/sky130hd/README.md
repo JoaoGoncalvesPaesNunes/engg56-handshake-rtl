@@ -106,16 +106,18 @@ Warning: There is 1 input port missing set_input_delay.
 
 O aviso não nomeia a porta, e o log da Nangate45 mostra exatamente o mesmo. Não há `check_setup`/`check_timing` sobre o design **final** (pós-CTS/roteamento) em nenhum artefato commitado, nem relatório de caminhos sem restrição: nenhum desses comandos aparece em `post_final.tcl`, `auditar_cdc_sta.tcl` ou `Makefile.physical` (busca por `check_setup`/`check_timing` no repositório só encontra os dois `2_1_floorplan.log`). Na prática, os relatórios por clock acima cobrem apenas endpoints já restringidos; um endpoint sem restrição ficaria de fora sem violação, e é isso que um `check_setup` final exclui.
 
-Para fechar a lacuna, `check_setup -verbose` foi rodado depois, neste trabalho de correção, sobre os artefatos finais (`6_final.odb`, `6_final.sdc`, `6_final.spef`) com `openroad/orfs:latest` (OpenROAD `26Q4-2853-g93e80ffb10`, diferente do `26Q4-518` do fluxo original) e a Liberty `sky130_fd_sc_hd__tt_025C_1v80.lib` da imagem. Script: `read_liberty`, `read_db 6_final.odb`, `read_sdc 6_final.sdc`, `source <plataforma>/setRC.tcl`, `read_spef 6_final.spef`, `check_setup -verbose`. Saída:
+Para fechar a lacuna, `check_setup -verbose` foi rodado depois, fora do fluxo original, sobre os artefatos finais (`6_final.odb`, `6_final.sdc`, `6_final.spef`) com `openroad/orfs:latest` (OpenROAD `26Q4-2853-g93e80ffb10`, diferente do `26Q4-518` do fluxo original) e a Liberty `sky130_fd_sc_hd__tt_025C_1v80.lib` da imagem. Script: `read_liberty`, `read_db 6_final.odb`, `read_sdc 6_final.sdc`, `source <plataforma>/setRC.tcl`, `read_spef 6_final.spef`, `check_setup -verbose`. Saída:
 
 ```
 Warning: There is 1 input port missing set_input_delay.
   RESET
 ```
 
-Interpretação: o único problema reportado é `RESET` sem `set_input_delay`; não há aviso de registrador sem clock, endpoint sem restrição, loop combinacional ou clock gerado sem definição (o comando só imprime classes com ocorrências). A falta de input delay em `RESET` é coerente com o SDC: `RESET` é assíncrono, e a única exceção que o alcança é o `set_false_path -from RESET` até os quatro pinos assíncronos dos FF de reset (`restricoes_cdc.tcl`, linha 191; as exceções de REQ/ACK estão nas linhas 186-187); do segundo FF de cada cadeia até os resets funcionais, recovery/removal continuam temporizados (pior recovery +19,07 ns, pior removal +0,342 ns em [cdc_recovery_removal.json](evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_recovery_removal.json)). A Nangate45 produz o mesmo aviso, apenas para `RESET`. Em `report_checks -unconstrained` da mesma sessão, os piores setups por grupo reproduzem os do fluxo: `asynchronous` +19,07, `path delay` +9,10, `CLK_A` +13,86 (`IN_READY`), `CLK_B` +22,27 ns (`DATA_OUT[11]`).
+Interpretação: o único problema reportado é `RESET` sem `set_input_delay`; não há aviso de registrador sem clock, endpoint sem restrição, loop combinacional ou clock gerado sem definição (o comando só imprime classes com ocorrências). Nos artefatos commitados, a falta de input delay em `RESET` é coerente com o SDC usado na execução (helper anterior; ver "Proveniência do SDC" abaixo): `RESET` é assíncrono, e a única exceção que o alcança é o `set_false_path -from RESET` até os quatro pinos assíncronos dos FF de reset (`restricoes_cdc.tcl`, linha 196; as exceções de REQ/ACK estão nas linhas 186-187); do segundo FF de cada cadeia até os resets funcionais, recovery/removal continuam temporizados (pior recovery +19,07 ns, pior removal +0,342 ns em [cdc_recovery_removal.json](evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_recovery_removal.json)). A Nangate45 produz o mesmo aviso, apenas para `RESET`. Em `report_checks -unconstrained` da mesma sessão, os piores setups por grupo reproduzem os do fluxo: `asynchronous` +19,07, `path delay` +9,10, `CLK_A` +13,86 (`IN_READY`), `CLK_B` +22,27 ns (`DATA_OUT[11]`).
 
-`check_timing` não existe nesta versão (`invalid command name "check_timing"`); `check_setup` o substitui e cobre as mesmas classes (entradas sem delay, sem clock, endpoints sem restrição, loops, clocks gerados). Esta verificação é evidência desta correção, rodada fora do fluxo original; não está nos artefatos coletados.
+`check_timing` não existe nesta versão (`invalid command name "check_timing"`); `check_setup` o substitui e cobre as mesmas classes (entradas sem delay, sem clock, endpoints sem restrição, loops, clocks gerados). Esta verificação foi rodada fora do fluxo original e não está nos artefatos coletados.
+
+**Proveniência do SDC.** O helper SDC entregue (`SinteseFisica/comum/restricoes_cdc.tcl`, sha256 `6c0f523b…`) contém a linha `set_input_delay -clock CLK_A 0.0 [get_ports RESET]` (linha 192), acrescentada para que o `check_setup` não acuse a porta. As evidências físicas commitadas (OpenROAD `26Q4-518`, VM de referência, execuções `*_02`) foram geradas com a versão anterior do helper, sem essa linha (sha256 `650bc789…`, registrado em `evidencias/execucao.json`, campo `inputs_before`; por isso o `6_final.sdc` commitado não tem input delay em `RESET`). Os JSONs de evidência não foram alterados; a diferença de hash é só essa linha e o comentário de 4 linhas acima dela. Ela não tem efeito de temporização: em reprodução controlada (OpenROAD `26Q4-2853`, mesmos `6_final.odb`/`6_final.spef`, com e sem a linha) os slacks são idênticos, e com ela o `check_setup -verbose` fica sem avisos. As evidências não foram regeneradas com o helper atual.
 
 ## Roteamento e potência estimada
 
@@ -130,7 +132,7 @@ O roteamento detalhado reportou **zero violações DRC**, zero redes/pinos de an
 
 Por grupo, no [`6_finish.rpt`](evidencias/artefatos/reports/sky130hd/handshake_top/base/6_finish.rpt) (seção `report_power`): sequencial 1,14 mW (44,6%), combinacional 0,408 mW (15,9%), clock 1,01 mW (39,4%).
 
-### Atividade e método (R4)
+### Atividade e método
 
 O 2,55776 mW é a estimativa do `report_power` do ORFS/OpenSTA no fim do fluxo com a **atividade padrão do OpenSTA**: nenhum arquivo do repositório define atividade (`config.mk`, SDC, `restricoes_cdc.tcl`, `post_final.tcl` não contêm `set_power_activity`, `read_vcd` ou `read_saif`), e os VCDs da verificação funcional não foram anotados. É, portanto, **uma estimativa com atividade padrão, não uma medida de consumo do circuito executando o protocolo**, e depende de como o OpenSTA propaga a atividade.
 
@@ -144,11 +146,11 @@ Essa dependência foi observada na reprodução independente, com `report_power`
 
 A reprodução com atividade padrão emite `[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes`; repetir o comando na mesma sessão dá o mesmo valor. A diferença de 2,26 para 2,558 mW está inteira em sequencial (chaveamento 9,19 µW contra 21,3 µW) e sobretudo em combinacional (chaveamento 73,1 µW contra 225 µW); as parcelas de clock são idênticas (592 µW interna + 417 µW de chaveamento nas duas). Como o grupo de clock coincide e as outras duas parcelas são exatamente as que dependem da atividade propagada pelos registradores, a divergência é compatível com a propagação de atividade não convergida (o resultado depende do estado da sessão do STA), mas **a causa exata da diferença não foi identificada**: o `6_report.log` não registra o aviso STA-2402, e não foi possível reproduzir 2,558 mW nem com atividade padrão nem com atividade global 0,1. Na Nangate45 a mesma reprodução dá 0,367 mW contra 0,366 mW do fluxo (0,3% de diferença), sem aviso.
 
-Por isso este relatório registra as duas leituras e trata o intervalo **2,26 a 2,56 mW** como a incerteza dessa estimativa, sem tomar 2,558 mW como valor de referência reproduzível. A razão Sky130HD/Nangate45 de 7,0× (2,558/0,366) fica entre 6,2× e 7,0× conforme a leitura usada para a Sky130HD. A potência não foi validada por atividade real; para isso seria preciso anotar VCD/SAIF do testbench no `report_power`.
+Uma reexecução completa do fluxo com OpenROAD `26Q4-2853` e o SDC entregue deu **2,2275 mW**, abaixo do intervalo anterior. Por isso este relatório registra as leituras e trata o intervalo **2,23 a 2,56 mW** (2,26 e 2,56 das duas leituras acima, mais a reexecução) como a incerteza dessa estimativa, sem tomar 2,558 mW como valor de referência reproduzível. A razão Sky130HD/Nangate45 de 7,0× (2,558/0,366) fica entre 6,1× e 7,0× conforme a leitura usada para a Sky130HD. A estimativa usa atividade padrão, sem VCD/SAIF, e por isso a potência é apenas indicativa; ela não foi validada por atividade real; para isso seria preciso anotar VCD/SAIF do testbench no `report_power`.
 
-## Dimensionamento do floorplan (R5)
+## Dimensionamento do floorplan
 
-`CORE_UTILIZATION = 30`, `PLACE_DENSITY = 0.45`, `CORE_MARGIN = 10` e `ASPECT_RATIO = 1` ([config.mk](config.mk), linhas 14-17) são valores iniciais **escolhidos, não otimizados**, e idênticos nas duas plataformas (`diff` entre os dois `config.mk`: só o comentário e `PLATFORM`). Não houve varredura de utilização; a motivação provável (o grupo não a documentou) é deixar folga para CTS, reparo de timing e roteamento. O `config.mk` não foi alterado nesta correção.
+`CORE_UTILIZATION = 30`, `PLACE_DENSITY = 0.45`, `CORE_MARGIN = 10` e `ASPECT_RATIO = 1` ([config.mk](config.mk), linhas 14-17) são valores iniciais **escolhidos, não otimizados**, e idênticos nas duas plataformas (`diff` entre os dois `config.mk`: só o comentário e `PLATFORM`). Não houve varredura de utilização; a motivação provável (não há registro dela no projeto) é deixar folga para CTS, reparo de timing e roteamento. 
 
 Consequências medidas:
 
@@ -173,7 +175,7 @@ A comparação completa, lado a lado, com **todos os números lidos dos `6_repor
 | Setup WS global (WNS / TNS) | +9,76416 ns (0 / 0) | +9,09761 ns (0 / 0) |
 | Hold WS global (valor do JSON) | +0,00212452 ns (é removal) | +0,291277 ns (hold de dado) |
 | Hold de dados `CLK_A` / `CLK_B` | +0,030118 / +0,030306 ns | +0,306879 / +0,291277 ns |
-| Potência total | 0,366 mW | 2,558 mW (2,26 mW na reprodução) |
+| Potência total | 0,366 mW | 2,558 mW (2,26 e 2,2275 mW nas reproduções) |
 | DRC / antenas | 0 / 0 | 0 / 0 |
 
 **Hold da Nangate45.** O +0,00212452 ns de `finish__timing__hold__ws` é um **removal** (`u_reset_a.reset_ff2` → `u_sender.DATA_LINK[14]/RN`, grupo `asynchronous`), conforme o caminho `report_checks -path_delay min` em `6_finish.rpt` e `cdc_recovery_removal.rpt`; o pior hold de dado na Nangate45 é +0,030 ns. Em Sky130HD o pior removal é +0,342 ns e o +0,291277 ns do JSON é hold de dado. Os dois números não medem a mesma coisa.
@@ -214,7 +216,7 @@ make --no-print-directory -j1 -f Makefile.physical finish \
 
 Seu diretório de trabalho era `/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02`; o caminho identifica a execução original e não é uma dependência fixa do repositório. Os resultados ficam, por padrão, em `$HOME/ENGG56_FISICA_JOAO/<RUN_ID>/sky130hd`. Para escolher outra raiz, forneça `PHYSICAL_WORK_ROOT` em todos os comandos da mesma execução.
 
-O wrapper guarda os hashes das entradas e recusa uma retomada com arquivos alterados ou sem o marcador de execução esperado. Use um identificador novo nessas situações; não há alvo de limpeza destrutiva. `synth` é a síntese necessária à implementação física e não substitui o entregável independente de síntese lógica da Pessoa B.
+O wrapper guarda os hashes das entradas e recusa uma retomada com arquivos alterados ou sem o marcador de execução esperado. Use um identificador novo nessas situações; não há alvo de limpeza destrutiva. `synth` é a síntese necessária à implementação física e não substitui o entregável independente de síntese lógica (`SinteseLogica/`).
 
 Para abrir o banco final em uma sessão gráfica da VM, com os resultados originais disponíveis:
 

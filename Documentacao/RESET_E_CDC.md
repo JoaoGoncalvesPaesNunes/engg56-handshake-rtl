@@ -53,9 +53,9 @@ O primeiro FF pode observar REQ uma borda depois, ampliando a latência. Nas bor
 
 Entre a 16ª entrada e a primeira carga do enlace há ainda a transição de S_CAPTURE para S_LOAD; ela não integra o orçamento de estabilização de uma palavra já lançada em DATA_LINK. Cada palavra tem sua própria carga e sua própria requisição.
 
-Após a captura, DATA_LINK permanece estável até o Sender observar ACK sincronizado baixo e executar uma nova carga. Portanto há estabilidade durante todas as quatro fases, incluindo o retorno ao repouso. Essa retenção também oferece margem de hold funcional; setup/hold físicos continuam pendentes de análise.
+Após a captura, DATA_LINK permanece estável até o Sender observar ACK sincronizado baixo e executar uma nova carga. Portanto há estabilidade durante todas as quatro fases, incluindo o retorno ao repouso. Essa retenção também oferece margem de hold funcional; setup/hold físicos foram analisados na STA da etapa física (`SinteseFisica/`), com os limites ali declarados.
 
-## Caminhos a identificar depois da síntese
+## Caminhos a identificar na síntese e na STA
 
 | Caminho conceitual | Verificação futura necessária |
 |---|---|
@@ -69,6 +69,6 @@ Após a captura, DATA_LINK permanece estável até o Sender observar ACK sincron
 
 Os nomes são hierárquicos do RTL, não garantias de nomes de células/pinos na netlist. A análise deverá usar os nomes efetivamente encontrados. O orçamento físico precisa descontar clock-to-Q, setup, incertezas e diferenças de chegada dos clocks, além de incluir atraso de mux/roteamento. Não aplicar 110 ns mecanicamente como exceção de temporização sem essa derivação e sem confirmar os cenários/corners.
 
-Os clocks devem ser declarados separadamente no futuro SDC. Uma exclusão ampla de todos os caminhos A↔B pode ocultar o bundled-data; o relatório deverá listar o que foi excluído e como os caminhos de dados foram examinados. Não existe, nesta etapa, SDC definitivo ou afirmação de signoff. A aprovação de simulações, de síntese preliminar ou de equivalência lógica não substitui a verificação CDC/STA física descrita no enunciado p.4.
+Os clocks são declarados separadamente no SDC (`SinteseFisica/comum/restricoes_cdc.tcl`). Uma exclusão ampla de todos os caminhos A↔B pode ocultar o bundled-data; o que foi excluído (false path só até o D do 1º FF de REQ/ACK e até os pinos de reset cru) e como o barramento foi limitado (`set_max_delay` de 10 ns e `set_min_delay` de 0) está descrito em `SinteseFisica/comum/README.md`. O SDC da entrega não é afirmação de signoff. A aprovação de simulações, de síntese preliminar ou de equivalência lógica não substitui a verificação CDC/STA física descrita no enunciado p.4.
 
 Diagramas editáveis: [reset_cdc.mmd](Diagramas/reset_cdc.mmd) e [handshake_quatro_fases.mmd](Diagramas/handshake_quatro_fases.mmd).

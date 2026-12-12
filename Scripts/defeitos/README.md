@@ -1,6 +1,6 @@
 # Defeito injetado (etapa 4b)
 
-Prova que a regressão falha quando o circuito é defeituoso. Cada mutante é gerado por substituição de texto a partir de `SystemVerilog/*.sv` em **cópias temporárias** (padrão: `/tmp/claude-1000/s/626171436544/scratchpad/e4b/mutantes/<id>/`, opção `--trabalho`). O RTL do repositório nunca é escrito (hashes SHA-256 conferidos antes e depois).
+Prova que a regressão falha quando o circuito é defeituoso. Cada mutante é gerado por substituição de texto a partir de `SystemVerilog/*.sv` em **cópias temporárias** (padrão: um diretório temporário novo criado com `tempfile.mkdtemp`, subpasta `mutantes/<id>/`; opção `--trabalho` para fixar o diretório). O RTL do repositório nunca é escrito (hashes SHA-256 conferidos antes e depois).
 
 ## Uso
 

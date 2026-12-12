@@ -4,7 +4,7 @@ em copias temporarias, compila com iverilog -g2012, roda tb_handshake em uma
 configuracao rapida e exige FAIL. O RTL do repositorio nunca e alterado
 (hashes conferidos antes e depois). Saida 0 somente se todo mutante nao
 equivalente for detectado e o RTL original passar em todos os cenarios."""
-import argparse, difflib, hashlib, json, subprocess, sys
+import argparse, difflib, hashlib, json, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -203,10 +203,13 @@ def executar(m, base, tmo):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--trabalho', type=Path, default=Path('/tmp/claude-1000/s/626171436544/scratchpad/e4b'))
+    ap.add_argument('--trabalho', type=Path, default=None,
+                    help='diretorio de trabalho (padrao: diretorio temporario novo)')
     ap.add_argument('--saida', type=Path, default=Path(__file__).resolve().parent / 'resumo_defeitos.json')
     ap.add_argument('--timeout', type=int, default=120)
     a = ap.parse_args()
+    if a.trabalho is None:
+        a.trabalho = Path(tempfile.mkdtemp(prefix='defeitos_'))
     antes = {f: sha(SV / f) for f in FONTES + [TB]}
     base = a.trabalho / 'mutantes'
     base.mkdir(parents=True, exist_ok=True)

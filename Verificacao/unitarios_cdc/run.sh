@@ -6,7 +6,7 @@
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SV="$HERE/../../SystemVerilog"
-WORK="${WORK:-/tmp/claude-1000/s/626171436544/scratchpad/e4c}"
+if [ -z "${WORK:-}" ]; then WORK="$(mktemp -d "${TMPDIR:-/tmp}/unitarios_cdc.XXXXXX")"; fi
 rm -rf "$WORK"; mkdir -p "$WORK"
 
 rodar() { # $1=tb $2=dut_dir -> imprime saida, retorna status

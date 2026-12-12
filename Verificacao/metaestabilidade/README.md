@@ -38,7 +38,7 @@ Reproduzir um caso: `vvp -n sim.vvp +SEED=.. +TA_PS=.. +TB_PS=.. +PHA_PS=.. +PHB
 - Propriedade do sincronizador: latência em 1..3 bordas e nenhum evento metaestável
   visível na FSM no mesmo ciclo (`meta_to_fsm = 0`).
 
-## Resultado (2026-12-12, Icarus 13.0)
+## Resultado (2026-12-12, Icarus 13.x; referência da VM: 12.0; compatibilidade com 12 não comprovada)
 - Controle: 12/12 PASS, latência sempre 2 bordas.
 - DUT real: **432/432 PASS**. Eventos emulados: 2.485 resoluções para o valor antigo (latência 3),
   5.985 para o valor novo (latência 1 após a mudança), 7.849 mudanças em borda coincidente;

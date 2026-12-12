@@ -10,4 +10,4 @@ Autochecantes (`$fatal` no primeiro erro, `PASS` ao final). Delays e `$fatal` ap
 ./run.sh --mutantes   # alem disso injeta 13 mutantes (copias) e exige que todos falhem
 ```
 
-`WORK` padrao: `/tmp/claude-1000/s/626171436544/scratchpad/e4c`. Os modulos em `SystemVerilog/` nao sao alterados.
+`WORK` padrao: diretorio temporario novo (`mktemp -d`); defina `WORK=<dir>` para fixar (o diretorio e recriado). Os modulos em `SystemVerilog/` nao sao alterados.
