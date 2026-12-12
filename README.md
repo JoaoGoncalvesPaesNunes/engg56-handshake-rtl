@@ -4,15 +4,15 @@ Projeto acadêmico de circuitos integrados digitais da UFBA, disciplina ENGG56, 
 
 O RTL transfere um bloco de **16 palavras de 16 bits** entre Sender/CLK_A e Receiver/CLK_B usando REQ/ACK de quatro fases e bundled-data. As interfaces externas usam valid/ready. Há uma transação por reset, sincronizadores de dois FF para controles e liberação de reset independente por domínio.
 
-**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 cenários distintos, seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches. A implementação física de Nangate45 e Sky130HD foi concluída até o GDS; os resultados da Pessoa A estão em [SinteseFisica](SinteseFisica/README.md). A síntese lógica independente e o relatório técnico têm issues próprias.
+**Etapa 2 validada:** 60 execuções aprovadas, zero falhas ou omissões, 18 nomes de CASE (nem todos com estímulo distinto), seeds 1/7/42 e variações de clocks/fases. Os fontes correspondem exatamente aos hashes simulados na VM do professor. A checagem preliminar do Yosys não encontrou latches. A implementação física de Nangate45 e Sky130HD foi concluída até o GDS; os resultados da Pessoa A estão em [SinteseFisica](SinteseFisica/README.md). A síntese lógica independente e o relatório técnico têm issues próprias.
 
-**Verificação ampliada aprovada na VM:** 120 execuções, zero falhas, seeds 1/7/42 e 654.596 checagens procedurais. Sender: 9 cenários/27 execuções; Receiver: 10/30; integração: 19/63. Os 60 PASS históricos permanecem preservados e separados. Veja [metodologia e resultados](Documentacao/VERIFICACAO_FUNCIONAL.md) e a [matriz rastreável](Documentacao/Verificacao/unit_20261210_01/MATRIZ_TESTES.md).
+**Verificação ampliada aprovada na VM:** 120 execuções, zero falhas, seeds 1/7/42 e 654.596 checagens procedurais. Sender: 9 nomes de CASE/27 execuções; Receiver: 10/30; integração: 19/63. Por seed, as 40 configurações geram apenas 33 simulações distintas (Sender 8, Receiver 10, integração 15; ver seção 8 da metodologia). Os 60 PASS históricos permanecem preservados e separados. Veja [metodologia e resultados](Documentacao/VERIFICACAO_FUNCIONAL.md) e a [matriz rastreável](Documentacao/Verificacao/unit_20261210_01/MATRIZ_TESTES.md).
 
 ## Estudar os três testbenches
 
 O [guia em PDF](Documentacao/Guias/ENGG56_Guia_dos_Tres_Testbenches.pdf) explica Sender, Receiver e integração, todos os cenários, as 120 execuções aprovadas e os comandos para cada teste na VM. Inclui formas de onda, roteiro de apresentação e as pendências verificadas no GitHub em 12/12/2026. É material de estudo, separado do relatório final da disciplina.
 
-Os testbenches ampliados estão na branch `feature/unit-testbenches`, apresentada no [PR #13](https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/13). Enquanto o PR estiver aberto, baixar a branch `main` traz a versão anterior. Para obter esta versão, selecione a branch no GitHub ou acrescente `--branch feature/unit-testbenches` ao `git clone` abaixo.
+Os testbenches ampliados (origem: [PR #13](https://github.com/JoaoGoncalvesPaesNunes/engg56-handshake-rtl/pull/13)) fazem parte desta versão integrada; use o conteúdo da pasta ou branch de entrega, sem precisar de outra branch.
 
 ## Obter o projeto
 
@@ -91,7 +91,7 @@ Esta cópia mantém os fontes, as evidências finais e a documentação própria
 
 Os PDFs e apresentações originais do professor, a VM, executáveis compilados, credenciais e configurações locais do Windows não integram o repositório. Veja [referências da disciplina](Documentacao/Referencias/README.md). Os cinco RTL e o TB histórico arquivado foram preservados. O TB de integração atual foi ampliado; suas novas evidências são independentes da referência antiga.
 
-Simulação RTL não comprova ausência física de metastabilidade ou signoff CDC/STA. Os 583 bits sequenciais encontrados pelo Yosys são recursos genéricos, sem área/Fmax mapeados. A implementação física usa Nangate45 e Sky130HD em PRs separados; consulte o índice de `SinteseFisica/` para o escopo já entregue nesta branch.
+Simulação RTL não comprova ausência física de metastabilidade ou signoff CDC/STA. A síntese lógica do Yosys (`SinteseLogica/README.md`) dá 583 flip-flops sem o passo `fsm` e 587 com ele, e mapeia o circuito em Nangate45 (5.049,7 µm²) e Sky130HD (22.756,8 µm²); não há estimativa de Fmax na síntese, o timing vem da STA física. A implementação física usa as mesmas duas plataformas; consulte o índice de `SinteseFisica/` para o escopo já entregue nesta branch.
 
 ## Colaborar
 

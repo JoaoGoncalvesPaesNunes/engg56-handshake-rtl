@@ -46,7 +46,7 @@ Os nomes CASE foram combinados com o responsável pelo testbench. As variações
 | backpressure_stability | Variar OUT_READY com stalls repetidos e conferir estabilidade da palavra apresentada | P06,P08,P09 |
 | clk_a_faster | CLK_A mais rápido que CLK_B; concluir sem perdas ou requisições sobrepostas | P03–P07,P13 |
 | clk_b_faster | CLK_B mais rápido que CLK_A; mesma função com latências diferentes | P03–P07,P13 |
-| ratio_phase_sweep | Variar relação de períodos e deslocamentos de fase, incluindo bordas próximas/coincidentes quando configuradas | P03–P07,P12,P13 |
+| ratio_phase_sweep | Variar relação de períodos e deslocamentos de fase, com subidas coincidentes de CLK_A e CLK_B apenas em 3 das 7 configurações (14/22 p3/5, 22/14 p5/1 e 18/28 p1/8), medidas nos VCDs; períodos e fases são fixos por configuração | P03–P07,P12,P13 |
 | reset_during_capture | Cancelar bloco parcialmente capturado; reiniciar e concluir um bloco novo | P01,P06,P11,P12 |
 | reset_during_handshake | Assertar reset com transferência interna em progresso; cancelar REQ/ACK e não reutilizar dados do bloco abortado | P03–P06,P11,P12 |
 | reset_during_output | Assertar reset durante a leitura externa; cancelar validade/flags e reiniciar do índice0 | P06–P12 |
