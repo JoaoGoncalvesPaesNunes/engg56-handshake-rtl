@@ -2,7 +2,7 @@
 
 | Categoria | Células | Área (µm²) | % da área |
 |---|---:|---:|---:|
-| Flip-flops | 587 | 2,719.0 | 53.8% |
+| Flip-flops | 587 | 2,714.3 | 53.8% |
 | Multiplexadores | 1049 | 1,976.6 | 39.1% |
 | Buffers e clock | 168 | 176.9 | 3.5% |
 | Meio-somadores | 13 | 34.6 | 0.7% |
@@ -10,9 +10,9 @@
 | Lógica combinacional | 138 | 146.8 | 2.9% |
 | **Total** | **1956** | **5,049.7** | 100% |
 
-Área sequencial informada pelo Yosys: 2,714.3 µm² (53.8%).
+Área = quantidade × área unitária da Liberty; a soma confere com o `Chip area` do Yosys (5,049.744 µm²). Área sequencial informada pelo Yosys: 2,714.264 µm² (53.75%), igual à linha de flip-flops.
 
-### nangate45: flip-flops por registrador do RTL (`nangate45_6_final.v`)
+### nangate45: flip-flops por registrador do RTL (netlist de síntese: `1_2_yosys.v`)
 
 | Registrador | Bits | Células |
 |---|---:|---|
@@ -40,3 +40,25 @@
 | `u_reset_b.reset_ff2` | 1 | 1× DFFS_X1 |
 | `u_sender.REQ` | 1 | 1× DFFR_X1 |
 | **Total** | **587** | |
+
+### nangate45: multiplexadores classificados pela carga (netlist de síntese: `1_2_yosys.v`)
+
+| Mux | Função (pela carga da saída) | Quantidade |
+|---|---|---:|
+| `MUX2_X1` | enable de escrita (D de `storage`) | 512 |
+| `MUX2_X1` | árvore de leitura (alimenta outro mux) | 468 |
+| `MUX2_X1` | carga de `DATA_LINK`/`DATA_OUT` | 16 |
+| `MUX2_X1` | enable de contador | 6 |
+| `MUX2_X1` | enable de controle (OUT_VALID) | 1 |
+| `MUX2_X1` | enable de controle (ACK) | 1 |
+| `MUX2_X1` | enable de controle (REQ) | 1 |
+| `MUX2_X2` | árvore de leitura (alimenta outro mux) | 28 |
+| `MUX2_X2` | carga de `DATA_LINK`/`DATA_OUT` | 16 |
+
+| Bit | Pinos de seleção de mux alimentados |
+|---|---:|
+| `u_sender.transfer_count[0]` | 64 |
+| `u_sender.transfer_count[1]` | 128 |
+| `u_sender.transfer_count[2]` | 16 |
+| `u_sender.transfer_count[3]` | 32 |
+| `u_receiver.output_count[0]` | 64 |

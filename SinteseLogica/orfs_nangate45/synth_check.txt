@@ -1,4 +1,4 @@
 
-20. Executing CHECK pass (checking for obvious problems).
+22. Executing CHECK pass (checking for obvious problems).
 Checking module handshake_top...
 Found and reported 0 problems.

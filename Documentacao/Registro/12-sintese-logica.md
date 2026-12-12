@@ -6,34 +6,19 @@ Closes #4
 
 ## O que foi feito
 
-Análise da síntese Yosys do `handshake_top` nas duas plataformas (Nangate45 e Sky130HD): relatório de células e área por categoria, inventário dos 587 flip-flops por registrador do RTL e discussão de como foram implementados os registradores, os contadores, as máquinas de estados e os sincronizadores. Tudo em `SinteseLogica/README.md`.
+Síntese lógica do `handshake_top` com o Yosys nas duas plataformas (Nangate45 e Sky130HD), em duas visões: **síntese genérica** (sem biblioteca, com e sem o passo `fsm`, com os tipos de recursos inferidos) e **mapeamento tecnológico** (etapa `synth` do ORFS). Relatório de células e área por categoria, inventário dos 587 flip-flops por registrador do RTL, classificação dos multiplexadores pela carga, codificação das FSMs (`fsm_info`) e discussão de registradores, contadores, FSMs e sincronizadores. Tudo em `SinteseLogica/README.md`.
 
 ## Como foi feito (passo a passo)
 
-A VM não estava acessível, então foi usada a síntese que o ORFS já tinha rodado na VM nos PRs #9 e #10 (é a netlist que alimenta o fluxo físico). Os relatórios foram copiados das branches do João e analisados com um script novo.
+Um único script reproduz tudo (Docker `openroad/orfs:latest`, Yosys 0.68+post sha1 a5af9d690; não roda o fluxo físico). Os scripts e configurações de síntese que ele usa estão no repositório: `SinteseLogica/scripts/` e `SinteseFisica/{nangate45,sky130hd}/{config.mk,handshake_top.sdc}`.
 
 ```bash
-git checkout -b etapa3/sintese-logica main
-
-# relatórios de síntese do ORFS (PRs #9 e #10)
-for p in nangate45 sky130hd; do
-  R=SinteseFisica/$p/evidencias/artefatos
-  git show origin/etapa4/sky130hd:$R/reports/$p/handshake_top/base/synth_stat.txt  > SinteseLogica/orfs_$p/synth_stat.txt
-  git show origin/etapa4/sky130hd:$R/reports/$p/handshake_top/base/synth_check.txt > SinteseLogica/orfs_$p/synth_check.txt
-  git show origin/etapa4/sky130hd:$R/logs/$p/handshake_top/base/1_2_yosys.log      > SinteseLogica/orfs_$p/1_2_yosys.log
-  git show origin/etapa4/sky130hd:$R/results/$p/handshake_top/base/6_final.v       > /tmp/${p}_6_final.v
-done
-
-# tabelas por categoria e inventário de flip-flops
-python Scripts/analisar_sintese.py --plataforma nangate45 \
-  --stat SinteseLogica/orfs_nangate45/synth_stat.txt --netlist /tmp/nangate45_6_final.v \
-  --saida SinteseLogica/orfs_nangate45/inventario.md
-python Scripts/analisar_sintese.py --plataforma sky130hd \
-  --stat SinteseLogica/orfs_sky130hd/synth_stat.txt --netlist /tmp/sky130hd_6_final.v \
-  --saida SinteseLogica/orfs_sky130hd/inventario.md
+bash SinteseLogica/scripts/sintese_logica.sh
 ```
 
-Para classificar os multiplexadores da Nangate45, cada `MUX2` foi seguido até o que sua saída alimenta na netlist: pino D de `storage`, pino D de `DATA_LINK`/`DATA_OUT` ou outro mux.
+O script faz: (1) `yosys -s SinteseLogica/scripts/sintese_generica.ys` (`synth -top handshake_top -flatten`, com e sem `-nofsm`, mais `stat` dos recursos de nível de palavra e das portas genéricas), extraindo o `fsm_info` do log; (2) `make synth` do ORFS para cada plataforma, com o `config.mk` de `SinteseFisica/`, copiando `synth_stat.txt`, `synth_check.txt`, `1_2_yosys.log`, `abc.constr`, a netlist `1_2_yosys.v` e as áreas unitárias da Liberty para `SinteseLogica/orfs_<plataforma>/`; (3) `Scripts/analisar_sintese.py` sobre a netlist de síntese (`inventario.md`) e sobre a `6_final.v` pós-física (`inventario_pos_fisico.md`).
+
+Os `synth_stat.txt` regenerados são idênticos aos trazidos pelos PRs #9/#10 (só muda a numeração do passo no título, 21 para 23). Uma única fonte por arquivo: o script acima, a partir do RTL e do `config.mk` deste repositório.
 
 ## Resultados e evidências
 
@@ -41,38 +26,45 @@ Para classificar os multiplexadores da Nangate45, cada `MUX2` foi seguido até o
 |---|---:|---:|---|
 | Células | 1.956 | 1.159 | `orfs_*/synth_stat.txt` |
 | Área das células (µm²) | 5.049,7 | 22.756,8 | `orfs_*/synth_stat.txt` |
-| Área sequencial | 53,8% | 75,8% | `orfs_*/synth_stat.txt` |
+| Área sequencial (µm²) | 2.714,3 (53,8%) | 17.259,1 (75,8%) | `orfs_*/synth_stat.txt` |
 | Flip-flops | 587 | 587 | `orfs_*/inventario.md` |
 | Multiplexadores | 1.049 | 162 | `orfs_*/inventario.md` |
 | Problemas no `check` | 0 | 0 | `orfs_*/synth_check.txt` |
+| Flip-flops na síntese genérica sem / com `fsm` | 583 / 587 | 583 / 587 | `generica/generica_B*_portas_*.txt` |
 
 Principais conclusões:
 
 - **512 dos 587 flip-flops são os dois bancos de armazenamento**, sem reset, como previsto no RTL.
-- **Nangate45 não tem flip-flop com enable**: cada bit de `storage` ganhou um `MUX2` de realimentação (512 muxes). Os outros 537 muxes são as árvores de leitura 16:1 (505) e a carga de `DATA_LINK`/`DATA_OUT` (32).
+- **Nangate45 não tem flip-flop com enable**: cada bit de `storage` ganhou um `MUX2` de realimentação (512 muxes). Os outros 537 `MUX2` são: 496 nas árvores de leitura 16:1, 32 na carga de `DATA_LINK`/`DATA_OUT`, 6 de enable dos contadores e 3 de enable de `REQ`/`ACK`/`OUT_VALID`.
 - **Sky130HD usa `edfxtp_1`** (enable embutido): poucos muxes, mas área 4,5 vezes maior.
-- **FSMs recodificadas pelo Yosys**: de 3 para 5 bits cada, com o bit do estado inicial em flip-flop com set. Isso explica os 587 bits contra 583 da checagem preliminar.
+- **FSMs recodificadas em one-hot de 6 bits**, com o bit do estado DONE removido (estado sumidouro sem saída observável): 5 flip-flops por FSM, o do estado de reset com set. Explica os 587 bits contra 583 sem o passo `fsm`. Prova em `SinteseLogica/generica/fsm_info.txt`.
+- **`transfer_count[1]` seleciona 128 muxes** na árvore de leitura da Nangate45 e o bit 0 seleciona 64.
 - **Sincronizadores preservados**: `sync_ff1` recebe REQ/ACK direto do outro domínio e alimenta só `sync_ff2`; os `reset_sync` usam flip-flops com set assíncrono.
+- **O período de clock não chega ao ABC** nesta versão do ORFS (`abc.constr` só tem driver e carga; o comando não tem `-D`), então a síntese não depende do SDC; o timing é avaliado na STA física.
 
 ## Decisões tomadas e por quê
 
-- **Usar a síntese do ORFS em vez de rodar o Yosys de novo.** A VM não estava acessível e essa é a síntese que alimenta o fluxo físico, então os números batem com os PRs #9 e #10.
-- **Inventário a partir da netlist final.** A netlist de saída da síntese (`1_synth.v`) não foi guardada no repositório. O conjunto de flip-flops da `6_final.v` é o mesmo do `synth_stat.txt` (587 nas duas plataformas).
+- **Rodar a síntese de novo, no Docker, em vez de copiar relatórios.** Os arquivos ficam reproduzíveis a partir do repositório e da imagem; o resultado bate com o que a VM gerou.
+- **Síntese genérica e mapeada, lado a lado.** O Guia do professor pede a distinção; ela é feita em números (recursos inferidos, portas genéricas, células da biblioteca).
+- **Inventário a partir da netlist de síntese**, com o inventário pós-físico (`6_final.v`) gerado à parte para comparação; a única diferença é o tamanho de dois FFs de `transfer_count` na Sky130HD (`dfrtp_2`, artefato do físico).
+- **Áreas pela Liberty.** O `stat` do Yosys imprime a coluna de área com 3 algarismos nas linhas grandes (`2.32E+03`); o script usa quantidade × área unitária da Liberty e confere a soma com o `Chip area` e a área sequencial do Yosys.
 - **Script para as tabelas.** `Scripts/analisar_sintese.py` gera as tabelas a partir dos arquivos, para não haver número digitado à mão.
 
 ## Problemas encontrados e como foram resolvidos
 
-- **VM sem acesso**: a tela da VM ASIC ficou preta na captura e não havia como rodar comandos nela sem login. Resolvido usando os relatórios de síntese do ORFS já gerados na VM.
-- **Linhas de resumo do `stat` lidas como célula**: a primeira versão do script quebrava em linhas como `2547 - 2547 - wires`. A expressão regular passou a exigir área numérica.
-- **Log do ORFS resumido**: o `1_2_yosys.log` só lista os passos, sem o relatório `fsm_info`. A recodificação das FSMs foi deduzida da netlist (5 flip-flops por FSM, um com set), e o README diz isso explicitamente.
+- **Áreas de flip-flop erradas na primeira versão** (2.719,0 e 17.287,7 µm²) e categorias que não somavam o total, por ler a coluna de área arredondada. Corrigido: 2.714,3 e 17.259,1 µm², iguais à área sequencial do Yosys.
+- **Contradição 76,0% contra 75,8%** no README: resolvida pela mesma correção (75,8%).
+- **Classificação dos muxes imprecisa** (9 muxes de enable de contadores/controle contados como árvore de leitura, e bit 0 apontado como o que seleciona 128 muxes): agora o script classifica cada mux pela carga da saída.
+- **Linhas de resumo do `stat` lidas como célula**: a expressão regular exige área numérica.
 
 ## O que ficou de fora
 
-- Prints de `make -f Makefile.synth view_rtl` e `view_mapped` (síntese independente do Guia) e o `Makefile.synth` adaptado. Precisam da VM; o passo a passo está na seção "Limitações" do `SinteseLogica/README.md`.
+- Esquemáticos gráficos `view_rtl`/`view_mapped` do `Makefile.synth` do professor (a comparação genérica × mapeada é numérica).
+- Estimativa de caminho crítico: a síntese não recebe o período de clock; o timing é da STA física (PRs #9/#10).
 
 ## Como revisar / reproduzir
 
-Rodar os comandos acima e comparar os `inventario.md` gerados com os do PR. Conferir a discussão em `SinteseLogica/README.md`.
+Rodar `bash SinteseLogica/scripts/sintese_logica.sh` e comparar com `git diff`; conferir a discussão em `SinteseLogica/README.md`.
 
 ## Checklist
 
