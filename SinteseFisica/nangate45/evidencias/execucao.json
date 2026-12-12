@@ -1,0 +1,182 @@
+{
+  "platform": "nangate45",
+  "run_id": "joao_nangate45_02",
+  "project_dir": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+  "work_home": "/home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45",
+  "start_utc": "2026-12-08T23:23:45.008981+00:00",
+  "inputs_before": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "8096cb76bf11b629b9ddfc2cb006437da963f5db326793c5f208d80408761ae5",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "650bc789a0117e504207adf852c6641f56891bc6b9d4152066a32d1de01390ae",
+    "SinteseFisica/nangate45/config.mk": "04fa7da308e72fcc0d9504574664ffd7477825d8524b06743592aa4e735d65e1",
+    "SinteseFisica/nangate45/handshake_top.sdc": "952b7fc8356262d92aae72f1e0e2fb352652af5e9ea6c50c5d1fbf0b3edddf77",
+    "SinteseFisica/nangate45/io_constraints.tcl": "6b2baab8e693c46726afd188300d16892ce4b037707559e3c0ae34e414cd81a3"
+  },
+  "stages": [
+    {
+      "stage": "synth",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "synth",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=joao_nangate45_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-08T23:23:45.065106+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-08T23:24:00.203825+00:00"
+    },
+    {
+      "stage": "floorplan",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "floorplan",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=joao_nangate45_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-08T23:24:00.205966+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-08T23:24:10.745483+00:00"
+    },
+    {
+      "stage": "place",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "place",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=joao_nangate45_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-08T23:24:10.747709+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-08T23:24:47.091158+00:00"
+    },
+    {
+      "stage": "cts",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "cts",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=joao_nangate45_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-08T23:24:47.096442+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-08T23:24:54.310334+00:00"
+    },
+    {
+      "stage": "grt",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "grt",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=joao_nangate45_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-08T23:24:54.310963+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-08T23:25:14.384358+00:00"
+    },
+    {
+      "stage": "route",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "route",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=joao_nangate45_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-08T23:25:14.392373+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-08T23:26:02.502827+00:00"
+    },
+    {
+      "stage": "finish",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "finish",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=joao_nangate45_02",
+        "PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02",
+      "start_utc": "2026-12-08T23:26:02.504863+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-08T23:26:30.889987+00:00"
+    }
+  ],
+  "status": "PASS",
+  "inputs_after": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "8096cb76bf11b629b9ddfc2cb006437da963f5db326793c5f208d80408761ae5",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "650bc789a0117e504207adf852c6641f56891bc6b9d4152066a32d1de01390ae",
+    "SinteseFisica/nangate45/config.mk": "04fa7da308e72fcc0d9504574664ffd7477825d8524b06743592aa4e735d65e1",
+    "SinteseFisica/nangate45/handshake_top.sdc": "952b7fc8356262d92aae72f1e0e2fb352652af5e9ea6c50c5d1fbf0b3edddf77",
+    "SinteseFisica/nangate45/io_constraints.tcl": "6b2baab8e693c46726afd188300d16892ce4b037707559e3c0ae34e414cd81a3"
+  },
+  "end_utc": "2026-12-08T23:26:30.925952+00:00",
+  "inputs_preserved": true
+}
