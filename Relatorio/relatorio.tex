@@ -75,7 +75,7 @@
 
 O enunciado~\cite{enunciado} pede um circuito digital, em um único die, que captura 16 palavras de 16 bits por uma interface valid/ready no domínio \cod{CLK_A}, transfere o bloco ao domínio \cod{CLK_B} por um handshake REQ/ACK de quatro fases e, depois da recepção completa, entrega as palavras por outra interface valid/ready. Os dois clocks são independentes, sem relação de frequência ou fase. O projeto foi descrito em SystemVerilog, simulado com Icarus Verilog~\cite{iverilog}, sintetizado com Yosys~\cite{yosys} e implementado com OpenROAD/ORFS~\cite{orfs} nas plataformas Nangate45~\cite{nangate} e Sky130HD~\cite{sky130}, conforme o Guia~\cite{guia}.
 
-Os números são lidos de arquivos do repositório entregue~\cite{repo}, com a fonte entre colchetes e caminho abreviado; as exceções (a reexecução com OpenROAD 26Q4-2853 e duas leituras de potência da Sky130HD, registradas nos READMEs sem log) estão declaradas nas Seções~\ref{sec:versao} e~\ref{sec:potencia}. As tabelas de resultados foram geradas por script a partir desses arquivos. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
+Os números são lidos de arquivos do repositório entregue~\cite{repo}, com a fonte entre colchetes e caminho abreviado; as exceções (a reexecução com OpenROAD 26Q4-2853 e duas leituras de potência da Sky130HD, sem log no repositório) estão declaradas nas Seções~\ref{sec:versao} e~\ref{sec:potencia}. As tabelas de resultados foram geradas por script a partir desses arquivos. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
 
 \begin{table}[!htb]\centering\footnotesize
 \caption[Requisitos do enunciado e evidências]{Requisitos do enunciado e onde estão as evidências.}\label{tab:matriz}
@@ -235,14 +235,14 @@ O RTL sintetiza sem problemas nem latches; a netlist tem 587 FF (583 do RTL + 4 
 
 Yosys 0.68+post (sha1 \cod{a5af9d690}), com o script de síntese do ORFS e a Liberty típica de cada plataforma, elabora o RTL, faz a síntese genérica (\cod{proc}, \cod{flatten}, \cod{opt}, \cod{fsm}, \cod{alumacc}) e mapeia FF (\cod{dfflibmap}) e lógica (\cod{abc}); \cod{SinteseLogica/scripts/sintese_logica.sh} regenera tudo. O \cod{check} final não acusa problemas nem latches \fonte{SinteseLogica/orfs_*/synth_check.txt}.
 
-\textbf{De 583 para 587 FF.} A síntese genérica dá 583 FF sem o passo \cod{fsm} e 587 com ele \fonte{SinteseLogica/generica/}. A conta do RTL é 512 (bancos) + 16 (\cod{DATA_LINK}) + 16 (\cod{DATA_OUT}) + 20 (contadores) + 6 (dois \cod{state} de 3 bits) + 5 (\cod{REQ}, \cod{ACK}, \cod{OUT_VALID}, \cod{RX_DONE}, \cod{OUT_DONE}) + 4 (sincronizadores) + 4 (\cod{reset_sync}) = 583. O \cod{fsm} recodifica cada FSM em \emph{one-hot} de 6 bits e remove o bit do estado DONE (sem carga; DONE vira “todos em 0”): 5 FF por FSM, +4 no total. O mapeamento não muda o número de FF e passa de 1.769 células genéricas a 1.956 (Nangate45) ou 1.159 (Sky130HD) \fonte{SinteseLogica/README.md}.
+\textbf{De 583 para 587 FF.} A síntese genérica dá 583 FF sem o passo \cod{fsm} e 587 com ele \fonte{SinteseLogica/generica/}. A conta do RTL é 512 (bancos) + 16 (\cod{DATA_LINK}) + 16 (\cod{DATA_OUT}) + 20 (contadores) + 6 (dois \cod{state} de 3 bits) + 5 (\cod{REQ}, \cod{ACK}, \cod{OUT_VALID}, \cod{RX_DONE}, \cod{OUT_DONE}) + 4 (sincronizadores) + 4 (\cod{reset_sync}) = 583. O \cod{fsm} recodifica cada FSM em \emph{one-hot} de 6 bits e remove o bit do estado DONE (sem carga; DONE vira “todos em 0”): 5 FF por FSM, +4 no total. O mapeamento não muda o número de FF e passa de 1.769 células genéricas a 1.956 (Nangate45) ou 1.159 (Sky130HD) \fonte{SinteseLogica/orfs_*/synth_stat.txt}.
 
 \begin{table}[!htb]\centering\footnotesize
   \caption[Células por categoria após o mapeamento]{Células por categoria após o mapeamento (netlist \cod{1_2_yosys.v}).}\label{tab:celulas}
   \input{tabelas/tab_celulas}
 \end{table}
 
-\textbf{Registradores.} Os 512 bits dos bancos não têm reset e precisam de \emph{enable} por bit. A Nangate45 não tem FF com \emph{enable}: o Yosys usa \cod{DFF_X1} + \cod{MUX2} de realimentação, enquanto a Sky130HD usa \cod{edfxtp_1}, com \emph{enable} embutido; daí a diferença de multiplexadores na Tabela~\ref{tab:celulas}. Dos 1.049 \cod{MUX2} da Nangate45, 512 são \emph{enables} de escrita, 496 alimentam outro mux (classificação por fanout: as 32 árvores de leitura 16:1 puras somariam 480, e a diferença é atribuída à seleção de \cod{storage[0]} no Receiver), 32 carregam \cod{DATA_LINK}/\cod{DATA_OUT} e 9 são de contadores e controle \fonte{SinteseLogica/README.md}. Controle e interface usam FF com reset assíncrono (\cod{DFFR_X1}/\cod{dfrtp_1}).
+\textbf{Registradores.} Os 512 bits dos bancos não têm reset e precisam de \emph{enable} por bit. A Nangate45 não tem FF com \emph{enable}: o Yosys usa \cod{DFF_X1} + \cod{MUX2} de realimentação, enquanto a Sky130HD usa \cod{edfxtp_1}, com \emph{enable} embutido; daí a diferença de multiplexadores na Tabela~\ref{tab:celulas}. Dos 1.049 \cod{MUX2} da Nangate45, 512 são \emph{enables} de escrita, 496 alimentam outro mux (classificação por fanout: as 32 árvores de leitura 16:1 puras somariam 480, e a diferença é atribuída à seleção de \cod{storage[0]} no Receiver), 32 carregam \cod{DATA_LINK}/\cod{DATA_OUT} e 9 são de contadores e controle \fonte{SinteseLogica/orfs_nangate45/1_2_yosys.v}. Controle e interface usam FF com reset assíncrono (\cod{DFFR_X1}/\cod{dfrtp_1}).
 
 \textbf{Contadores e FSMs.} Os contadores viraram 20 FF com reset, 13 meio-somadores (\cod{HA_X1}/\cod{ha_1}) e pequenas redes NAND/NOR/AOI para as comparações, menos de 1\,\% da área; \cod{transfer_count[1]} chega a 128 pinos de seleção, por buffers do ABC. Cada \cod{state} ficou com os bits \cod{state[0,1,2,3,5]}; o bit 0 (estado de reset) é FF com set (\cod{DFFS_X1}/\cod{dfstp_2}). \cod{IN_READY} é combinacional.
 
@@ -303,14 +303,14 @@ Setup fecha com folga (pior +9,76 e +9,10\,ns, no grupo do barramento), TNS de s
 
 Na Nangate45, o pior “hold” do \cod{6_report.json} (+2,1\,ps) é o \emph{removal} da liberação do reset do domínio A até um FF de \cod{DATA_LINK}, obtido com buffers de hold, só no corner típico; o pior hold de dado é +30\,ps. Na Sky130HD: removal +342\,ps, hold de dado +291\,ps \fonte{cdc_recovery_removal.rpt, timing_CLK_*_min.rpt}.
 
-\textbf{O removal da Nangate45 é sensível à versão:} com OpenROAD 26Q4-2853 e o SDC entregue fica em $-3{,}1$\,ps (TNS $-9{,}3$\,ps, 7 violações), contra +2,1\,ps na 26Q4-518; a Sky130HD fecha nas duas \fonte{SinteseFisica/nangate45/README.md}. Margem explícita de hold e análise multi-corner seriam o tratamento adequado.
+\textbf{O removal da Nangate45 é sensível à versão:} com OpenROAD 26Q4-2853 e o SDC entregue fica em $-3{,}1$\,ps (TNS $-9{,}3$\,ps, 7 violações), contra +2,1\,ps na 26Q4-518; a Sky130HD fecha nas duas. Margem explícita de hold e análise multi-corner seriam o tratamento adequado.
 
 \subsection{Potência, avisos e proveniência}\label{sec:potencia}
-\textbf{Potência} é estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW (Nangate45) e 2,558\,mW (Sky130HD). Na Sky130HD o valor não se reproduz (2,26 e 2,2275\,mW em reproduções registradas nos READMEs, sem log no repositório) e é tratado como faixa indicativa 2,23–2,56\,mW.
+\textbf{Potência} é estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW (Nangate45) e 2,558\,mW (Sky130HD). Na Sky130HD o valor não se reproduz (2,26 e 2,2275\,mW em reproduções sem log no repositório) e é tratado como faixa indicativa 2,23–2,56\,mW.
 
 \textbf{Avisos.} O 0/0 do \cod{6_report.json} vale só para a etapa \emph{finish}; nos logs de todas as etapas há 579 avisos na Nangate45 (572 RSZ-0104, saídas sem carga) e 33 na Sky130HD, nenhum erro (nota c da Tabela~\ref{tab:comp}).
 
-\textbf{Proveniência.} As evidências foram geradas com 26Q4-518 e com o SDC anterior à linha 192 (sem efeito de temporização, Seção~\ref{sec:sdc}); os READMEs registram folgas idênticas com e sem a linha, sem log no repositório.
+\textbf{Proveniência.} As evidências foram geradas com 26Q4-518 e com o SDC anterior à linha 192 (sem efeito de temporização, Seção~\ref{sec:sdc}); uma reprodução controlada deu folgas idênticas com e sem a linha, sem log no repositório.
 
 \subsection{Layout final}
 A Figura~\ref{fig:layout} mostra o layout final; fillers (3.648 e 6.891) ocupam o core fora das células. GDS, DEF, ODB, netlist, SDC exportado e SPEF estão em \cod{SinteseFisica/<plataforma>/evidencias/artefatos/results/}.
@@ -340,7 +340,7 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
   \input{tabelas/tab_comparativa}
 \end{table}
 
-\textbf{Área.} A área de células é 5,12$\times$ maior na Sky130HD com quase o mesmo número de células (2.263 contra 2.271). Os 587 FF respondem por 67,9\,\% da diferença (4,62 contra 29,41\,µm² por FF) \fonte{SinteseFisica/comum/tabela_comparativa.md}. A razão sequencial (6,36$\times$) supera a combinacional (2,45$\times$) em parte por mapeamento: o mux de \emph{enable} está dentro do \cod{edfxtp_1} na Sky130HD e é um \cod{MUX2} separado na Nangate45. Core (4,53$\times$) e die (3,89$\times$) crescem menos porque o floorplan segue a área sintetizada com a mesma meta de 30\,\% e margem fixa; a utilização final da Sky130HD é maior (35,6 contra 31,5\,\%) porque CTS e reparo acrescentaram 17\,\% de área, contra 3\,\%.
+\textbf{Área.} A área de células é 5,12$\times$ maior na Sky130HD com quase o mesmo número de células (2.263 contra 2.271). Os 587 FF respondem por 67,9\,\% da diferença (4,62 contra 29,41\,µm² por FF). A razão sequencial (6,36$\times$) supera a combinacional (2,45$\times$) em parte por mapeamento: o mux de \emph{enable} está dentro do \cod{edfxtp_1} na Sky130HD e é um \cod{MUX2} separado na Nangate45. Core (4,53$\times$) e die (3,89$\times$) crescem menos porque o floorplan segue a área sintetizada com a mesma meta de 30\,\% e margem fixa; a utilização final da Sky130HD é maior (35,6 contra 31,5\,\%) porque CTS e reparo acrescentaram 17\,\% de área, contra 3\,\%.
 
 \textbf{Temporização.} As folgas de setup só mostram que 20/30\,ns é folgado; não medem o limite do projeto. O \emph{fmax} (226/156\,MHz na Nangate45, 163/129\,MHz na Sky130HD, CLK\_A/CLK\_B) é coerente com células mais lentas na Sky130HD. No hold ocorre o inverso: centenas de ps na Sky130HD, dezenas de ps (dados) e poucos ps (removal) na Nangate45, cujas células rápidas deixam os caminhos curtos dependentes do reparo de hold.
 
@@ -366,7 +366,7 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
 \begin{itemize}
   \item verificação: \cod{make -f Makefile.simulation all}; os 13 mutantes dos sincronizadores, com \cod{bash Verificacao/unitarios_cdc/run.sh --mutantes};
   \item síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh};
-  \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e \cod{make -f Makefile.physical reports} com o mesmo \cod{RUN_ID};
+  \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e o alvo \cod{reports} com o mesmo \cod{RUN_ID};
 \end{itemize}
 
 

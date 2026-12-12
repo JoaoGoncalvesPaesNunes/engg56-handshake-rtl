@@ -251,7 +251,7 @@ def tabela_comparativa():
     L.append("\\textsuperscript{a}~Na Nangate45 é \\emph{removal} do reset, não hold de dado; com OpenROAD 26Q4-2853 fica em $-3{,}1$\\,ps na Nangate45 (Seção~\\ref{sec:versao}).\\par")
     L.append("\\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; indicativa. Em reproduções, 0,366–0,369\\,mW e 2,23–2,56\\,mW (razão 6,1 a 7,0; Seção~\\ref{sec:potencia}).\\par")
     L.append(f"\\textsuperscript{{c}}~Todas as etapas; o 0/0 da linha anterior é só da etapa \\emph{{finish}}. Na Nangate45, {rsz} são RSZ-0104 (saídas sem carga); "
-             "classes descritas em \\texttt{SinteseFisica/nangate45/README.md}.\\par")
+             "as demais classes são informativas do fluxo.\\par")
     L.append("}")
     L.append("\\endgroup")
     escrever(TAB / "tab_comparativa.tex", sorted(set(fontes)), "\n".join(L) + "\n")
