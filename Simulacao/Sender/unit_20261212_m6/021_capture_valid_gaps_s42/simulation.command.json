@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/bin/tb_sender.vvp",
+    "+CASE=capture_valid_gaps",
+    "+SEED=42",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/021_capture_valid_gaps_s42",
+  "utc": "2026-12-12T22:16:42.003354+00:00"
+}

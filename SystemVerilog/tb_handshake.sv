@@ -98,6 +98,8 @@ module tb_handshake;
       // Para o reset dirigido: nenhuma oitava aceitacao pode ocorrer enquanto
       // a tarefa espera uma borda A para assertar RESET.
       else if(ready_mode==3) OUT_READY=(delivered<7);
+      // Backpressure em todas as palavras: OUT_READY baixo 5 de cada 6 bordas.
+      else if(ready_mode==4) OUT_READY=((b_edges%6)==0);
       else OUT_READY=1;
     end
   end
@@ -515,6 +517,8 @@ module tb_handshake;
       full_transaction(0,0); reset_epoch(1); full_transaction(1,0);
       check(completed_transactions==2,"Reinicio nao concluiu duas transacoes separadas por reset");
     end else if(case_name=="out_ready_long_low" || case_name=="backpressure_stability" || case_name=="rx_done_sticky") begin
+      // backpressure_stability tambem segura cada palavra do meio do bloco (nao so a 1a).
+      if(case_name=="backpressure_stability") ready_mode=4;
       full_transaction(gaps,100);
       check(stall_checks>=90,"Backpressure prolongado insuficiente");
     end else if(case_name=="reset_initial" || case_name=="capture_16_known" || case_name=="nominal_complete" || case_name=="input_valid_gaps" || case_name=="clk_a_faster" || case_name=="clk_b_faster" || case_name=="ratio_phase_sweep" || case_name=="counter_boundaries" || case_name=="out_done_sticky" || case_name=="reject_extra_words" || case_name=="ordering_random") begin

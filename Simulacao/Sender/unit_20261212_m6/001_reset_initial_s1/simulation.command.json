@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/bin/tb_sender.vvp",
+    "+CASE=reset_initial",
+    "+SEED=1",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/001_reset_initial_s1",
+  "utc": "2026-12-12T22:16:41.236577+00:00"
+}

@@ -19,13 +19,14 @@ CENARIOS = [
     ('clk_a_faster', 3, 19, 0, 7),
     ('clk_b_faster', 23, 3, 0, 1),
     ('out_ready_long_low', 10, 15, 0, 7),
+    ('backpressure_stability', 10, 15, 0, 7),
     ('reset_during_handshake', 10, 15, 0, 7),
     ('reset_during_output', 10, 15, 0, 7),
     ('restart_after_reset', 10, 15, 0, 7),
     ('reset_release_b_first', 10, 15, 0, 7),
 ]
-# Estimulo de backpressure no meio do bloco so ocorre no ordering_random (ready aleatorio),
-# e depende da seed: varrer seeds 1..12 (as da regressao oficial sao 1, 7 e 42).
+# backpressure_stability (regressao oficial) segura todas as palavras; ordering_random
+# (ready aleatorio) varre seeds 1..12 como estimulo adicional (oficiais: 1, 7 e 42).
 CENARIOS += [('ordering_random', 9, 14, 1, 8, s) for s in range(1, 13)]
 SEEDS_OFICIAIS = {1, 7, 42}
 

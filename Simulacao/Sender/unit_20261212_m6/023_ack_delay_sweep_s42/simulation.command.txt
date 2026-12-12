@@ -1,0 +1,1 @@
+vvp /home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/bin/tb_sender.vvp +CASE=ack_delay_sweep +SEED=42 +VCD=waveform.vcd

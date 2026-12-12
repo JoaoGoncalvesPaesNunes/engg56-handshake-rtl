@@ -381,18 +381,18 @@ def tabela_celulas():
 # --------------------------------------------------- (iii) verificação
 def tabela_verificacao():
     fontes = []
-    integ = jlido(ROOT / "Simulacao/Integracao/unit_20261210_01/resumo.json")
-    snd = jlido(ROOT / "Simulacao/Sender/unit_20261210_01/resumo.json")
-    rcv = jlido(ROOT / "Simulacao/Receiver/unit_20261210_01/resumo.json")
-    tot = jlido(ROOT / "Simulacao/Regressoes/unit_20261210_01/resumo.json")
+    integ = jlido(ROOT / "Simulacao/Integracao/unit_20261212_m6/resumo.json")
+    snd = jlido(ROOT / "Simulacao/Sender/unit_20261212_m6/resumo.json")
+    rcv = jlido(ROOT / "Simulacao/Receiver/unit_20261212_m6/resumo.json")
+    tot = jlido(ROOT / "Simulacao/Regressoes/unit_20261212_m6/resumo.json")
     est = jlido(ROOT / "Scripts/estresse/resultados/resumo.json")
     mut = jlido(ROOT / "Scripts/defeitos/resumo_defeitos.json")
     meta = ler(ROOT / "Verificacao/metaestabilidade/resultado.txt")
     cdc = ler(REL / "dados/unitarios_cdc.txt")
-    fontes = ["Simulacao/Integracao/unit_20261210_01/resumo.json",
-              "Simulacao/Sender/unit_20261210_01/resumo.json",
-              "Simulacao/Receiver/unit_20261210_01/resumo.json",
-              "Simulacao/Regressoes/unit_20261210_01/resumo.json",
+    fontes = ["Simulacao/Integracao/unit_20261212_m6/resumo.json",
+              "Simulacao/Sender/unit_20261212_m6/resumo.json",
+              "Simulacao/Receiver/unit_20261212_m6/resumo.json",
+              "Simulacao/Regressoes/unit_20261212_m6/resumo.json",
               "Scripts/estresse/resultados/resumo.json", "Scripts/defeitos/resumo_defeitos.json",
               "Verificacao/metaestabilidade/resultado.txt", "Relatorio/dados/unitarios_cdc.txt",
               "SinteseFisica/comum/tabela_comparativa.md", "SinteseFisica/comum/README.md"]
@@ -403,9 +403,8 @@ def tabela_verificacao():
     est_chk = sum(r["checks"] for r in est["resultados"])
     assert est["pass_"] == est["execucoes"] == 120 and est["fail"] == 0
     assert mut["detectados"] == mut["total"] == 19 and not mut["sobreviventes"]
-    nao_of = sorted(m["id"] for m in mut["mutantes"] if m.get("detectado_com_seeds_oficiais_1_7_42") is False)
-    seeds = sorted({int(x.split("/s")[1]) for m in mut["mutantes"] if m["id"] in nao_of for x in m["detectado_por"]})
-    seeds_txt = ", ".join(map(str, seeds[:-1])) + f" e {seeds[-1]}"
+    # Todo mutante precisa cair tambem na regressao oficial (seeds 1, 7 e 42).
+    assert all(m.get("detectado_com_seeds_oficiais_1_7_42") for m in mut["mutantes"])
     # CDC unitários
     m_rs = re.search(r"PASS: tb_reset_sync \((\d+) checks\)", cdc)
     m_cd = re.search(r"PASS: tb_cdc_sync \((\d+) checks\)", cdc)
@@ -434,7 +433,7 @@ def tabela_verificacao():
          f"  Unitários \\texttt{{reset\\_sync}} e \\texttt{{cdc\\_sync}} & PASS & {N(int(m_rs.group(1))+int(m_cd.group(1)))} & "
          f"{N(m_rs.group(1))} e {N(m_cd.group(1))} verificações; {n_mut}/{n_mut} mutantes detectados. \\\\",
          f"  Mutantes no sistema (defeito injetado) & {N(mut['detectados'])}/{N(mut['total'])} & — & "
-         f"{len(nao_of)} de estabilidade da saída só com as seeds extras {seeds_txt} (Seção~\\ref{{sec:lacunas}}). \\\\",
+         "todos também pela regressão oficial (seeds 1, 7 e 42). \\\\",
          f"  Metaestabilidade em \\texttt{{sync\\_ff1}} (injeção por \\texttt{{force}}) & {N(m_dut.group(2))}/{N(m_dut.group(1))} & — & "
          f"controle: {m_ctl.group(1)} execuções, {m_ctl.group(2)} falhas; sincronizador de 1 FF acusado só pelo monitor estrutural "
          f"({m_1ff.group(1)}/{m_1ff.group(2)}), sem falha funcional ({m_1ff.group(3)}/{m_1ff.group(4)}). \\\\",

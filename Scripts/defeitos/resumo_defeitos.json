@@ -59,6 +59,17 @@
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=532.002 REQ funcional: esperado FF2=0 top=1 Receiver=1"
     },
     {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=532.002 REQ funcional: esperado FF2=0 top=1 Receiver=1"
+    },
+    {
      "caso": "reset_during_handshake",
      "A_HALF": 10,
      "B_HALF": 15,
@@ -240,6 +251,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -313,6 +325,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=630.002 ACK funcional: esperado FF2=0 top=1 Sender=1"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=630.002 ACK funcional: esperado FF2=0 top=1 Sender=1"
     },
     {
      "caso": "reset_during_handshake",
@@ -496,6 +519,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -569,6 +593,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=532.002 REQ funcional: esperado FF2=0 top=1 Receiver=1"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=532.002 REQ funcional: esperado FF2=0 top=1 Receiver=1"
     },
     {
      "caso": "reset_during_handshake",
@@ -752,6 +787,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -825,6 +861,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=530.001 DATA_LINK mudou durante ciclo completo do handshake"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=530.001 DATA_LINK mudou durante ciclo completo do handshake"
     },
     {
      "caso": "reset_during_handshake",
@@ -1008,6 +1055,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -1081,6 +1129,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=690.001 DATA_LINK mudou durante ciclo completo do handshake"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=690.001 DATA_LINK mudou durante ciclo completo do handshake"
     },
     {
      "caso": "reset_during_handshake",
@@ -1264,6 +1323,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -1337,6 +1397,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=2010.002 Lancamento DATA_LINK fora de ordem"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=2010.002 Lancamento DATA_LINK fora de ordem"
     },
     {
      "caso": "reset_during_handshake",
@@ -1520,6 +1591,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -1593,6 +1665,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=2610.002 Lancamento DATA_LINK fora de ordem"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=2610.002 Lancamento DATA_LINK fora de ordem"
     },
     {
      "caso": "reset_during_handshake",
@@ -1776,6 +1859,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -1841,6 +1925,17 @@
     },
     {
      "caso": "out_ready_long_low",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 0,
+     "status": "PASS",
+     "mensagem": ""
+    },
+    {
+     "caso": "backpressure_stability",
      "A_HALF": 10,
      "B_HALF": 15,
      "PHASE_A": 0,
@@ -2089,6 +2184,17 @@
      "mensagem": ""
     },
     {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 0,
+     "status": "PASS",
+     "mensagem": ""
+    },
+    {
      "caso": "reset_during_handshake",
      "A_HALF": 10,
      "B_HALF": 15,
@@ -2316,6 +2422,17 @@
     },
     {
      "caso": "out_ready_long_low",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 0,
+     "status": "PASS",
+     "mensagem": ""
+    },
+    {
+     "caso": "backpressure_stability",
      "A_HALF": 10,
      "B_HALF": 15,
      "PHASE_A": 0,
@@ -2564,6 +2681,17 @@
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=0.011 Assertion assincrona deixou interfaces inseguras"
     },
     {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=0.011 Assertion assincrona deixou interfaces inseguras"
+    },
+    {
      "caso": "reset_during_handshake",
      "A_HALF": 10,
      "B_HALF": 15,
@@ -2745,6 +2873,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -2818,6 +2947,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=652.003 ACK caiu antes de REQ baixo"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=652.003 ACK caiu antes de REQ baixo"
     },
     {
      "caso": "reset_during_handshake",
@@ -3001,6 +3141,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -3076,6 +3217,17 @@
      "mensagem": ""
     },
     {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=8512.002 DATA_OUT/OUT_VALID instaveis sob backpressure"
+    },
+    {
      "caso": "reset_during_handshake",
      "A_HALF": 10,
      "B_HALF": 15,
@@ -3253,14 +3405,15 @@
     }
    ],
    "detectado_por": [
+    "backpressure_stability/s1",
     "ordering_random/s3",
     "ordering_random/s4",
     "ordering_random/s5",
     "ordering_random/s8"
    ],
-   "detectado_com_seeds_oficiais_1_7_42": false,
+   "detectado_com_seeds_oficiais_1_7_42": true,
    "resultado": "FAIL_DETECTADO",
-   "primeira_mensagem": "FAIL CASE=ordering_random SEED=3 TIME_NS=5398.002 DATA_OUT/OUT_VALID instaveis sob backpressure",
+   "primeira_mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=8512.002 DATA_OUT/OUT_VALID instaveis sob backpressure",
    "primeiro_codigo_saida": 1,
    "equivalente": null
   },
@@ -3316,6 +3469,17 @@
      "mensagem": ""
     },
     {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=8512.002 DATA_OUT/OUT_VALID instaveis sob backpressure"
+    },
+    {
      "caso": "reset_during_handshake",
      "A_HALF": 10,
      "B_HALF": 15,
@@ -3493,14 +3657,15 @@
     }
    ],
    "detectado_por": [
+    "backpressure_stability/s1",
     "ordering_random/s3",
     "ordering_random/s4",
     "ordering_random/s5",
     "ordering_random/s8"
    ],
-   "detectado_com_seeds_oficiais_1_7_42": false,
+   "detectado_com_seeds_oficiais_1_7_42": true,
    "resultado": "FAIL_DETECTADO",
-   "primeira_mensagem": "FAIL CASE=ordering_random SEED=3 TIME_NS=5398.002 DATA_OUT/OUT_VALID instaveis sob backpressure",
+   "primeira_mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=8512.002 DATA_OUT/OUT_VALID instaveis sob backpressure",
    "primeiro_codigo_saida": 1,
    "equivalente": null
   },
@@ -3554,6 +3719,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=5302.002 DATA_OUT/OUT_VALID instaveis sob backpressure"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=5302.002 DATA_OUT/OUT_VALID instaveis sob backpressure"
     },
     {
      "caso": "reset_during_handshake",
@@ -3734,6 +3910,7 @@
    ],
    "detectado_por": [
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_output/s1",
     "ordering_random/s7",
     "ordering_random/s9"
@@ -3794,6 +3971,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=82.001 ResetB caiu: esperado 2 bordas locais, obtido=1 epoca=1"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=82.001 ResetB caiu: esperado 2 bordas locais, obtido=1 epoca=1"
     },
     {
      "caso": "reset_during_handshake",
@@ -3977,6 +4165,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -4050,6 +4239,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=0.011 Dois FF de reset nao assertaram assincronamente"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=0.011 Dois FF de reset nao assertaram assincronamente"
     },
     {
      "caso": "reset_during_handshake",
@@ -4233,6 +4433,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -4306,6 +4507,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=8392.001 Saida 3: obtido 835a esperado 035b"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=8842.001 Saida 3: obtido 835a esperado 035b"
     },
     {
      "caso": "reset_during_handshake",
@@ -4489,6 +4701,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",
@@ -4562,6 +4775,17 @@
      "codigo_saida": 1,
      "status": "FAIL",
      "mensagem": "FAIL CASE=out_ready_long_low SEED=1 TIME_NS=622.002 Armazenamento Receiver incorreto"
+    },
+    {
+     "caso": "backpressure_stability",
+     "A_HALF": 10,
+     "B_HALF": 15,
+     "PHASE_A": 0,
+     "PHASE_B": 7,
+     "seed": 1,
+     "codigo_saida": 1,
+     "status": "FAIL",
+     "mensagem": "FAIL CASE=backpressure_stability SEED=1 TIME_NS=622.002 Armazenamento Receiver incorreto"
     },
     {
      "caso": "reset_during_handshake",
@@ -4745,6 +4969,7 @@
     "clk_a_faster/s1",
     "clk_b_faster/s1",
     "out_ready_long_low/s1",
+    "backpressure_stability/s1",
     "reset_during_handshake/s1",
     "reset_during_output/s1",
     "restart_after_reset/s1",

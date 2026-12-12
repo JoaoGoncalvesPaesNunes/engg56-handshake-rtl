@@ -1,0 +1,1 @@
+vvp /home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/bin/tb_sender.vvp +CASE=reject_extra_word +SEED=7 +VCD=waveform.vcd

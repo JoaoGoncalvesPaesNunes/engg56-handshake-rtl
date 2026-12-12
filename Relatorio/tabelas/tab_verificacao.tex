@@ -1,7 +1,7 @@
-% fonte: Simulacao/Integracao/unit_20261210_01/resumo.json
-% fonte: Simulacao/Sender/unit_20261210_01/resumo.json
-% fonte: Simulacao/Receiver/unit_20261210_01/resumo.json
-% fonte: Simulacao/Regressoes/unit_20261210_01/resumo.json
+% fonte: Simulacao/Integracao/unit_20261212_m6/resumo.json
+% fonte: Simulacao/Sender/unit_20261212_m6/resumo.json
+% fonte: Simulacao/Receiver/unit_20261212_m6/resumo.json
+% fonte: Simulacao/Regressoes/unit_20261212_m6/resumo.json
 % fonte: Scripts/estresse/resultados/resumo.json
 % fonte: Scripts/defeitos/resumo_defeitos.json
 % fonte: Verificacao/metaestabilidade/resultado.txt
@@ -13,13 +13,13 @@
   \toprule
   Suíte & Resultado & Verificações & Escopo \\
   \midrule
-  Integração (\texttt{tb\_handshake}) & \num{63}/\num{63} & \num{461822} & 19 cenários, 21 configurações $\times$ seeds 1, 7 e 42.\textsuperscript{a} \\
+  Integração (\texttt{tb\_handshake}) & \num{63}/\num{63} & \num{467978} & 19 cenários, 21 configurações $\times$ seeds 1, 7 e 42.\textsuperscript{a} \\
   Unitários do Sender & \num{27}/\num{27} & \num{62085} & 9 cenários $\times$ 3 seeds. \\
   Unitários do Receiver & \num{30}/\num{30} & \num{130689} & 10 cenários $\times$ 3 seeds. \\
-  \textbf{Conjunto \texttt{test\_all}} & \textbf{\num{120}/\num{120}} & \textbf{\num{654596}} & soma das três linhas acima. \\
+  \textbf{Conjunto \texttt{test\_all}} & \textbf{\num{120}/\num{120}} & \textbf{\num{660752}} & soma das três linhas acima. \\
   Estresse de clock & \num{120}/\num{120} & \num{2052410} & 20 configurações (1:20 a 20:1) $\times$ 2 casos $\times$ 3 seeds. \\
   Unitários \texttt{reset\_sync} e \texttt{cdc\_sync} & PASS & \num{1775} & \num{177} e \num{1598} verificações; 13/13 mutantes detectados. \\
-  Mutantes no sistema (defeito injetado) & \num{19}/\num{19} & — & 2 de estabilidade da saída só com as seeds extras 3, 4, 5 e 8 (Seção~\ref{sec:lacunas}). \\
+  Mutantes no sistema (defeito injetado) & \num{19}/\num{19} & — & todos também pela regressão oficial (seeds 1, 7 e 42). \\
   Metaestabilidade em \texttt{sync\_ff1} (injeção por \texttt{force}) & \num{432}/\num{432} & — & controle: 12 execuções, 0 falhas; sincronizador de 1 FF acusado só pelo monitor estrutural (272/432), sem falha funcional (0/432). \\
   \bottomrule
 \end{tabularx}

@@ -6,7 +6,7 @@ Prova que a regressão falha quando o circuito é defeituoso. Cada mutante é ge
 
     python3 Scripts/defeitos/executar_defeitos.py [--trabalho DIR] [--saida resumo.json]
 
-Para cada mutante: `iverilog -g2012 -s tb_handshake -o sim.vvp reset_sync.sv cdc_sync.sv sender.sv receiver.sv handshake_top.sv tb_handshake.sv` (nas cópias) e `vvp sim.vvp +CASE=<caso> +SEED=<n> +A_HALF=.. +B_HALF=.. +PHASE_A=.. +PHASE_B=.. +VCD=<arquivo>`. Configuração rápida (segundos no total): 8 casos com seed 1 (`nominal_complete`, `clk_a_faster`, `clk_b_faster`, `out_ready_long_low`, `reset_during_handshake`, `reset_during_output`, `restart_after_reset`, `reset_release_b_first`, nos clocks da regressão oficial) mais `ordering_random` (9/14 ns, fases 1/8) nas seeds 1 a 12. Um mutante é "detectado" se qualquer execução termina com `FAIL` do testbench (código de saída 1), timeout ou erro de compilação-execução; o RTL original (baseline) precisa passar em todas.
+Para cada mutante: `iverilog -g2012 -s tb_handshake -o sim.vvp reset_sync.sv cdc_sync.sv sender.sv receiver.sv handshake_top.sv tb_handshake.sv` (nas cópias) e `vvp sim.vvp +CASE=<caso> +SEED=<n> +A_HALF=.. +B_HALF=.. +PHASE_A=.. +PHASE_B=.. +VCD=<arquivo>`. Configuração rápida (segundos no total): 9 casos com seed 1 (`nominal_complete`, `clk_a_faster`, `clk_b_faster`, `out_ready_long_low`, `backpressure_stability`, `reset_during_handshake`, `reset_during_output`, `restart_after_reset`, `reset_release_b_first`, nos clocks da regressão oficial) mais `ordering_random` (9/14 ns, fases 1/8) nas seeds 1 a 12. Um mutante é "detectado" se qualquer execução termina com `FAIL` do testbench (código de saída 1), timeout ou erro de compilação-execução; o RTL original (baseline) precisa passar em todas.
 
 Saída: código 0 somente se o baseline passa, o RTL está inalterado e todo mutante não equivalente falha. Gera `resumo_defeitos.json` (por mutante: diff exato, comando, casos que o detectaram, primeira mensagem e código de saída; campo `detectado_com_seeds_oficiais_1_7_42`).
 
@@ -26,9 +26,9 @@ Saída: código 0 somente se o baseline passa, o RTL está inalterado e todo mut
 | M4c | ambos | reset_during_output |
 | M4d | ambos, sem `initial` (ficam X) | nominal_complete: "Assertion assincrona deixou interfaces inseguras" |
 | M5 | ACK cai em `R_WAIT_REQ_LOW` com REQ_SYNC=1 (viola fase 4) | "ACK caiu antes de REQ baixo" |
-| M6a | `OUT_VALID` alterna com `OUT_READY=0` na palavra 2 | "DATA_OUT/OUT_VALID instaveis sob backpressure" (só `ordering_random`, seeds 3, 4, 5, 8) |
+| M6a | `OUT_VALID` alterna com `OUT_READY=0` na palavra 2 | "DATA_OUT/OUT_VALID instaveis sob backpressure" (`backpressure_stability` seed 1, da regressão oficial; também `ordering_random` seeds 3, 4, 5, 8) |
 | M6b | `DATA_OUT` muda com VALID=1/READY=0 na palavra 2 | idem M6a |
-| M6c | como M6a, na 1ª palavra (controle) | out_ready_long_low |
+| M6c | como M6a, na 1ª palavra (controle) | out_ready_long_low, backpressure_stability |
 | X1 | `reset_sync` libera com 1 FF (`SYNC_RESET = reset_ff1`) | "ResetB caiu: esperado 2 bordas locais, obtido=1" |
 | X2 | `reset_sync` sem assertion assíncrona | "Dois FF de reset nao assertaram assincronamente" |
 | X3 | Receiver entrega a palavra 3 repetida | "Saida 3: obtido 835a esperado 035b" |
@@ -38,6 +38,6 @@ Resultado da última execução: 19/19 detectados, 0 sobreviventes, baseline PAS
 
 ## Achados
 
-- **M6a/M6b (backpressure no meio do bloco) só são detectados por `ordering_random`, e dependem da seed** (detectado em 3, 4, 5, 8; sobrevive em 1, 2, 6, 7, 9 a 12). Com as seeds da regressão oficial (1, 7, 42) eles **sobrevivem**. O monitor de estabilidade existe e funciona (M6c, defeito na 1ª palavra, é pego por `out_ready_long_low`); a lacuna é de estímulo: os cenários de stall prolongado só seguram a 1ª palavra e a única parada no meio do bloco vem de `OUT_READY` aleatório. Não equivalente; o testbench não foi alterado. Mitigação sem editar o TB: incluir mais seeds em `ordering_random` (o script já varre 1 a 12).
+- **M6a/M6b (backpressure no meio do bloco) são detectados também pela regressão oficial** (`backpressure_stability`, seed 1). Até 2026-12-12 sobreviviam às seeds oficiais 1, 7 e 42 (só `ordering_random` com seeds 3, 4, 5 e 8 os pegava), porque o stall prolongado só segurava a 1ª palavra e `backpressure_stability` repetia exatamente o estímulo de `out_ready_long_low`. Correção (só no testbench, RTL intacto): em `backpressure_stability`, depois do stall inicial de 100 ciclos, `OUT_READY` fica baixo 5 de cada 6 bordas de CLK_B (`ready_mode=4`), segurando todas as 16 palavras; o monitor de estabilidade existente acusa o defeito. Os demais casos do TB não mudaram.
 - **Mutantes de 1 FF (M1\*) são pegos pela checagem estrutural/caixa-branca** (compara FF2 com a saída do top via hierarquia), não por violação de protocolo observável nas portas; com zero atraso em simulação RTL, um sincronizador de 1 FF é funcionalmente quase equivalente e o TB o detecta só por olhar dentro do DUT. Refatorar nomes dos FFs quebraria essa detecção.
 - M4a/M4b/M4c dependem de reset no meio da operação; só `reset_during_output` e `restart_after_reset` os pegam (M4b só o `restart_after_reset`). Sem `initial`, a ausência de limpeza vira X já no primeiro reset (M4d).

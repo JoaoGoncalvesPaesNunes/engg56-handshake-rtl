@@ -1,0 +1,1 @@
+vvp /home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Receiver/unit_20261212_m6/bin/tb_receiver.vvp +CASE=reset_during_handshake +SEED=1 +VCD=waveform.vcd

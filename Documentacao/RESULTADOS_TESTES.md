@@ -1,6 +1,6 @@
 # Resultados reais da verificação funcional — etapa 2
 
-Este documento preserva a referência histórica de 08/12. A ampliação posterior tem **120 execuções PASS e 654.596 checagens**, documentadas separadamente em [VERIFICACAO_FUNCIONAL.md](VERIFICACAO_FUNCIONAL.md) e na [matriz consolidada](Verificacao/unit_20261210_01/MATRIZ_TESTES.md). Nenhum resultado antigo foi sobrescrito.
+Este documento preserva a referência histórica de 08/12. A ampliação posterior tem **120 execuções PASS e 654.596 checagens**, documentadas separadamente em [VERIFICACAO_FUNCIONAL.md](VERIFICACAO_FUNCIONAL.md) e na [matriz consolidada](Verificacao/unit_20261210_01/MATRIZ_TESTES.md). Nenhum resultado antigo foi sobrescrito. Com o reforço de `backpressure_stability` (12/12/2026), a reexecução `unit_20261212_m6` tem 120 PASS e 660.752 checagens.
 
 **Regressão final: 60 execuções aprovadas, zero reprovadas e zero ignoradas.** O Icarus Verilog 12.0 compilou a versão final sem avisos. São 18 cenários distintos, duas combinações extras de clock/fase e três seeds (1, 7 e 42).
 

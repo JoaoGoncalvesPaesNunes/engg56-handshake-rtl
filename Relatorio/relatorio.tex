@@ -188,12 +188,12 @@ O protocolo garante que \cod{DATA_LINK} está estável quando o Receiver o captu
 Todas as suítes RTL passaram (Tabela~\ref{tab:verif}), e os 19 mutantes do sistema e os 13 dos sincronizadores foram detectados. As lacunas estão na Seção~\ref{sec:lacunas}.
 \end{resumo}
 
-\textbf{Testbench de integração.} \cod{tb_handshake.sv} é autoverificável: um \emph{scoreboard} registra cada palavra aceita na entrada e compara, em ordem, a capturada no Receiver e a entregue na saída. Monitores (13 propriedades, \cod{Documentacao/PLANO_TESTES.md}) conferem a sequência REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$, a estabilidade de \cod{DATA_LINK} e de \cod{DATA_OUT}/\cod{OUT_VALID} sob \emph{backpressure}, \cod{RX_DONE}/\cod{OUT_DONE}, a ausência de 17.ª palavra, os dois FF de cada sincronizador, a liberação dos resets e um \emph{timeout}. Os clocks são gerados separadamente, com meio-período e fase configuráveis. Os 19 cenários cobrem ordem aleatória, limites dos contadores, palavras extras, lacunas em \cod{IN_VALID}, \cod{OUT_READY} baixo longo e aleatório, CLK\_A mais rápido (6/38\,ns) e mais lento (46/6\,ns) e reset na captura, nas quatro fases do handshake e na saída. \cod{tb_sender.sv} e \cod{tb_receiver.sv} testam cada bloco isolado.
+\textbf{Testbench de integração.} \cod{tb_handshake.sv} é autoverificável: um \emph{scoreboard} registra cada palavra aceita na entrada e compara, em ordem, a capturada no Receiver e a entregue na saída. Monitores (13 propriedades, \cod{Documentacao/PLANO_TESTES.md}) conferem a sequência REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$, a estabilidade de \cod{DATA_LINK} e de \cod{DATA_OUT}/\cod{OUT_VALID} sob \emph{backpressure}, \cod{RX_DONE}/\cod{OUT_DONE}, a ausência de 17.ª palavra, os dois FF de cada sincronizador, a liberação dos resets e um \emph{timeout}. Os clocks são gerados separadamente, com meio-período e fase configuráveis. Os 19 cenários cobrem ordem aleatória, limites dos contadores, palavras extras, lacunas em \cod{IN_VALID}, \cod{OUT_READY} baixo longo, aleatório e em todas as palavras do bloco (\cod{backpressure_stability}), CLK\_A mais rápido (6/38\,ns) e mais lento (46/6\,ns) e reset na captura, nas quatro fases do handshake e na saída. \cod{tb_sender.sv} e \cod{tb_receiver.sv} testam cada bloco isolado.
 
 \textbf{Verificações complementares.} Estresse de clock (\cod{Scripts/estresse/}: razões de 1:20 a 20:1, períodos primos e quase iguais, bordas coincidentes, fase inicial longa); 19 mutantes do RTL (\cod{Scripts/defeitos/}: sincronizador de 1 FF, \cod{DATA_LINK} mudando no handshake, palavra pulada ou repetida, flags não limpas, ACK caindo antes de REQ, entre outros); unitários de \cod{reset_sync}/\cod{cdc_sync} (\cod{Verificacao/unitarios_cdc/}: latência de 2 bordas em 38 fases, glitch de reset, ausência de X); e metaestabilidade emulada (\cod{Verificacao/metaestabilidade/}): \cod{force}/\cod{release} faz \cod{sync_ff1} resolver para o valor antigo ou novo quando REQ/ACK muda perto da borda, em 12 pares de clock $\times$ 3 janelas $\times$ 3 probabilidades $\times$ 4 seeds.
 
 
-Na metaestabilidade emulada houve 2.485 resoluções para o valor antigo (latência um ciclo maior), 5.985 para o novo e 7.849 mudanças em borda coincidente, sem perda, duplicação ou troca de ordem \fonte{Verificacao/metaestabilidade/resultado.txt}. Os monitores de integração fizeram 45.216 verificações dos sincronizadores e 928 de \emph{backpressure} \fonte{Documentacao/VERIFICACAO_FUNCIONAL.md}.
+Na metaestabilidade emulada houve 2.485 resoluções para o valor antigo (latência um ciclo maior), 5.985 para o novo e 7.849 mudanças em borda coincidente, sem perda, duplicação ou troca de ordem \fonte{Verificacao/metaestabilidade/resultado.txt}. Os monitores de integração fizeram 45.786 verificações dos sincronizadores e 1.153 de \emph{backpressure} \fonte{Simulacao/Integracao/unit_20261212_m6/resumo.json}.
 
 \begin{table}[!htb]\centering\footnotesize
   \caption[Resultados da verificação]{Resultados da verificação (simulação RTL, Icarus Verilog). “Verificações” são checagens procedurais contadas pelos testbenches.}\label{tab:verif}
@@ -210,7 +210,7 @@ As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), 
 
 \begin{figure}[!htb]\centering
   \includegraphics[width=0.95\linewidth]{figuras/ondas/onda_backpressure.png}
-  \caption[Forma de onda: espera com OUT\_READY baixo]{Espera na saída (\cod{006_backpressure_stability}). Acima: com \cod{OUT_READY} baixo por 3.015\,ns, \cod{OUT_VALID} e \cod{DATA_OUT} (035A) não mudam e \cod{output_count} fica em 0. Abaixo: com \cod{OUT_READY} alto, uma palavra por borda de CLK\_B.}\label{fig:onda_bp}
+  \caption[Forma de onda: espera com OUT\_READY baixo]{Espera na saída (\cod{006_backpressure_stability}). Acima: com \cod{OUT_READY} baixo por 3.015\,ns, \cod{OUT_VALID} e \cod{DATA_OUT} (035A) não mudam e \cod{output_count} fica em 0. Abaixo: com \cod{OUT_READY} alto, uma palavra por borda de CLK\_B. No TB atual o caso também segura cada palavra seguinte.}\label{fig:onda_bp}
 \end{figure}
 
 \begin{figure}[!htb]\centering
@@ -220,8 +220,7 @@ As figuras vêm dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns), 
 
 \subsection{Lacunas da verificação}\label{sec:lacunas}
 \begin{itemize}
-  \item \textbf{Espera no meio do bloco:} os mutantes M6a/M6b de \cod{Scripts/defeitos/}, que tornam \cod{OUT_VALID}/\cod{DATA_OUT} instáveis com \cod{OUT_READY} baixo no meio do bloco, só são detectados por \cod{ordering_random} com as seeds 3, 4, 5 e 8; com as oficiais 1, 7 e 42 passam. O monitor existe; falta estímulo de espera no meio do bloco.
-  \item \textbf{Clocks:} períodos e fases fixos por configuração (20/30\,ns em duas fases, 6/38, 46/6, 14/22, 22/14 e 18/28\,ns), sem deriva de fase; há bordas coincidentes em 14/22, 22/14 e 18/28 (32, 32 e 27 na seed 1); e várias configurações repetem o mesmo estímulo (15 VCDs distintos em 21) \fonte{Documentacao/VERIFICACAO_FUNCIONAL.md}.
+  \item \textbf{Clocks:} períodos e fases fixos por configuração (20/30\,ns em duas fases, 6/38, 46/6, 14/22, 22/14 e 18/28\,ns), sem deriva de fase; há bordas coincidentes em 14/22, 22/14 e 18/28 (32, 32 e 27 na seed 1); e várias configurações repetem o mesmo estímulo (16 VCDs distintos em 21) \fonte{Documentacao/VERIFICACAO_FUNCIONAL.md}.
   \item \textbf{Sincronizador de 1 FF:} detectado por inspeção estrutural, não por falha funcional (em atraso zero é quase equivalente a 2 FF).
   \item \textbf{Emulação:} só prova tolerância do protocolo a $\pm1$ ciclo de latência; não cobre \cod{sync_ff2} metaestável, X, glitches em REQ/ACK nem a liberação de \cod{reset_sync}. Foi rodada só com Icarus 13 (Icarus 12 da VM não comprovado).
   \item \textbf{Abstração:} tudo é RTL de atraso zero; não há simulação pós-síntese ou pós-layout.
@@ -361,7 +360,7 @@ Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangat
 
 \textbf{Resultados.} O circuito implementa a especificação com duas FSMs, bancos de registradores, sincronizadores de 2 FF só em REQ/ACK, barramento bundled-data e reset por domínio. Em simulação RTL passaram 63 execuções de integração, 57 unitárias, 120 de estresse e 432 de metaestabilidade emulada, e os 19 mutantes foram detectados. A síntese lógica dá 587 FF. O fluxo físico terminou nas duas plataformas sem violações na versão de referência, com o SDC excluindo só os D dos primeiros FF de REQ/ACK e os sets dos sincronizadores de reset.
 
-\textbf{O que não foi provado.} Ausência de metaestabilidade e correção física; a detecção de M6a/M6b pelas seeds oficiais (Seção~\ref{sec:lacunas}); o removal da Nangate45 em outra versão da ferramenta (Seção~\ref{sec:versao}).
+\textbf{O que não foi provado.} Ausência de metaestabilidade e correção física; o removal da Nangate45 em outra versão da ferramenta (Seção~\ref{sec:versao}).
 
 \textbf{Reprodução} (na raiz do repositório):
 \begin{itemize}
