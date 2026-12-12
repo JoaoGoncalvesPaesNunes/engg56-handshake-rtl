@@ -472,6 +472,15 @@ def janela_backpressure(v: Vcd):
     return inicio_valid - _ns(150), fim + _ns(120)
 
 
+def paineis_backpressure(v: Vcd):
+    """Espera inteira (estabilidade) e zoom na aceitação (troca de palavra)."""
+    t0, t1 = janela_backpressure(v)
+    inicio_valid = v.primeira(f"{TB}.OUT_VALID", "1")
+    pronto = v.primeira(f"{TB}.OUT_READY", "1", depois=inicio_valid)
+    return [[(t0, t1, "Espera inteira com OUT_READY baixo, até a aceitação (ns)", None)],
+            [(pronto - _ns(100), pronto + _ns(300), "Zoom na aceitação: OUT_READY↑ e troca da palavra (ns)", None)]]
+
+
 def marcas_backpressure(v: Vcd):
     inicio_valid = v.primeira(f"{TB}.OUT_VALID", "1")
     pronto = v.primeira(f"{TB}.OUT_READY", "1", depois=inicio_valid)
@@ -512,7 +521,9 @@ FIGURAS = [
            HANDSHAKE, janela_handshake(2), marcas_handshake(2),
            legenda="data_link é carregado em LOAD e só depois REQ sobe (bundled-data). REQ passa por "
                    "ff1→ff2 em CLK_B antes de o Receiver capturar e subir ACK; ACK passa por ff1→ff2 em CLK_A "
-                   "antes de o Sender baixar REQ. data_link permanece estável durante as quatro fases."),
+                   "antes de o Sender baixar REQ. data_link permanece estável durante as quatro fases. A figura mostra só o "
+                   "handshake da palavra 3; a estabilidade de data_link nas 16 palavras foi checada no testbench e "
+                   "nos VCDs (16 subidas de REQ, sem mudança de data_link com REQ=1), não é visível aqui."),
     Figura("onda_04_rx_done.png", "003_nominal_complete_s1_a20_b30_p0_7",
            "Último handshake, RX_DONE e início da leitura externa",
            [L_CLK_B, L_REQ, L_ACK, L_R_STATE, L_RCV, L_RX_DONE, L_OUT_VALID, L_OUT_READY, L_DATA_OUT, L_OUTC],
@@ -534,10 +545,14 @@ FIGURAS = [
     Figura("onda_07_out_ready_inativo.png", "006_backpressure_stability_s1_a20_b30_p0_7",
            "Espera na saída: OUT_READY inativo (backpressure)",
            [L_CLK_B, L_OUT_VALID, L_OUT_READY, L_DATA_OUT, L_OUTC, L_R_STATE],
-           janela_backpressure, marcas_backpressure,
+           None, marcas_backpressure,
            legenda="A janela mostra a espera inteira, de OUT_VALID↑ até a aceitação: enquanto OUT_VALID está alto e "
                    "OUT_READY baixo, DATA_OUT e OUT_VALID permanecem estáveis e output_count não avança. A palavra "
-                   "só é trocada depois da borda com OUT_READY alto. É um único padrão de OUT_READY (seed 1)."),
+                   "só é trocada depois da borda com OUT_READY alto. Painel de baixo: zoom na aceitação, onde se vê a troca de palavra e o avanço de output_count. "
+                   "Lacuna declarada: nos VCDs preservados (casos 005/006, 025/026, 045/046) OUT_READY tem sempre o mesmo "
+                   "padrão, uma única espera dirigida de 3015 ns; a seed só muda os dados (figura 15, seed 7), então "
+                   "não há VCD com outro padrão de OUT_READY.",
+           paineis=paineis_backpressure),
     Figura("onda_08_reset_inicial.png", "001_reset_initial_s1_a20_b30_p0_7",
            "Reset: assertion assíncrona (zoom em t = 0) e liberação sincronizada separada em cada domínio",
            [L_CLK_A, L_CLK_B, L_RESET, L_RA1, L_RA2, L_RST_A, L_RB1, L_RB2, L_RST_B, L_IN_READY],
@@ -567,15 +582,17 @@ FIGURAS = [
            "Handshake com CLK_A muito mais rápido (6 ns) que CLK_B (38 ns)",
            HANDSHAKE, janela_handshake(2), marcas_handshake(2),
            legenda="Com o Sender rápido, ele espera vários ciclos de CLK_A por ACK sincronizado; o protocolo "
-                   "não depende da relação entre os clocks."),
+                   "não depende da relação entre os clocks. Mostra só a palavra 3; as demais 15 palavras estão no VCD e "
+                   "nas checagens do testbench."),
     Figura("onda_11_clk_b_rapido.png", "008_clk_b_faster_s1_a46_b6_p0_1",
            "Handshake com CLK_B muito mais rápido (6 ns) que CLK_A (46 ns)",
            HANDSHAKE, janela_handshake(2), marcas_handshake(2),
            legenda="Com o Receiver rápido, ele espera vários ciclos de CLK_B pela descida de REQ; data_link "
-                   "continua estável durante todo o ciclo."),
+                   "continua estável durante todo o ciclo. Mostra só a palavra 3; as demais 15 palavras estão no VCD e "
+                   "nas checagens do testbench."),
     Figura("onda_12_reset_durante_saida.png", "012_reset_during_output_s1_a20_b30_p0_7",
            "Reset durante a leitura externa: RX_DONE, OUT_VALID e contadores limpos pelo RESET",
-           [L_CLK_B, L_RESET, L_RST_A, L_RST_B, L_RX_DONE, L_OUT_VALID, L_OUT_READY, L_DATA_OUT, L_OUT_DONE,
+           [L_CLK_A, L_CLK_B, L_RESET, L_RST_A, L_RST_B, L_RX_DONE, L_OUT_VALID, L_OUT_READY, L_DATA_OUT, L_OUT_DONE,
             L_R_STATE, L_RCV, L_OUTC, L_S_STATE, L_CAP, L_TRF, L_REQ, L_ACK, L_IN_READY],
            None, marcas_reset_simples,
            legenda="Dois resets intermediários do cenário `reset_during_output`, aplicados com RX_DONE=1 e OUT_VALID=1 "
@@ -603,6 +620,15 @@ FIGURAS = [
                    "capture_count volta a 0; o Sender já estava em CAPTURE e permanece nele. Depois da liberação "
                    "sincronizada IN_READY sobe e a captura recomeça do zero.",
            paineis=paineis_reset_simples),
+    Figura("onda_15_out_ready_inativo_seed7.png", "026_backpressure_stability_s7_a20_b30_p0_7",
+           "Espera na saída (backpressure) com outros dados (seed 7)",
+           [L_CLK_B, L_OUT_VALID, L_OUT_READY, L_DATA_OUT, L_OUTC, L_R_STATE],
+           None, marcas_backpressure,
+           legenda="Mesma verificação da figura 7 com os dados da seed 7 (caso 026). O padrão de OUT_READY é o mesmo "
+                   "(espera dirigida de 3015 ns): a seed muda os dados, não este padrão. Janela da espera "
+                   "inteira, de OUT_VALID↑ até a aceitação, e zoom na aceitação. DATA_OUT e OUT_VALID ficam estáveis "
+                   "enquanto OUT_READY está baixo.",
+           paineis=paineis_backpressure),
 ]
 
 

@@ -38,7 +38,7 @@ Após a liberação sincronizada de reset_sender, IN_READY sobe e cada borda de 
 
 **Caso:** `003_nominal_complete_s1_a20_b30_p0_7`
 
-data_link é carregado em LOAD e só depois REQ sobe (bundled-data). REQ passa por ff1→ff2 em CLK_B antes de o Receiver capturar e subir ACK; ACK passa por ff1→ff2 em CLK_A antes de o Sender baixar REQ. data_link permanece estável durante as quatro fases.
+data_link é carregado em LOAD e só depois REQ sobe (bundled-data). REQ passa por ff1→ff2 em CLK_B antes de o Receiver capturar e subir ACK; ACK passa por ff1→ff2 em CLK_A antes de o Sender baixar REQ. data_link permanece estável durante as quatro fases. A figura mostra só o handshake da palavra 3; a estabilidade de data_link nas 16 palavras foi checada no testbench e nos VCDs (16 subidas de REQ, sem mudança de data_link com REQ=1), não é visível aqui.
 
 ## 4. Último handshake, RX_DONE e início da leitura externa
 
@@ -70,7 +70,7 @@ Com IN_VALID baixo nenhuma palavra é capturada e capture_count não avança, me
 
 **Caso:** `006_backpressure_stability_s1_a20_b30_p0_7`
 
-A janela mostra a espera inteira, de OUT_VALID↑ até a aceitação: enquanto OUT_VALID está alto e OUT_READY baixo, DATA_OUT e OUT_VALID permanecem estáveis e output_count não avança. A palavra só é trocada depois da borda com OUT_READY alto. É um único padrão de OUT_READY (seed 1).
+A janela mostra a espera inteira, de OUT_VALID↑ até a aceitação: enquanto OUT_VALID está alto e OUT_READY baixo, DATA_OUT e OUT_VALID permanecem estáveis e output_count não avança. A palavra só é trocada depois da borda com OUT_READY alto. Painel de baixo: zoom na aceitação, onde se vê a troca de palavra e o avanço de output_count. Lacuna declarada: nos VCDs preservados (casos 005/006, 025/026, 045/046) OUT_READY tem sempre o mesmo padrão, uma única espera dirigida de 3015 ns; a seed só muda os dados (figura 15, seed 7), então não há VCD com outro padrão de OUT_READY.
 
 ## 8. Reset: assertion assíncrona (zoom em t = 0) e liberação sincronizada separada em cada domínio
 
@@ -94,7 +94,7 @@ O testbench sobe RESET 123 ps depois de cada evento do handshake (fase 1: REQ↑
 
 **Caso:** `007_clk_a_faster_s1_a6_b38_p0_7`
 
-Com o Sender rápido, ele espera vários ciclos de CLK_A por ACK sincronizado; o protocolo não depende da relação entre os clocks.
+Com o Sender rápido, ele espera vários ciclos de CLK_A por ACK sincronizado; o protocolo não depende da relação entre os clocks. Mostra só a palavra 3; as demais 15 palavras estão no VCD e nas checagens do testbench.
 
 ## 11. Handshake com CLK_B muito mais rápido (6 ns) que CLK_A (46 ns)
 
@@ -102,7 +102,7 @@ Com o Sender rápido, ele espera vários ciclos de CLK_A por ACK sincronizado; o
 
 **Caso:** `008_clk_b_faster_s1_a46_b6_p0_1`
 
-Com o Receiver rápido, ele espera vários ciclos de CLK_B pela descida de REQ; data_link continua estável durante todo o ciclo.
+Com o Receiver rápido, ele espera vários ciclos de CLK_B pela descida de REQ; data_link continua estável durante todo o ciclo. Mostra só a palavra 3; as demais 15 palavras estão no VCD e nas checagens do testbench.
 
 ## 12. Reset durante a leitura externa: RX_DONE, OUT_VALID e contadores limpos pelo RESET
 
@@ -127,3 +127,11 @@ Cenário `restart_after_reset`. Painel de cima: RX_DONE e OUT_DONE ficaram em 1 
 **Caso:** `010_reset_during_capture_s1_a20_b30_p0_7`
 
 RESET aplicado no meio da captura (capture_count=7): no instante do RESET (zoom), IN_READY cai e capture_count volta a 0; o Sender já estava em CAPTURE e permanece nele. Depois da liberação sincronizada IN_READY sobe e a captura recomeça do zero.
+
+## 15. Espera na saída (backpressure) com outros dados (seed 7)
+
+![Espera na saída (backpressure) com outros dados (seed 7)](onda_15_out_ready_inativo_seed7.png)
+
+**Caso:** `026_backpressure_stability_s7_a20_b30_p0_7`
+
+Mesma verificação da figura 7 com os dados da seed 7 (caso 026). O padrão de OUT_READY é o mesmo (espera dirigida de 3015 ns): a seed muda os dados, não este padrão. Janela da espera inteira, de OUT_VALID↑ até a aceitação, e zoom na aceitação. DATA_OUT e OUT_VALID ficam estáveis enquanto OUT_READY está baixo.
