@@ -1,0 +1,94 @@
+% Diagrama de blocos de handshake_top (RTL: SystemVerilog/handshake_top.sv).
+% Nomes de instâncias e sinais conferidos em handshake_top.sv, sender.sv,
+% receiver.sv, cdc_sync.sv e reset_sync.sv. Largura natural ~17,2 cm (escala 0,93 no código).
+\begin{tikzpicture}[fig, scale=0.88, transform shape]
+  % ---------- domínios ----------
+  \path[domA] (0,0.6) rectangle (6.2,9.3);
+  \path[domB] (7.1,0.6) rectangle (13.3,9.3);
+  \node[domtitleA] at (0.15,9.2) {Domínio A: CLK\_A (20\,ns nominal)};
+  \node[domtitleB] at (7.25,9.2) {Domínio B: CLK\_B (30\,ns nominal)};
+
+  % ---------- reset_sync (um por domínio) ----------
+  \node[rstb, minimum width=2.6cm, minimum height=0.95cm] (rsta) at (2.9,7.95)
+       {\textbf{u\_reset\_a}\\[-1pt]\scriptsize reset\_sync (2 FF)};
+  \node[rstb, minimum width=2.6cm, minimum height=0.95cm] (rstb) at (10.4,7.95)
+       {\textbf{u\_reset\_b}\\[-1pt]\scriptsize reset\_sync (2 FF)};
+
+  % ---------- Sender / Receiver ----------
+  \node[bloco, minimum width=2.1cm, minimum height=4.3cm] (snd) at (1.3,4.45)
+       {\textbf{u\_sender}\\[3pt]\scriptsize banco 16$\times$16\\[1pt]\scriptsize FSM (6 estados)\\[1pt]\scriptsize contadores\\[1pt]\scriptsize capture/transfer};
+  \node[bloco, minimum width=2.1cm, minimum height=4.3cm] (rcv) at (12.0,4.45)
+       {\textbf{u\_receiver}\\[3pt]\scriptsize banco 16$\times$16\\[1pt]\scriptsize FSM (6 estados)\\[1pt]\scriptsize contadores\\[1pt]\scriptsize receive/output};
+
+  % ---------- sincronizadores (cdc_sync, 2 FF) ----------
+  % ACK: B -> A, instanciado em A (parte inferior)
+  \node[sync, minimum width=0.9cm] (af2) at (4.5,3.0) {FF2};
+  \node[sync, minimum width=0.9cm] (af1) at (5.5,3.0) {FF1};
+  \node[rotulo, anchor=south] at (5.0,3.4) {\textbf{u\_ack\_sync} (cdc\_sync)};
+  \draw[dadofino] (af1.west) -- (af2.east);
+  % REQ: A -> B, instanciado em B (parte superior)
+  \node[sync, minimum width=0.9cm] (rf1) at (7.8,5.9) {FF1};
+  \node[sync, minimum width=0.9cm] (rf2) at (8.8,5.9) {FF2};
+  \node[rotulo, anchor=north] at (8.3,5.5) {\textbf{u\_req\_sync} (cdc\_sync)};
+  \draw[dadofino] (rf1.east) -- (rf2.west);
+
+  % ---------- fios de controle ----------
+  \draw[ctl] (snd.east |- rf1.west) -- node[rotuloctl, above] {REQ} (rf1.west);
+  \draw[ctl] (rf2.east) -- node[rotuloctl, above] {req\_sync\_b} (rcv.west |- rf2.east);
+  \draw[ctl] (rcv.west |- af1.east) -- node[rotuloctl, above] {ACK} (af1.east);
+  \draw[ctl] (af2.west) -- node[rotuloctl, above] {ack\_sync\_a} (snd.east |- af2.west);
+
+  % ---------- barramento de dados (bundled-data) ----------
+  \draw[dado] (snd.east |- 0,4.45) -- node[rotulo, above=4.5pt, pos=0.38] {\textbf{DATA\_LINK[15:0]}}
+              node[rotulo, below=3pt, pos=0.38] {bundled-data} (rcv.west |- 0,4.45);
+
+  % ---------- reset ----------
+  \draw[rst] (6.65,10.35) node[rotulorst, above] {\textbf{RESET} (externo, ativo em 1)} -- (6.65,7.95) coordinate (rj);
+  \draw[rst] (rj) -- (rsta.east);
+  \draw[rst] (rj) -- (rstb.west);
+  \fill[corRst] (rj) circle (1.7pt);
+  % reset_sender -> sender
+  \draw[rst] (1.9,7.475) -- node[rotulorst, right] {reset\_sender} (1.9,6.6);
+  % reset_sender -> FF do sincronizador de ACK (mesma rede reset_sender)
+  \draw[rst] (5.0,1.25) node[rotulorst, below] {reset\_sender} -- (5.0,2.2) coordinate (ja);
+  \draw[rst] (ja) -- (af2.south |- ja) -- (af2.south);
+  \draw[rst] (ja) -- (af1.south |- ja) -- (af1.south);
+  % reset_receiver -> receiver
+  \draw[rst] (11.4,7.475) -- node[rotulorst, left] {reset\_receiver} (11.4,6.6);
+  % reset_receiver -> FF do sincronizador de REQ
+  \draw[rst] (9.3,7.475) -- (9.3,6.75) coordinate (jb);
+  \draw[rst] (jb) -- (rf2.north |- jb) -- (rf2.north);
+  \draw[rst] (jb) -- (rf1.north |- jb) -- (rf1.north);
+
+  % ---------- clocks ----------
+  \draw[draw=corA, line width=1pt, -{Stealth[length=5pt]}] (2.9,-0.5) node[below, rotulo, text=corA!70!black] {CLK\_A} -- (2.9,0.6);
+  \draw[draw=corB, line width=1pt, -{Stealth[length=5pt]}] (10.4,-0.5) node[below, rotulo, text=corB!60!black] {CLK\_B} -- (10.4,0.6);
+
+  % ---------- interface externa de entrada (domínio A) ----------
+  \draw[dado] (-2.25,5.6) -- node[rotulo, above, anchor=south west, pos=0.0, xshift=5pt] {DATA\_IN[15:0]} (snd.west |- 0,5.6);
+  \draw[dadofino] (-2.25,4.85) -- node[rotulo, above, anchor=south west, pos=0.0, xshift=5pt] {IN\_VALID} (snd.west |- 0,4.85);
+  \draw[dadofino] (snd.west |- 0,4.1) -- (-2.25,4.1);
+  \node[rotulo, anchor=south west] at (-2.25,4.1) {IN\_READY};
+  \node[rotulo, anchor=north west, align=left, text=corTexto!70] at (-2.25,3.75) {interface\\valid/ready};
+
+  % ---------- interface externa de saída (domínio B) ----------
+  \draw[dadofino] (rcv.east |- 0,5.75) -- node[rotulo, above, anchor=south west, pos=0.0, xshift=5pt] {RX\_DONE} (15.25,5.75);
+  \draw[dado] (rcv.east |- 0,5.0) -- node[rotulo, above, anchor=south west, pos=0.0, xshift=5pt] {DATA\_OUT[15:0]} (15.25,5.0);
+  \draw[dadofino] (rcv.east |- 0,4.25) -- node[rotulo, above, anchor=south west, pos=0.0, xshift=5pt] {OUT\_VALID} (15.25,4.25);
+  \draw[dadofino] (15.25,3.5) -- (rcv.east |- 0,3.5);
+  \node[rotulo, anchor=south east] at (15.25,3.5) {OUT\_READY};
+  \draw[dadofino] (rcv.east |- 0,2.75) -- node[rotulo, above, anchor=south west, pos=0.0, xshift=5pt] {OUT\_DONE} (15.25,2.75);
+  \node[rotulo, anchor=north west, align=left, text=corTexto!70] at (13.15,2.3) {interface\\valid/ready};
+
+  % ---------- legenda ----------
+  \begin{scope}[shift={(-2.25,-1.9)}]
+    \draw[dado] (0,0) -- (0.8,0); \node[rotulo, anchor=west] at (0.9,0) {dados};
+    \draw[dadofino] (2.3,0) -- (3.1,0); \node[rotulo, anchor=west] at (3.2,0) {sinal de 1 bit};
+    \draw[ctl] (5.5,0) -- (6.3,0); \node[rotulo, anchor=west] at (6.4,0) {controle REQ/ACK};
+    \draw[rst] (9.0,0) -- (9.8,0); \node[rotulo, anchor=west] at (9.9,0) {reset};
+    \node[sync, minimum width=0.5cm, minimum height=0.35cm, inner sep=0pt] at (0.4,-0.65) {};
+    \node[rotulo, anchor=west] at (0.9,-0.65) {flip-flop de sincronização};
+    \path[domA] (5.5,-0.85) rectangle (6.0,-0.45); \node[rotulo, anchor=west] at (6.1,-0.65) {domínio A (traço contínuo)};
+    \path[domB] (10.3,-0.85) rectangle (10.8,-0.45); \node[rotulo, anchor=west] at (10.9,-0.65) {domínio B (tracejado)};
+  \end{scope}
+\end{tikzpicture}

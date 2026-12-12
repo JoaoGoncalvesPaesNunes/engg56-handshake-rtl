@@ -1,0 +1,38 @@
+% FSM do Receiver (SystemVerilog/receiver.sv, typedef receiver_state_t, 6 estados).
+% Condições lidas do always_comb (next_state); ações lidas do always_ff (CLK_B).
+% Traço tracejado: transição defensiva (inalcançável no fluxo normal, mas presente no RTL).
+\begin{tikzpicture}[fig, scale=0.90, transform shape, estado/.append style={minimum width=3.4cm, minimum height=1.35cm}]
+  \node[estadoB, estadoini] (wr) at (0,0)
+    {\textbf{R\_WAIT\_REQ}\\[1pt]\scriptsize ACK $\leftarrow$ 0};
+  \node[estadoB] (cap) at (6.2,0)
+    {\textbf{R\_CAPTURE}\\[1pt]\scriptsize storage[receive\_count] $\leftarrow$\\[-1pt]\scriptsize DATA\_LINK; ACK $\leftarrow$ 1};
+  \node[estadoB] (wrl) at (12.4,0)
+    {\textbf{R\_WAIT\_REQ\_LOW}\\[1pt]\scriptsize REQ\_SYNC = 0: ACK $\leftarrow$ 0\\[-1pt]\scriptsize (16ª: RX\_DONE $\leftarrow$ 1)};
+  \node[estadoB] (done) at (0,-4.4)
+    {\textbf{R\_DONE}\\[1pt]\scriptsize OUT\_VALID $\leftarrow$ 0\\[-1pt]\scriptsize (absorvente até RESET)};
+  \node[estadoB] (out) at (6.2,-4.4)
+    {\textbf{R\_OUTPUT}\\[1pt]\scriptsize aceite: DATA\_OUT $\leftarrow$ próxima,\\[-1pt]\scriptsize output\_count $\leftarrow$ +1};
+  \node[estadoB] (prep) at (12.4,-4.4)
+    {\textbf{R\_PREP\_OUTPUT}\\[1pt]\scriptsize DATA\_OUT $\leftarrow$ storage[0]\\[-1pt]\scriptsize OUT\_VALID $\leftarrow$ 1};
+
+  % reset assíncrono
+  \draw[trans, draw=corRst, line width=1pt] (-1.2,1.4) -- (wr.north -| -1.2,0);
+  \node[rotulorst, anchor=south west, align=left] at (-1.75,1.4) {RESET\_B = 1\\(assíncrono)};
+
+  % transições principais
+  \draw[trans] (wr) -- node[cond, above] {REQ\_SYNC $\wedge$\\receive\_count $<$ 16} (cap);
+  \draw[trans] (cap) -- node[cond, above] {receive\_count\\$<$ 16} (wrl);
+  \draw[trans] (wrl) -- node[cond, right, xshift=1pt] {$\neg$REQ\_SYNC $\wedge$\\receive\_count = 16} (prep);
+  \draw[trans] (prep) -- node[cond, above] {RX\_DONE $\wedge$\\receive\_count\\= 16} (out);
+  \draw[trans] (out) -- node[cond, below, yshift=-2pt] {OUT\_VALID $\wedge$\\OUT\_READY $\wedge$\\output\_count\\= 15} (done);
+  % retorno da fase 4 para a espera da próxima palavra
+  \draw[trans] ($(wrl.north)+(-0.9,0)$) -- ++(0,0.8) -- node[cond, above] {$\neg$REQ\_SYNC $\wedge$ receive\_count $\neq$ 16 (próxima palavra)} ($(wr.north)+(0.6,0.8)$) -- ($(wr.north)+(0.6,0)$);
+  % defensivas
+  \draw[transdef] (cap.south west) -- node[cond, pos=0.4, left] {receive\_count\\$\geq$ 16\\(defensiva)} (done.north east);
+  \draw[transdef] (prep.south) -- ++(0,-1.9) -- node[cond, below] {caso contrário (defensiva)} ($(done.south)+(0,-1.9)$) -- (done.south);
+
+  % laços
+  \draw[trans] (wr.south east) .. controls +(0.5,-1.0) and +(-0.5,-1.0) .. node[cond, below, pos=0.5, yshift=-4pt] {caso contrário} (wr.south west);
+  \draw[trans] ($(wrl.north east)+(-0.25,0)$) .. controls +(0.1,1.0) and +(0.6,1.0) .. node[cond, above, pos=0.5, yshift=1pt] {REQ\_SYNC} ($(wrl.north east)+(-1.0,0)$);
+  \draw[trans] (out.south east) .. controls +(0.5,-1.0) and +(-0.5,-1.0) .. node[cond, below, yshift=-3pt] {sem aceite} (out.south west);
+\end{tikzpicture}

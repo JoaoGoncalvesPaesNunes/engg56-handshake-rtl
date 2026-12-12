@@ -1,0 +1,26 @@
+% Pacotes exigidos pelas figuras, tabelas e gráficos do relatório (xelatex).
+% Carregar no preâmbulo do relatório antes de \input{figuras/estilo}.
+\usepackage{fontspec}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing,bending,patterns}
+\usepackage{tikz-timing}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.17}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator = {\,},
+  group-minimum-digits = 4,
+  range-phrase = {\text{ a }},
+  detect-all = true,
+  retain-explicit-plus = true
+}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}

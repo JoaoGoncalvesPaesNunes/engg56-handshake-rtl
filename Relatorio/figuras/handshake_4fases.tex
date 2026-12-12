@@ -1,0 +1,43 @@
+% Handshake REQ/ACK de quatro fases (uma palavra), com tempos reais do VCD
+%   Simulacao/etapa2_reg_02/003_nominal_complete_s1_a20_b30_p0_7/waveform.vcd
+% CLK_A 20 ns, CLK_B 30 ns, fase de B = 7 ns; palavra 0 (primeira transferência).
+% Tempos em ns, arredondados ao ns, relativos à janela que começa em 470 ns:
+%   DATA_LINK recebe a palavra em 490 (t=20); REQ sobe 510 (t=40); req_sync_b sobe 562 (t=92);
+%   flanco B de 622 (t=152): Receiver grava DATA_LINK e ACK sobe; ack_sync_a sobe 650 (t=180);
+%   REQ desce 670 (t=200); req_sync_b desce 712 (t=242); ACK desce 742 (t=272);
+%   ack_sync_a desce 770 (t=300); nova palavra em DATA_LINK 810 (t=340). Janela: 470 a 830 ns.
+% 1 unidade de tempo do desenho = 1 ns.
+\begingroup
+\sffamily\scriptsize
+\tikzset{timing/d/text/.style={timing, scale=0.85, font=\sffamily}}
+\begin{tikztimingtable}[
+    timing/xunit=0.0365cm, timing/yunit=0.3cm,
+    timing/slope=0, timing/dslope=0.4]
+  \text{CLK\_A (20 ns)}      & 18{10H 10L} \\
+  \text{CLK\_B (30 ns)}      & 2L 11{15H 15L} 15H 13L \\
+  \text{DATA\_LINK[15:0]}    & 20D{ant.} 320D{palavra $n$ (estável)} 20D{$n{+}1$} \\
+  \text{REQ}                 & 40L 160H 160L \\
+  \text{req\_sync\_b}        & 92L 150H 118L \\
+  \text{ACK}                 & 152L 120H 88L \\
+  \text{ack\_sync\_a}        & 180L 120H 60L \\
+  \extracode
+  % linhas de evento das quatro fases
+  \begin{pgfonlayer}{background}
+    \foreach \t in {40,152,200,272} {
+      \draw[corRst, dash pattern=on 2pt off 2pt, line width=0.7pt] (\t,2.1) -- (\t,-12.4);
+    }
+    \foreach \r in {0,...,6} { \draw[black!15, line width=0.3pt] (0,{-2.0*\r}) -- (360,{-2.0*\r}); }
+  \end{pgfonlayer}
+  \foreach \t/\n/\txt in {40/1/REQ$\uparrow$,152/2/ACK$\uparrow$,200/3/REQ$\downarrow$,272/4/ACK$\downarrow$} {
+    \node[circle, draw=corRst, fill=white, inner sep=0.8pt, font=\sffamily\scriptsize\bfseries, text=corRst!80!black] (fase\n) at (\t,3.2) {\n};
+    \node[anchor=west, font=\sffamily\scriptsize, text=corRst!80!black, inner sep=1pt] at (\t+7,3.2) {\txt};
+  }
+  % latência de sincronização (2 FF)
+  \foreach \ta/\tb/\y in {40/92/-8.55, 200/242/-8.55, 152/180/-12.55, 272/300/-12.55} {
+    \draw[<->, corCtlEsc, line width=0.6pt] (\ta,\y) -- node[fill=white, inner sep=1pt, font=\sffamily\scriptsize, text=corCtlEsc] {2 FF} (\tb,\y);
+  }
+  % captura de DATA_LINK pelo Receiver (flanco de CLK_B em 622 ns)
+  \draw[-{Stealth[length=3pt]}, black, line width=0.6pt] (152,-1.9) -- (152,-2.95);
+  \node[anchor=east, font=\sffamily\scriptsize, inner sep=1pt] at (150,-2.5) {captura};
+\end{tikztimingtable}
+\endgroup

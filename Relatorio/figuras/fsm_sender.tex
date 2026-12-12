@@ -1,0 +1,36 @@
+% FSM do Sender (SystemVerilog/sender.sv, typedef sender_state_t, 6 estados).
+% Condições lidas do always_comb (next_state); ações lidas do always_ff (CLK_A).
+% Traço tracejado: transição defensiva (inalcançável no fluxo normal, mas presente no RTL).
+\begin{tikzpicture}[fig, scale=0.92, transform shape, estado/.append style={minimum width=3.4cm, minimum height=1.35cm}]
+  \node[estadoA, estadoini] (cap) at (0,0)
+    {\textbf{S\_CAPTURE}\\[1pt]\scriptsize IN\_READY = 1\\[-1pt]\scriptsize captura se IN\_VALID};
+  \node[estadoA] (load) at (6.2,0)
+    {\textbf{S\_LOAD}\\[1pt]\scriptsize DATA\_LINK $\leftarrow$\\[-1pt]\scriptsize storage[transfer\_count]};
+  \node[estadoA] (areq) at (12.4,0)
+    {\textbf{S\_ASSERT\_REQ}\\[1pt]\scriptsize REQ $\leftarrow$ 1};
+  \node[estadoA] (done) at (0,-4.2)
+    {\textbf{S\_DONE}\\[1pt]\scriptsize REQ = 0\\[-1pt]\scriptsize (absorvente até RESET)};
+  \node[estadoA] (wl) at (6.2,-4.2)
+    {\textbf{S\_WAIT\_ACK\_LOW}\\[1pt]\scriptsize transfer\_count $\leftarrow$ +1\\[-1pt]\scriptsize quando ACK\_SYNC = 0};
+  \node[estadoA] (wh) at (12.4,-4.2)
+    {\textbf{S\_WAIT\_ACK\_HIGH}\\[1pt]\scriptsize REQ $\leftarrow$ 0\\[-1pt]\scriptsize quando ACK\_SYNC = 1};
+
+  % reset assíncrono (estado inicial)
+  \draw[trans, draw=corRst, line width=1pt] (-1.2,1.35) -- (cap.north -| -1.2,0) ;
+  \node[rotulorst, anchor=south west] at (-1.75,1.2) {RESET\_A = 1 (assíncrono)};
+
+  % transições
+  \draw[trans] (cap) -- node[cond, above] {IN\_VALID $\wedge$\\IN\_READY $\wedge$\\capture\_count\\= 15} (load);
+  \draw[trans] (load) -- node[cond, above] {transfer\_count\\$<$ 16} (areq);
+  \draw[trans] (areq) -- node[cond, right] {incondicional} (wh);
+  \draw[trans] (wh) -- node[cond, above] {ACK\_SYNC = 1} (wl);
+  \draw[trans] (wl) -- node[cond, above] {$\neg$ACK\_SYNC\\$\wedge$ transfer\_count\\= 15} (done);
+  \draw[trans] (wl) -- node[cond, right] {$\neg$ACK\_SYNC $\wedge$\\transfer\_count $<$ 15} (load);
+  \draw[transdef] (load.south west) -- node[cond, pos=0.35, left] {transfer\_count\\$\geq$ 16\\(defensiva)} (done.north east);
+
+  % laços
+  \draw[trans] (cap.south east) .. controls +(0.5,-1.0) and +(-0.5,-1.0) .. node[cond, below] {caso contrário} (cap.south west);
+  \draw[trans] (wh.south east) .. controls +(0.5,-1.0) and +(-0.5,-1.0) .. node[cond, below] {ACK\_SYNC = 0} (wh.south west);
+  \draw[trans] (wl.south east) .. controls +(0.5,-1.0) and +(-0.5,-1.0) .. node[cond, below] {ACK\_SYNC = 1} (wl.south west);
+  \draw[trans] (done.south east) .. controls +(0.5,-1.0) and +(-0.5,-1.0) .. node[cond, below] {sempre} (done.south west);
+\end{tikzpicture}

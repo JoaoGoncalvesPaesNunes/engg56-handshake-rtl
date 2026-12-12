@@ -1,0 +1,27 @@
+% fonte: Simulacao/Integracao/unit_20261210_01/resumo.json
+% fonte: Simulacao/Sender/unit_20261210_01/resumo.json
+% fonte: Simulacao/Receiver/unit_20261210_01/resumo.json
+% fonte: Simulacao/Regressoes/unit_20261210_01/resumo.json
+% fonte: Scripts/estresse/resultados/resumo.json
+% fonte: Scripts/defeitos/resumo_defeitos.json
+% fonte: Verificacao/metaestabilidade/resultado.txt
+% fonte: Relatorio/dados/unitarios_cdc.txt
+% fonte: SinteseFisica/comum/tabela_comparativa.md
+% fonte: SinteseFisica/comum/README.md
+% Gerado por Relatorio/gerar_dados.py; não editar à mão.
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} r r >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Suíte & Resultado & Verificações & Escopo e lacunas declaradas \\
+  \midrule
+  Integração (\texttt{tb\_handshake}) & \num{63}/\num{63} & \num{461822} & 18 cenários exigidos; 19 distintos, 21 configurações $\times$ seeds 1, 7 e 42 = 63 execuções; inclui reset em captura, handshake e saída. (Verificações da integração = total do \texttt{test\_all} menos Sender e Receiver, pois o resumo da integração não as totaliza.) \\
+  Unitários do Sender & \num{27}/\num{27} & \num{62085} & 9 cenários $\times$ 3 seeds. \\
+  Unitários do Receiver & \num{30}/\num{30} & \num{130689} & 10 cenários $\times$ 3 seeds. \\
+  \textbf{Conjunto \texttt{test\_all}} & \textbf{\num{120}/\num{120}} & \textbf{\num{654596}} & soma das três linhas anteriores. \\
+  Estresse de clock & \num{120}/\num{120} & \num{2052410} & 20 configurações (razões de 1:20 a 20:1, períodos primos, bordas coincidentes) $\times$ 2 casos $\times$ 3 seeds. \\
+  Unitários \texttt{reset\_sync} e \texttt{cdc\_sync} & PASS & \num{1775} & \num{177} e \num{1598} verificações; 13/13 mutantes detectados. \\
+  Mutantes no sistema (defeito injetado) & \num{19}/\num{19} & — & Lacuna: M6a, M6b (estabilidade de \texttt{OUT\_VALID}/\texttt{DATA\_OUT} com \texttt{OUT\_READY}=0 no meio do bloco) só são detectados em \texttt{ordering\_random} com as seeds 3, 4, 5 e 8; com as seeds oficiais (1, 7, 42) sobrevivem. \\
+  Metaestabilidade em \texttt{sync\_ff1} (injeção por \texttt{force}) & \num{432}/\num{432} & — & controle sem injeção: 12 execuções, 0 falhas. O mutante de 1 FF falha em 272/432 execuções pela verificação estrutural e em 0/432 pelas verificações funcionais e de protocolo. É modelo digital de resolução 0/1, não análise analógica nem MTBF. \\
+  \bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Todas as simulações são RTL, com atraso zero, no Icarus Verilog; não há simulação pós-layout nem signoff CDC (ver \texttt{SinteseFisica/comum}). Contagens lidas dos arquivos listados no cabeçalho deste arquivo; a regressão de integração, o Sender e o Receiver usam o \texttt{RUN\_ID} \texttt{unit\_20261210\_01} versionado.\par}

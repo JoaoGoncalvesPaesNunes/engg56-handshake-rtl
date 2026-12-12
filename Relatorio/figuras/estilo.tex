@@ -1,0 +1,47 @@
+% Estilo único das figuras do relatório ENGG56.
+% Paleta Okabe-Ito (segura para daltonismo). Cada categoria também se distingue
+% por padrão de traço/espessura, de modo que a leitura em preto e branco é possível.
+\definecolor{corA}{HTML}{0072B2}      % domínio CLK_A (azul)
+\definecolor{corAclaro}{HTML}{DCEAF5}
+\definecolor{corB}{HTML}{009E73}      % domínio CLK_B (verde)
+\definecolor{corBclaro}{HTML}{D8F0E7}
+\definecolor{corRst}{HTML}{D55E00}    % reset (vermilion)
+\definecolor{corCtl}{HTML}{CC79A7}    % controle REQ/ACK (rosa)
+\definecolor{corCtlEsc}{HTML}{8A3A68}
+\definecolor{corDado}{HTML}{222222}   % dados / barramento
+\definecolor{corSync}{HTML}{F0E442}   % sincronizadores (amarelo)
+\definecolor{corSyncClaro}{HTML}{FBF6BF}
+\definecolor{corNeutro}{HTML}{F2F2F2}
+\definecolor{corTexto}{HTML}{111111}
+
+\tikzset{
+  fig/.style = {font=\sffamily\footnotesize, >=Stealth, line cap=round, line join=round},
+  % domínios de clock
+  domA/.style = {draw=corA, line width=1pt, fill=corAclaro, rounded corners=4pt},
+  domB/.style = {draw=corB, line width=1pt, fill=corBclaro, rounded corners=4pt, dash pattern=on 5pt off 2.5pt},
+  domtitleA/.style = {font=\sffamily\footnotesize\bfseries, text=corA!70!black, anchor=north west},
+  domtitleB/.style = {font=\sffamily\footnotesize\bfseries, text=corB!60!black, anchor=north west},
+  % blocos
+  bloco/.style = {draw=corTexto, line width=0.7pt, fill=white, rounded corners=2pt, align=center,
+                  inner sep=3pt, font=\sffamily\footnotesize, text=corTexto},
+  sync/.style = {bloco, fill=corSyncClaro, minimum width=1.05cm, minimum height=0.65cm, inner sep=1.5pt},
+  rstb/.style = {bloco, draw=corRst, fill=white, line width=0.9pt},
+  % fios
+  dado/.style = {draw=corDado, line width=2.4pt, -{Stealth[length=5pt]}},
+  dadofino/.style = {draw=corDado, line width=0.7pt, -{Stealth[length=4pt]}},
+  ctl/.style = {draw=corCtlEsc, line width=1.1pt, -{Stealth[length=5pt]}},
+  rst/.style = {draw=corRst, line width=0.9pt, dash pattern=on 3pt off 2pt, -{Stealth[length=4pt]}},
+  rotulo/.style = {font=\sffamily\scriptsize, inner sep=1pt, text=corTexto},
+  rotulorst/.style = {font=\sffamily\scriptsize, inner sep=1pt, text=corRst!85!black},
+  rotuloctl/.style = {font=\sffamily\scriptsize, inner sep=1pt, text=corCtlEsc},
+  % máquinas de estados
+  estado/.style = {draw=corTexto, line width=0.8pt, rounded corners=5pt, fill=white, align=center,
+                   minimum width=3.7cm, minimum height=1.3cm, inner sep=3pt, font=\sffamily\footnotesize},
+  estadoA/.style = {estado, fill=corAclaro, draw=corA!80!black},
+  estadoB/.style = {estado, fill=corBclaro, draw=corB!80!black},
+  estadoini/.style = {estado, line width=1.6pt},
+  trans/.style = {draw=corTexto, line width=0.8pt, -{Stealth[length=5pt]}},
+  transdef/.style = {draw=corTexto!70, line width=0.8pt, dash pattern=on 2pt off 2pt, -{Stealth[length=5pt]}},
+  cond/.style = {font=\sffamily\scriptsize, inner sep=1.5pt, align=center, fill=white, fill opacity=0.9, text opacity=1},
+  acao/.style = {font=\sffamily\scriptsize, text=corTexto!80},
+}

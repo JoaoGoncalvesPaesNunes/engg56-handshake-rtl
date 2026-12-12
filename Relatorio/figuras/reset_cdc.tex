@@ -1,0 +1,66 @@
+% Reset: assertion assíncrona e liberação síncrona por domínio.
+% Parte superior: estrutura de reset_sync.sv (dois FF com set assíncrono, D do 1º FF = 0).
+% Parte inferior: tempos reais (ns, arredondados a 0,1 ns) de
+%   Simulacao/etapa2_reg_02/010_reset_during_capture_s1_a20_b30_p0_7/waveform.vcd
+% (CLK_A 20 ns, CLK_B 30 ns, fase B = 7 ns), janela 500 a 640 ns:
+%   RESET sobe 520,1 (entre flancos de A em 510/530 e de B em 502/532) e desce 580,3;
+%   A: reset_ff1 cai 590, reset_sender cai 610; B: reset_ff1 cai 592, reset_receiver cai 622.
+\begingroup\centering\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[fig]
+  % flip-flops de reset_sync.sv
+  \node[bloco, minimum width=2.4cm, minimum height=1.3cm] (f1) at (3.9,0) {reset\_ff1};
+  \node[bloco, minimum width=2.4cm, minimum height=1.3cm] (f2) at (7.5,0) {reset\_ff2};
+  \foreach \f in {f1,f2} {
+    \node[font=\sffamily\scriptsize, anchor=north, inner sep=2pt, text=corRst!85!black] at (\f.north) {SET};
+    \node[font=\sffamily\scriptsize, anchor=west, inner sep=2pt] at (\f.west) {D};
+    \node[font=\sffamily\scriptsize, anchor=east, inner sep=2pt] at (\f.east) {Q};
+    \draw[corTexto, line width=0.6pt] ($(\f.south)+(-0.14,0)$) -- ++(0.14,0.26) -- ++(0.14,-0.26);
+    \draw[draw=corTexto, line width=0.7pt, -{Stealth[length=4pt]}] (\f.south |- 0,-1.3) -- (\f.south);
+    \draw[rst] (\f.north |- 0,1.55) -- (\f.north);
+  }
+  \node[rotulo, anchor=east] (zero) at (2.1,0) {1'b0};
+  \draw[dadofino] (zero.east) -- (f1.west);
+  \draw[dadofino] (f1.east) -- (f2.west);
+  \draw[dadofino] (f2.east) -- (10.3,0) node[rotulo, right] {SYNC\_RESET};
+  \draw[draw=corTexto, line width=0.7pt] (2.1,-1.3) node[rotulo, left] {CLK} -- (9.0,-1.3);
+  \draw[rst] (2.1,1.55) node[rotulorst, left] {ASYNC\_RESET} -- (9.0,1.55);
+  \node[rotulo, anchor=north west, align=left] at (2.1,-1.8)
+        {\textbf{u\_reset\_a}: CLK = CLK\_A, SYNC\_RESET = reset\_sender\\
+         \textbf{u\_reset\_b}: CLK = CLK\_B, SYNC\_RESET = reset\_receiver};
+\end{tikzpicture}
+\par\medskip
+{\sffamily\scriptsize
+\tikzset{timing/d/text/.style={timing, scale=0.85, font=\sffamily}}
+\begin{tikztimingtable}[
+    timing/xunit=0.088cm, timing/yunit=0.3cm,
+    timing/slope=0, timing/dslope=0.4]
+  \text{RESET}                    & 20.1L 60.2H 59.7L \\
+  \text{CLK\_A (20 ns)}           & 10L 6{10H 10L} 10H \\
+  \text{reset\_ff1 (A)}           & 20.1L 69.9H 50L \\
+  \text{reset\_sender (ff2, A)}   & 20.1L 89.9H 30L \\
+  \text{CLK\_B (30 ns)}           & 2L 4{15H 15L} 15H 3L \\
+  \text{reset\_ff1 (B)}           & 20.1L 71.9H 48L \\
+  \text{reset\_receiver (ff2, B)} & 20.1L 101.9H 18L \\
+  \extracode
+  \begin{pgfonlayer}{background}
+    \foreach \t/\c in {20.1/corRst, 80.3/corRst} {
+      \draw[\c, dash pattern=on 2pt off 2pt, line width=0.7pt] (\t,2.1) -- (\t,-12.4);
+    }
+    \foreach \r in {0,...,6} { \draw[black!15, line width=0.3pt] (0,{-2.0*\r}) -- (140,{-2.0*\r}); }
+  \end{pgfonlayer}
+  \node[anchor=south, font=\sffamily\scriptsize, text=corRst!80!black, align=center] at (20.1,2.2) {RESET sobe\\(assíncrono)};
+  \node[anchor=south, font=\sffamily\scriptsize, text=corRst!80!black, align=center] at (80.3,2.2) {RESET desce\\(assíncrono)};
+  % liberação síncrona em A: 1º e 2º flancos
+  \foreach \t/\n in {90/1,110/2} {
+    \draw[corA, line width=0.6pt, dash pattern=on 1pt off 1.5pt] (\t,-1.0) -- (\t,-6.2);
+    \node[circle, draw=corA, fill=white, inner sep=0.6pt, font=\sffamily\scriptsize\bfseries, text=corA!70!black] at (\t,-0.5) {\n};
+  }
+  % liberação síncrona em B: 1º e 2º flancos
+  \foreach \t/\n in {92/1,122/2} {
+    \draw[corB, line width=0.6pt, dash pattern=on 1pt off 1.5pt] (\t,-7.0) -- (\t,-12.4);
+    \node[circle, draw=corB, fill=white, inner sep=0.6pt, font=\sffamily\scriptsize\bfseries, text=corB!60!black] at (\t,-6.5) {\n};
+  }
+  \node[anchor=north west, font=\sffamily\scriptsize, text width=11.6cm, inner sep=1pt] at (0,-13.2) {Círculos: 1º e 2º flancos do clock local após RESET descer (azul: CLK\_A; verde: CLK\_B). reset\_ff1 cai no 1º flanco; reset\_ff2 (reset interno) cai no 2º.};
+\end{tikztimingtable}
+}
+\par\end{minipage}\par\endgroup

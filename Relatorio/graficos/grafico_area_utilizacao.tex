@@ -1,0 +1,23 @@
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/logs/nangate45/handshake_top/base/6_report.json
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/logs/sky130hd/handshake_top/base/6_report.json
+% fonte: chaves: finish__design__instance__area, finish__design__core__area, finish__design__die__area, finish__design__instance__utilization
+% Gerado por Relatorio/gerar_dados.py; não editar à mão.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=2.0cm}, height=6.2cm,
+    tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\footnotesize},
+    ymajorgrids, grid style={black!15}, xtick pos=left, ytick pos=left, nodes near coords, every node near coord/.append style={font=\sffamily\tiny, text=black}]
+\nextgroupplot[ybar, width=0.58\linewidth, bar width=10pt, symbolic x coords={Células,Core,Die}, xtick=data,
+    ylabel={Área (µm²)}, ymin=0, ymax=100000, enlarge x limits=0.25,
+    scaled y ticks=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={\,}},
+    legend style={at={(0.03,0.97)}, anchor=north west, font=\sffamily\scriptsize, draw=black!40, fill=white},
+    nodes near coords style={/pgf/number format/fixed, /pgf/number format/precision=0, /pgf/number format/1000 sep={\,}}]
+\addplot+[fill=corA!70, draw=corA!80!black, pattern=north east lines, pattern color=corA!80!black] coordinates {(Células,5205.9) (Core,16508.5) (Die,22422.1)};
+\addplot+[fill=corRst!35, draw=corRst!85!black, pattern=crosshatch dots, pattern color=corRst!85!black] coordinates {(Células,26635.5) (Core,74821.8) (Die,87273.0)};
+\legend{Nangate45, Sky130HD}
+\nextgroupplot[ybar, width=0.30\linewidth, bar width=16pt, symbolic x coords={Nangate45,Sky130HD}, xtick={Nangate45,Sky130HD}, x tick label style={font=\sffamily\tiny},
+    ylabel={Utilização (\%)}, ymin=0, ymax=45, enlarge x limits=0.45,
+    nodes near coords style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/use comma}]
+\addplot+[bar shift=0pt, fill=corA!70, draw=corA!80!black, pattern=north east lines, pattern color=corA!80!black] coordinates {(Nangate45,31.53)};
+\addplot+[bar shift=0pt, fill=corRst!35, draw=corRst!85!black, pattern=crosshatch dots, pattern color=corRst!85!black] coordinates {(Sky130HD,35.60)};
+\end{groupplot}
+\end{tikzpicture}

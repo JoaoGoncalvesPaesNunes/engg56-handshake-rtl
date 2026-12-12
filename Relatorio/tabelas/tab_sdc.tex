@@ -1,0 +1,19 @@
+% fonte: SinteseFisica/comum/restricoes_cdc.tcl
+% fonte: SinteseFisica/comum/README.md
+% Gerado por Relatorio/gerar_dados.py; não editar à mão.
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Linhas & Comando & O que exclui ou limita & O que continua temporizado \\
+  \midrule
+  164–165 & \texttt{create\_clock} CLK\_A e CLK\_B, declarados separadamente (20 e 30\,ns) & Nada. Não há \texttt{set\_clock\_groups} nem exclusão geral entre os dois clocks. & Todos os caminhos, inclusive os que cruzam A$\leftrightarrow$B. \\
+  167–168, 169 & \texttt{set\_clock\_uncertainty} setup \SI{0.1}{ns} e hold \SI{0.05}{ns}; \texttt{set\_clock\_transition} & Nada (acrescentam margem). & Todos. \\
+  174–181, 183 & \texttt{set\_input\_delay} e \texttt{set\_output\_delay}: domínio A máx. \SI{4.0}{ns}, domínio B máx. \SI{6.0}{ns}, mín. \SI{0.5}{ns}; \texttt{set\_load} & Nada. Hipóteses acadêmicas de interface, não especificações do professor. & Entradas e saídas, cada uma contra o clock do seu domínio. \\
+  186 & \texttt{set\_false\_path -to} D do primeiro FF de \texttt{u\_req\_sync} & Só os caminhos que terminam no pino D de \texttt{sync\_ff1} da cadeia de REQ (A$\to$B). & \texttt{sync\_ff1}$\to$\texttt{sync\_ff2} e \texttt{sync\_ff2}$\to$FSM do Receiver. \\
+  187 & \texttt{set\_false\_path -to} D do primeiro FF de \texttt{u\_ack\_sync} & Só os caminhos que terminam no pino D de \texttt{sync\_ff1} da cadeia de ACK (B$\to$A). & \texttt{sync\_ff1}$\to$\texttt{sync\_ff2} e \texttt{sync\_ff2}$\to$FSM do Sender. \\
+  192 & \texttt{set\_input\_delay} 0,0 em \texttt{RESET} (clock A) & Nada: serve só para o \texttt{check\_setup} não acusar a porta sem atraso de entrada. Não tem efeito de temporização, pois os caminhos de RESET estão no false path seguinte. & —. \\
+  196 & \texttt{set\_false\_path -from RESET -to} os 4 pinos assíncronos dos FF de \texttt{u\_reset\_a} e \texttt{u\_reset\_b} & RESET externo (assíncrono) até os pinos de set dos dois FF de cada cadeia de reset. & Recovery e removal de \texttt{reset\_ff2}$\to$resets funcionais (Sender, Receiver e sincronizadores); a exceção não os cobre. \\
+  202–207 & \texttt{set\_max\_delay} \SI{10.0}{ns} e \texttt{set\_min\_delay} 0,0 (\texttt{-ignore\_clock\_latency}) dos 16 FF de \texttt{DATA\_LINK} aos 256 D do banco do Receiver & Não é exclusão. Substitui a verificação de fase entre clocks independentes por um limite de atraso de 10\,ns (inclui CK$\to$Q e roteamento); \texttt{set\_min\_delay} 0 evita exigir uma fase periódica fictícia. & O barramento é analisado como \texttt{path delay} (setup e hold). A retenção após a captura vem do protocolo e não da STA; 10\,ns é limite de implementação, não prova de MTBF. \\
+  \bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Contagens verificadas em tempo de execução pelo próprio SDC (\texttt{require\_count}): 16 lançadores de \texttt{DATA\_LINK}, 256 pinos D do banco do Receiver, 8 FF das quatro cadeias e 4 pinos de reset externo; coleção vazia ou de tamanho diferente interrompe o fluxo.\par}
