@@ -87,12 +87,12 @@ O enunciado~\cite{enunciado} especifica um circuito integrado digital, em um ún
   \item transfere o bloco ao domínio \cod{CLK_B} por um handshake REQ/ACK de quatro fases;
   \item depois da recepção completa, entrega as palavras por outra interface valid/ready.
 \end{enumerate}
-Os dois clocks são independentes: cada bloco é síncrono ao próprio clock, e não há relação de frequência ou fase entre eles. O projeto foi descrito em SystemVerilog, verificado com Icarus Verilog, sintetizado com Yosys e implementado com OpenROAD (ORFS) nas plataformas Nangate45 e Sky130HD.
+Os dois clocks são independentes: cada bloco é síncrono ao próprio clock, e não há relação de frequência ou fase entre eles. O projeto foi descrito em SystemVerilog, verificado com Icarus Verilog, sintetizado com Yosys~\cite{yosys} e implementado com OpenROAD e ORFS~\cite{orfs} nas plataformas Nangate45~\cite{nangate} e Sky130HD~\cite{sky130}. A simulação usa o Icarus Verilog~\cite{iverilog}, conforme o Guia~\cite{guia}.
 
 \subsection{Organização e convenções}
 A Seção~\ref{sec:arq} descreve a arquitetura; a Seção~\ref{sec:cdc}, o handshake e o tratamento do cruzamento de domínios (CDC); a Seção~\ref{sec:verif}, a verificação; as Seções~\ref{sec:yosys} e~\ref{sec:fisica}, as sínteses lógica e física; a Seção~\ref{sec:comp} compara as plataformas; a Seção~\ref{sec:dific} reúne dificuldades e limitações; e a Seção~\ref{sec:concl} conclui e explica como reproduzir os resultados.
 
-Os números foram lidos de arquivos do repositório entregue; a fonte aparece entre colchetes, com caminho abreviado. As tabelas de resultados são geradas por \cod{Relatorio/gerar_dados.py}, que registra as fontes no cabeçalho de cada arquivo gerado.
+Os números foram lidos de arquivos do repositório entregue~\cite{repo}; a fonte aparece entre colchetes, com caminho abreviado. As tabelas de resultados são geradas por \cod{Relatorio/gerar_dados.py}, que registra as fontes no cabeçalho de cada arquivo gerado.
 
 \subsection{Requisitos e evidências}
 A Tabela~\ref{tab:matriz} relaciona os requisitos do enunciado às evidências do repositório e às seções deste relatório.
@@ -233,7 +233,7 @@ Os dois bancos \cod{storage[0:15]} de 16 bits não têm reset (decisão D15). O 
 % =================================================================
 \section{Handshake de quatro fases e CDC}\label{sec:cdc}
 
-A arquitetura acima só funciona se o dado em \cod{DATA_LINK} estiver estável quando o Receiver o captura. Esta seção mostra como o protocolo garante isso e onde termina essa garantia.
+A arquitetura acima só funciona se o dado em \cod{DATA_LINK} estiver estável quando o Receiver o captura. Esta seção mostra como o protocolo garante isso e onde termina essa garantia. O handshake de quatro fases e a sincronização de sinais de controle com dois flip-flops são os mecanismos que o enunciado~\cite{enunciado} pede e que o material da disciplina apresenta para a travessia entre domínios~\cite{slide14}.
 
 \subsection{As quatro fases}
 A Figura~\ref{fig:hs} mostra a transferência da primeira palavra na simulação nominal:
@@ -446,7 +446,7 @@ O fluxo ORFS completou todas as etapas nas duas plataformas. Na versão de refer
 \end{resumo}
 
 \subsection{Fluxo e configuração}
-O fluxo ORFS (commit \cod{f5285072}, OpenROAD \cod{26Q4-518-gbc739caf43}, versão da VM da disciplina) foi executado pelo \cod{Makefile.physical}, com as etapas \emph{synth}, \emph{floorplan}, \emph{place}, \emph{cts}, \emph{grt}, \emph{route} e \emph{finish}, todas com código de saída zero \fonte{SinteseFisica/*/evidencias/execucao.json}.
+O fluxo ORFS (commit \cod{f5285072}, OpenROAD \cod{26Q4-518-gbc739caf43}, versão da VM da disciplina~\cite{vm}) foi executado pelo \cod{Makefile.physical}, com as etapas \emph{synth}, \emph{floorplan}, \emph{place}, \emph{cts}, \emph{grt}, \emph{route} e \emph{finish}, todas com código de saída zero \fonte{SinteseFisica/*/evidencias/execucao.json}.
 \begin{itemize}
   \item \textbf{Floorplan.} Os dois \cod{config.mk} diferem só em \cod{PLATFORM}: utilização inicial de 30\,\%, densidade 0,45, margem core–die de 10\,µm e razão de aspecto 1, valores escolhidos sem varredura.
   \item \textbf{Pinos.} Os do domínio A ficam na borda inferior, os do domínio B na direita e RESET na esquerda (\cod{io_constraints.tcl}).
@@ -458,7 +458,7 @@ O fluxo ORFS (commit \cod{f5285072}, OpenROAD \cod{26Q4-518-gbc739caf43}, versã
 Os dois SDCs de plataforma (\cod{SinteseFisica/<plataforma>/handshake_top.sdc}) definem parâmetros e carregam um arquivo comum, \cod{SinteseFisica/comum/restricoes_cdc.tcl}. Esse arquivo localiza na netlist os objetos de cada exceção e interrompe o fluxo se alguma coleção vier vazia ou com tamanho diferente do esperado (16 lançadores de \cod{DATA_LINK}, 256 pinos D do banco do Receiver, 8 FF das quatro cadeias, 4 pinos de reset). A Tabela~\ref{tab:sdc} lista todos os comandos, com número de linha, o que cada um exclui ou limita e o que continua temporizado.
 
 \subsubsection*{Clocks e interface}
-\cod{CLK_A} (20\,ns) e \cod{CLK_B} (30\,ns) são declarados separadamente com \cod{create_clock}, com incerteza de 0,10\,ns (setup) e 0,05\,ns (hold). Os atrasos de entrada e saída são hipóteses acadêmicas (máximo de 4\,ns no domínio A e 6\,ns no B, mínimo de 0,5\,ns; carga de 10\,fF por saída), cada porta referida ao clock do seu domínio. \textbf{Não há \cod{set_clock_groups}} nem exclusão ampla dos caminhos entre os domínios.
+\cod{CLK_A} (20\,ns) e \cod{CLK_B} (30\,ns) são declarados separadamente com \cod{create_clock}, com incerteza de 0,10\,ns (setup) e 0,05\,ns (hold). Os atrasos de entrada e saída são hipóteses acadêmicas (máximo de 4\,ns no domínio A e 6\,ns no B, mínimo de 0,5\,ns; carga de 10\,fF por saída), cada porta referida ao clock do seu domínio. \textbf{Não há \cod{set_clock_groups}} nem exclusão ampla dos caminhos entre os domínios. O material da disciplina~\cite{slide13} apresenta o \cod{set_false_path} amplo entre clocks como forma de tratar clocks assíncronos; seguimos o enunciado~\cite{enunciado}, que pede tratar essa exclusão com cuidado e documentá-la, e por isso as exclusões são pontuais e listadas na Tabela~\ref{tab:sdc}.
 
 \subsubsection*{Caminhos excluídos e por quê}
 Só dois conjuntos de caminhos saem da análise:
@@ -605,9 +605,18 @@ Na raiz do repositório:
   \item \textbf{Este relatório:} tabelas e gráficos com \cod{python3 -I Relatorio/gerar_dados.py}; formas de onda com \cod{python3 Relatorio/figuras/gerar_ondas.py} (matplotlib); PDF com \cod{bash Relatorio/compilar.sh}.
 \end{itemize}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{enunciado} W. L. A. de Oliveira. \emph{ENGG56 — Projeto de um Sistema de Comunicação com Handshake Assíncrono}. Enunciado do trabalho, UFBA, 2026.2.
 \bibitem{guia} W. L. A. de Oliveira. \emph{Guia de Utilização} (máquina virtual, Icarus, Yosys e OpenROAD-flow-scripts). ENGG56, UFBA, 2026.2.
+\bibitem{slide13} Material da disciplina ENGG56. \emph{13 – Timing – Multiple Clock} (slides). UFBA, 2026.2.
+\bibitem{slide14} Material da disciplina ENGG56. \emph{14 – Synch Asynch Design Solutions} (slides). UFBA, 2026.2.
+\bibitem{vm} Máquina virtual ASIC da disciplina ENGG56: projeto-exemplo (contador, Makefiles e SDC) e \texttt{VERSOES.txt} (ORFS commit f528507, Yosys 0.68+, OpenROAD 26Q4-518, Icarus 12.0). UFBA, 2026.2.
+\bibitem{repo} Repositório entregue com este relatório: código SystemVerilog, testbenches, scripts, evidências de simulação, síntese e layout (\texttt{SystemVerilog/}, \texttt{Verificacao/}, \texttt{SinteseLogica/}, \texttt{SinteseFisica/}, \texttt{Documentacao/}).
+\bibitem{yosys} C. Wolf et al. \emph{Yosys Open SYnthesis Suite}. \url{https://github.com/YosysHQ/yosys}.
+\bibitem{orfs} The OpenROAD Project. \emph{OpenROAD} e \emph{OpenROAD-flow-scripts (ORFS)}. \url{https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts}.
+\bibitem{iverilog} S. Williams. \emph{Icarus Verilog}. \url{https://github.com/steveicarus/iverilog}.
+\bibitem{nangate} NanGate Inc. \emph{NanGate FreePDK45 Open Cell Library} (plataforma \texttt{nangate45} do ORFS).
+\bibitem{sky130} SkyWater Technology e Google. \emph{SkyWater Open Source PDK, biblioteca \texttt{sky130\_fd\_sc\_hd}}. \url{https://github.com/google/skywater-pdk}.
 \end{thebibliography}
 
 % =================================================================
