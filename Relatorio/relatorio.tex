@@ -20,7 +20,7 @@
 
 % ---------------------------------------------------------------
 % Autores: preencher aqui (único lugar do documento).
-\newcommand{\autores}{[nomes dos integrantes]}
+\newcommand{\autores}{André Luiz de Oliveira Júnior \quad João Gonçalves Paes Nunes \quad Celso Santos Bomfim Júnior}
 % ---------------------------------------------------------------
 
 \begin{document}
@@ -53,7 +53,7 @@ A Tabela~\ref{tab:matriz} relaciona os requisitos do enunciado às evidências d
 \toprule
 Requisito (enunciado) & Evidência no repositório & Seção \\
 \midrule
-FSMs do Sender e do Receiver; módulo de topo & \cod{SystemVerilog/sender.sv}, \cod{receiver.sv}, \cod{handshake_top.sv}; Figs.~\ref{fig:fsm_s}–\ref{fig:fsm_r} & \ref{sec:arq} \\
+FSMs do Sender e do Receiver; módulo de topo; sinais de entrada e saída & \cod{SystemVerilog/sender.sv}, \cod{receiver.sv}, \cod{handshake_top.sv}; Tab.~\ref{tab:portas}; Figs.~\ref{fig:fsm_s}–\ref{fig:fsm_r} & \ref{sec:arq} \\
 16 palavras em registradores; contadores & bancos \cod{storage[0:15]} (512 FF), quatro contadores de 5 bits & \ref{sec:arq}, \ref{sec:yosys} \\
 Sincronização de REQ/ACK; bundled-data & \cod{cdc_sync.sv} (2 FF), \cod{DATA_LINK} registrado & \ref{sec:cdc} \\
 RESET: polaridade e comportamento & ativo alto; \cod{reset_sync.sv} por domínio; Fig.~\ref{fig:reset} & \ref{sec:arq} \\
@@ -64,7 +64,7 @@ Formas de onda & \cod{Documentacao/Figuras/onda_*.png}; Figs.~\ref{fig:onda_hs}�
 Síntese Yosys: células, recursos, interpretação & \cod{SinteseLogica/}; Tab.~\ref{tab:celulas} & \ref{sec:yosys} \\
 OpenROAD em duas plataformas; SDC com CLK\_A/CLK\_B e exceções & \cod{SinteseFisica/}; Tab.~\ref{tab:sdc} & \ref{sec:fisica} \\
 Layout final; relatórios de área, timing, utilização & GDS/DEF e \cod{6_report.json}; Fig.~\ref{fig:layout}; Tab.~\ref{tab:comp} & \ref{sec:fisica}, \ref{sec:comp} \\
-Limitações da STA em CDC & — & \ref{sec:limsta} \\
+Limitações da STA em CDC & \cod{cdc_bundled_*.rpt}, \cod{cdc_recovery_removal.rpt}; exceções na Tab.~\ref{tab:sdc} & \ref{sec:limsta} \\
 Tabela comparativa entre plataformas & Tab.~\ref{tab:comp} & \ref{sec:comp} \\
 \bottomrule
 \end{tabularx}
@@ -81,7 +81,32 @@ A Figura~\ref{fig:blocos} mostra o módulo de topo \cod{handshake_top}. O Sender
   \caption{Diagrama de blocos de \cod{handshake_top}. Azul (contorno contínuo): domínio CLK\_A; verde (tracejado): domínio CLK\_B; amarelo: sincronizadores de 2 FF; vermelho tracejado: reset. Só REQ e ACK passam por sincronizadores; \cod{DATA_LINK} cruza como bundled-data.}\label{fig:blocos}
 \end{figure}
 
-As portas externas seguem o enunciado: \cod{CLK_A}, \cod{DATA_IN[15:0]}, \cod{IN_VALID} e \cod{IN_READY} no domínio A; \cod{CLK_B}, \cod{OUT_READY}, \cod{DATA_OUT[15:0]}, \cod{OUT_VALID}, \cod{RX_DONE} e \cod{OUT_DONE} no domínio B; \cod{RESET} é comum. Não há parâmetros de módulo: largura (16 bits) e profundidade (16 palavras) são fixas no RTL, e os contadores têm 5 bits para representar o valor terminal 16 sem voltar a zero (decisão D16 de \cod{Documentacao/DECISOES_PROJETO.md}). Os períodos nominais adotados são 20\,ns em CLK\_A e 30\,ns em CLK\_B; eles aparecem só no testbench e no SDC.
+A Tabela~\ref{tab:portas} documenta as portas de \cod{handshake_top} e os sinais internos que ligam os blocos, conforme o RTL. Não há parâmetros de módulo: largura (16 bits) e profundidade (16 palavras) são fixas no RTL, e os contadores têm 5 bits para representar o valor terminal 16 sem voltar a zero (decisão D16 de \cod{Documentacao/DECISOES_PROJETO.md}). Os períodos nominais adotados são 20\,ns em CLK\_A e 30\,ns em CLK\_B; eles aparecem só no testbench e no SDC.
+
+\begin{table}[!htb]\centering\footnotesize
+\caption{Portas do topo e sinais internos principais, lidos de \cod{handshake_top.sv}, \cod{sender.sv} e \cod{receiver.sv}. Reg.: saída de flip-flop; comb.: combinacional; $\uparrow$: borda de subida.}\label{tab:portas}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}l l r l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Sinal & Dir. & Bits & Dom. & Ativo & Descrição \\
+\midrule
+\cod{CLK_A} / \cod{CLK_B} & ent. & 1 & A / B & $\uparrow$ & Clocks independentes (20 e 30\,ns no SDC). \\
+\cod{RESET} & ent. & 1 & assínc. & alto & Ativação assíncrona; liberação sincronizada por domínio. \\
+\cod{DATA_IN} & ent. & 16 & A & — & Gravada com \cod{IN_VALID} e \cod{IN_READY} altos. \\
+\cod{IN_VALID} & ent. & 1 & A & alto & \cod{DATA_IN} válido. \\
+\cod{IN_READY} & saída & 1 & A & alto & Comb.: \cod{S_CAPTURE}, \cod{capture_count} $<16$, fora de reset. \\
+\cod{OUT_READY} & ent. & 1 & B & alto & Consumidor aceita \cod{DATA_OUT}. \\
+\cod{DATA_OUT} & saída & 16 & B & — & Reg.: palavra de saída; só muda após aceitação. \\
+\cod{OUT_VALID} & saída & 1 & B & alto & Reg.: \cod{DATA_OUT} válido. \\
+\cod{RX_DONE} / \cod{OUT_DONE} & saída & 1 & B & alto & Reg.: 16 palavras recebidas / entregues; até o reset. \\
+\midrule
+\cod{req} / \cod{ack} & cruza & 1 & A / B & alto & Reg. \cod{u_sender.REQ} (A$\to$B) / \cod{u_receiver.ACK} (B$\to$A). \\
+\cod{data_link} & cruza & 16 & A & — & Reg. \cod{u_sender.DATA_LINK} (A$\to$B), carregado em \cod{S_LOAD}; sem sincronizador. \\
+\cod{req_sync_b} / \cod{ack_sync_a} & interno & 1 & B / A & alto & \cod{sync_ff2} de \cod{u_req_sync} / \cod{u_ack_sync}; entradas das FSMs. \\
+\cod{reset_sender} / \cod{_receiver} & interno & 1 & A / B & alto & \cod{reset_ff2} de \cod{u_reset_a} / \cod{u_reset_b}: reset local. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Máquinas de estados}
 As duas FSMs têm seis estados cada, com lógica de próximo estado em \cod{always_comb} e registradores em \cod{always_ff} com reset assíncrono (Figuras~\ref{fig:fsm_s} e~\ref{fig:fsm_r}).
@@ -92,7 +117,7 @@ As duas FSMs têm seis estados cada, com lógica de próximo estado em \cod{alwa
 
 \begin{figure}[!htb]\centering
   \scalebox{0.66}{\input{figuras/fsm_sender}}
-  \caption{FSM do Sender (domínio A), com condições do \cod{always_comb} e ações do \cod{always_ff} de \cod{sender.sv}. Transição tracejada: defensiva, presente no RTL mas inalcançável no fluxo normal (\cod{S_LOAD}$\to$\cod{S_DONE} com \cod{transfer_count} $\ge 16$).}\label{fig:fsm_s}
+  \caption{FSM do Sender (domínio A), com condições do \cod{always_comb} e ações do \cod{always_ff} de \cod{sender.sv}. Transições tracejadas: defensivas, presentes no RTL (\cod{sender.sv}, linhas 46–47 e 61–62) mas inalcançáveis no fluxo normal (\cod{S_LOAD}$\to$\cod{S_DONE} com \cod{transfer_count} $\ge 16$; \cod{S_WAIT_ACK_LOW}$\to$\cod{S_DONE} com \cod{transfer_count} $>15$).}\label{fig:fsm_s}
 \end{figure}
 
 \begin{figure}[!htb]\centering
@@ -165,21 +190,21 @@ Todas as suítes passaram (Tabela~\ref{tab:verif}). Na metaestabilidade emulada 
 \end{table}
 
 \subsection{Formas de onda}
-As figuras são geradas por \cod{Scripts/gerar_figuras_ondas.py} a partir dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns). As Figuras~\ref{fig:onda_hs}, \ref{fig:onda_bp} e~\ref{fig:onda_reset} mostram o handshake com os dois estágios de cada sincronizador, a espera com \cod{OUT_READY} baixo e a liberação desigual do reset; o Apêndice~\ref{ap:ondas} traz a transação completa e o reset durante o handshake. As demais (lacunas em \cod{IN_VALID}, reset na saída, clocks extremos) estão em \cod{Documentacao/Figuras/}.
+As figuras são desenhadas a partir dos VCDs de \cod{Simulacao/etapa2_reg_02/} (seed 1, 20/30\,ns) por \cod{Relatorio/figuras/gerar_ondas.py}, que reusa o leitor e as janelas de \cod{Scripts/gerar_figuras_ondas.py} com menos sinais por painel; as versões completas estão em \cod{Documentacao/Figuras/}. As Figuras~\ref{fig:onda_hs}, \ref{fig:onda_bp} e~\ref{fig:onda_reset} mostram o handshake com os dois estágios de cada sincronizador, a espera com \cod{OUT_READY} baixo e a liberação desigual do reset; o Apêndice~\ref{ap:ondas} traz a transação completa e o reset durante o handshake. As demais (lacunas em \cod{IN_VALID}, reset na saída, clocks extremos) estão em \cod{Documentacao/Figuras/}.
 
 \begin{figure}[!htb]\centering
-  \includegraphics[width=0.74\linewidth]{../Documentacao/Figuras/onda_03_handshake_quatro_fases.png}
+  \includegraphics[width=\linewidth]{figuras/ondas/onda_handshake.png}
   \caption{Handshake da palavra 3 (\cod{003_nominal_complete}): \cod{data_link} muda em LOAD, antes de REQ, e fica estável nas quatro fases; REQ passa por \cod{ff1}$\to$\cod{ff2} em CLK\_B antes da captura (\cod{receiver.state} = CAPTURE); ACK passa por \cod{ff1}$\to$\cod{ff2} em CLK\_A antes de REQ cair.}\label{fig:onda_hs}
 \end{figure}
 
 \begin{figure}[!htb]\centering
-  \includegraphics[width=0.7\linewidth]{../Documentacao/Figuras/onda_07_out_ready_inativo.png}
-  \caption{Espera na saída (\cod{006_backpressure_stability}): com \cod{OUT_READY} baixo por 3.015\,ns, \cod{OUT_VALID} e \cod{DATA_OUT} (035A) não mudam; quando \cod{OUT_READY} sobe, uma palavra é entregue por borda de CLK\_B.}\label{fig:onda_bp}
+  \includegraphics[width=\linewidth]{figuras/ondas/onda_backpressure.png}
+  \caption{Espera na saída (\cod{006_backpressure_stability}). Acima, a espera inteira: com \cod{OUT_READY} baixo por 3.015\,ns, \cod{OUT_VALID} e \cod{DATA_OUT} (035A) não mudam e \cod{output_count} fica em 0. Abaixo, zoom na aceitação: com \cod{OUT_READY} alto, uma palavra é entregue por borda de CLK\_B.}\label{fig:onda_bp}
 \end{figure}
 
 \begin{figure}[!htb]\centering
-  \includegraphics[width=0.8\linewidth]{../Documentacao/Figuras/onda_08_reset_inicial.png}
-  \caption{Reset inicial (\cod{001_reset_initial}): RESET sobe em 1\,ps e os resets locais sobem sem clock (zoom à direita); o testbench para CLK\_B de propósito, e o domínio A libera o reset antes do B. \cod{IN_READY} só sobe após \cod{reset_sender} cair.}\label{fig:onda_reset}
+  \includegraphics[width=\linewidth]{figuras/ondas/onda_reset_inicial.png}
+  \caption{Reset inicial (\cod{001_reset_initial}): RESET sobe em 1\,ps e os resets locais sobem sem clock (zoom à direita, em ps); na faixa amarela o testbench para CLK\_B de propósito, e o domínio A libera o reset (\cod{reset_a.ff1}$\to$\cod{reset_sender}) antes do B. \cod{IN_READY} só sobe após \cod{reset_sender} cair.}\label{fig:onda_reset}
 \end{figure}
 
 \subsection{Lacunas da verificação}
@@ -206,9 +231,18 @@ A síntese foi feita pelo Yosys 0.68+post (sha1 \cod{a5af9d690}) com o script de
 
 \textbf{Contadores.} Os quatro contadores de 5 bits viraram 20 FF com reset assíncrono; os incrementos foram mapeados em 13 meio-somadores (\cod{HA_X1}/\cod{ha_1}) e as comparações (\cod{== 15}, \cod{< 16}) em pequenas redes NAND/NOR/AOI, menos de 1\,\% da área. Os bits de \cod{transfer_count} selecionam diretamente as árvores de leitura do Sender (\cod{transfer_count[1]} chega a 128 pinos de seleção, por buffers inseridos pelo ABC).
 
-\textbf{FSMs.} Na netlist, cada \cod{state} tem os bits \cod{state[0,1,2,3,5]}; o bit 0 (estado de reset) é o FF com set assíncrono (\cod{DFFS_X1}/\cod{dfstp_2}) e os outros quatro têm reset. \cod{IN_READY} é combinacional e não gera FF.
+\textbf{Inspeção da netlist.} A Tabela~\ref{tab:netlist} classifica os 587 FF da netlist mapeada pelo nome da instância (que preserva o registrador do RTL) e mostra a célula escolhida em cada plataforma; o Apêndice~\ref{ap:netlist} traz um trecho literal da netlist com a cadeia de REQ e o FF de reset que a alimenta.
 
-\textbf{Sincronizadores.} As quatro cadeias de dois FF mantêm os nomes do RTL. Em REQ e ACK, \cod{sync_ff1} recebe o sinal do outro domínio direto no pino D, e \cod{sync_ff2} recebe só \cod{sync_ff1}. Os FF de \cod{reset_sync} são \cod{DFFS_X1}/\cod{dfstp_2}, com set ligado a \cod{RESET}. O atributo \cod{ASYNC_REG} não altera o mapeamento no Yosys; a cadeia se mantém porque nenhuma otimização a funde.
+\textbf{FSMs.} Cada \cod{state} tem os bits \cod{state[0,1,2,3,5]}; o bit 0 (estado de reset) é o FF com set assíncrono (\cod{DFFS_X1}/\cod{dfstp_2}) e os outros quatro têm reset. \cod{IN_READY} é combinacional e não gera FF.
+
+\textbf{Sincronizadores.} As quatro cadeias de dois FF mantêm os nomes do RTL. Em REQ e ACK, \cod{sync_ff1} recebe o sinal do outro domínio direto no pino D, e \cod{sync_ff2} recebe só \cod{sync_ff1}; o reset (\cod{RN}) vem do \cod{QN} de \cod{reset_ff2} do domínio de destino. Os FF de \cod{reset_sync} são \cod{DFFS_X1}/\cod{dfstp_2}, com set ligado a \cod{RESET} por um inversor. O atributo \cod{ASYNC_REG} não altera o mapeamento no Yosys; a cadeia se mantém porque nenhuma otimização a funde. O \emph{script} \cod{gerar_dados.py} confere essas ligações na netlist ao gerar a tabela.
+
+
+
+\begin{table}[!htb]\centering\footnotesize
+  \caption{Tipo de célula por grupo de registradores na netlist mapeada (\cod{1_2_yosys.v} de cada plataforma), agrupado pelo nome da instância.}\label{tab:netlist}
+  \input{tabelas/tab_netlist}
+\end{table}
 
 O ABC não recebe o período de clock nesta versão do ORFS (o comando \cod{abc} não tem \cod{-D}); a temporização só é avaliada na STA (Seção~\ref{sec:fisica}). Os esquemáticos \cod{view_rtl}/\cod{view_mapped} do Guia~\cite{guia} não foram gerados; a comparação genérica $\times$ mapeada é numérica.
 
@@ -227,7 +261,7 @@ Os dois SDCs de plataforma (\cod{SinteseFisica/<plataforma>/handshake_top.sdc}) 
 \end{enumerate}
 O arquivo entregue tem também \cod{set_input_delay -clock CLK_A 0.0} em RESET (linha 192), apenas para que o \cod{check_setup} não acuse a porta sem atraso de entrada; como todos os caminhos de RESET estão no \emph{false path} acima, a linha não tem efeito de temporização.
 
-\textbf{Barramento bundled-data.} \cod{DATA_LINK} não é excluído. Os 16 FF lançadores até os 256 pinos D do banco do Receiver recebem \cod{set_max_delay 10.0} e \cod{set_min_delay 0.0}, ambos com \cod{-ignore_clock_latency}. O limite máximo inclui CK$\to$Q e roteamento e substitui uma verificação de fase que não existe entre clocks independentes; 10\,ns é bem menor que o intervalo nominal de 110\,ns da Seção~\ref{sec:cdc} e que $T_A$ (o SDC rejeita valores $\ge T_A + 3T_B$). O \cod{set_min_delay} 0 evita exigir hold contra uma fase periódica fictícia; a retenção depois da captura vem do protocolo.
+\textbf{Barramento bundled-data.} \cod{DATA_LINK} não é excluído. Os 16 FF lançadores até os 256 pinos D do banco do Receiver recebem \cod{set_max_delay 10.0} e \cod{set_min_delay 0.0}, ambos com \cod{-ignore_clock_latency}. O limite máximo inclui CK$\to$Q e roteamento e substitui uma verificação de fase que não existe entre clocks independentes; 10\,ns é menor que o intervalo nominal de 110\,ns da Seção~\ref{sec:cdc}. A guarda do SDC (linhas 158–160) só rejeita valores $\le 0$ ou $\ge T_A + 3T_B$; que o valor adotado também seja menor que $T_A$ (20\,ns) é escolha de projeto, não imposta pelo arquivo. O \cod{set_min_delay} 0 evita exigir hold contra uma fase periódica fictícia; a retenção depois da captura vem do protocolo.
 
 \textbf{Alternativa não adotada.} Os fios REQ$\to$\cod{sync_ff1} e ACK$\to$\cod{sync_ff1} ficam sem limite de atraso. A alternativa seria trocar os dois \emph{false paths} por \cod{set_max_delay} de um período do clock de destino. Ela não foi adotada; o risco foi aceito porque atrasar REQ só aumenta a margem do bundled-data e o protocolo de quatro fases espera níveis, mas o atraso absoluto desses dois fios não é verificado.
 
@@ -235,22 +269,22 @@ O arquivo entregue tem também \cod{set_input_delay -clock CLK_A 0.0} em RESET (
 O fluxo ORFS (commit \cod{f5285072}, OpenROAD \cod{26Q4-518-gbc739caf43}, versão da VM da disciplina) foi executado pelo \cod{Makefile.physical}, com as etapas \emph{synth}, \emph{floorplan}, \emph{place}, \emph{cts}, \emph{grt}, \emph{route} e \emph{finish}, todas com código de saída zero \fonte{SinteseFisica/*/evidencias/execucao.json}. Os dois \cod{config.mk} diferem só em \cod{PLATFORM}: utilização inicial de 30\,\%, densidade 0,45, margem core–die de 10\,µm e razão de aspecto 1, valores escolhidos sem varredura. Os pinos do domínio A ficam na borda inferior, os do domínio B na direita e RESET na esquerda (\cod{io_constraints.tcl}). A CTS construiu árvores separadas para CLK\_A e CLK\_B (292 e 295 \emph{sinks} na Nangate45, \cod{4_1_cts.log}). Um \emph{hook} (\cod{post_final.tcl}) exporta, após a extração de parasitas, relatórios por clock, do barramento, das cadeias e de recovery/removal.
 
 \subsection{Resultados}
-A Tabela~\ref{tab:comp} (Seção~\ref{sec:comp}) reúne os números das duas plataformas. Setup fecha com folga nas duas (pior folga global +9,76 e +9,10\,ns, no grupo do barramento), TNS de setup e hold é zero, e não há DRC do roteador detalhado, antena nem violação de slew/cap/fanout \fonte{6_report.json, 5_2_route.json}. O caminho máximo do barramento, incluindo CK$\to$Q, chega em 0,205\,ns (Nangate45) e 0,645\,ns (Sky130HD), contra o limite de 10\,ns \fonte{cdc_bundled_max.rpt}.
+A Tabela~\ref{tab:comp} (Seção~\ref{sec:comp}) reúne os números das duas plataformas. Setup fecha com folga nas duas (pior folga global +9,76 e +9,10\,ns, no grupo do barramento), TNS de setup e hold é zero, e não há DRC do roteador detalhado, antena nem violação de slew/cap/fanout \fonte{6_report.json, 5_2_route.json}. O zero de avisos do \cod{6_report.json} vale só para a etapa \emph{finish}: somando os logs de todas as etapas há 579 avisos na Nangate45 (572 RSZ-0104, redes de saída sem carga) e 33 na Sky130HD (20 DRT-0349, 8 RSZ-0104), nenhum erro; a nota c da Tabela~\ref{tab:comp} lista e interpreta cada código. O caminho máximo do barramento, incluindo CK$\to$Q, chega em 0,205\,ns (Nangate45) e 0,645\,ns (Sky130HD), contra o limite de 10\,ns \fonte{cdc_bundled_max.rpt}.
 
 \textbf{Hold e removal.} Na Nangate45, o pior “hold” do \cod{6_report.json} (+2,1\,ps) não é hold de dado: é o \emph{removal} de \cod{u_reset_a.reset_ff2} até o pino RN de \cod{u_sender.DATA_LINK[14]}, obtido com seis buffers de hold inseridos pelo reparo, só no corner típico. O pior hold de dado é +30\,ps em cada clock. Na Sky130HD o pior removal é +342\,ps e o pior hold de dado, +291\,ps \fonte{cdc_recovery_removal.rpt, timing_CLK_*_min.rpt}.
 
 \textbf{Sensibilidade à versão da ferramenta.} Reexecutado com OpenROAD \cod{26Q4-2853} (imagem \cod{openroad/orfs:latest}) e o SDC entregue, o removal da Nangate45 não fecha: $-3{,}1$\,ps, TNS de $-9{,}3$\,ps e 7 violações, todas a partir de \cod{u_reset_b.reset_ff2} até pinos RN (por exemplo, \cod{u_receiver.output_count[4]}), com buffers de hold diferentes dos da evidência. A Sky130HD fecha nessa versão (hold WS +0,18\,ns) \fonte{SinteseFisica/nangate45/README.md}. A margem de removal da Nangate45 depende da heurística de reparo de hold de cada versão e não tem folga para variação de processo; margem explícita de hold e análise multi-corner seriam o tratamento adequado.
 
-\textbf{Proveniência.} As evidências físicas commitadas foram geradas com OpenROAD \cod{26Q4-518} e com a versão de \cod{restricoes_cdc.tcl} anterior à linha \cod{set_input_delay} em RESET (sha256 \cod{650bc789…}; o arquivo entregue tem \cod{6c0f523b…}). Uma reprodução controlada deu slacks idênticos com e sem essa linha \fonte{SinteseFisica/README.md}.
+\textbf{Proveniência.} As evidências físicas commitadas foram geradas com OpenROAD \cod{26Q4-518} e com a versão de \cod{restricoes_cdc.tcl} anterior à linha \cod{set_input_delay} em RESET (sha256 \cod{650bc789…}; o arquivo entregue tem \cod{6c0f523b…}). Os READMEs de \cod{SinteseFisica/} registram uma reprodução controlada (OpenROAD 2853, mesmos \cod{6_final.odb}/\cod{.spef}, com e sem a linha) com slacks idênticos, mas o log dessa reprodução não está no repositório entregue: a equivalência é afirmada, não verificável aqui, e as evidências não foram regeneradas com o SDC entregue.
 
-\textbf{Potência.} É estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW na Nangate45 e 2,558\,mW na Sky130HD no fluxo. Na Sky130HD o valor não se reproduz (2,26\,mW numa reprodução independente, com aviso STA-2402 de não convergência da atividade; 2,2275\,mW com 26Q4-2853) e é tratado como a faixa indicativa 2,23 a 2,56\,mW.
+\textbf{Potência.} É estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW na Nangate45 e 2,558\,mW na Sky130HD no fluxo. Na Sky130HD o valor não se reproduz (2,26\,mW numa reprodução independente, com aviso STA-2402 de não convergência da atividade; 2,2275\,mW com 26Q4-2853) e é tratado como a faixa indicativa 2,23 a 2,56\,mW. Essas leituras e a reexecução com 26Q4-2853 estão descritas nos READMEs, sem logs no repositório.
 
 \subsection{Layout final}
 A Figura~\ref{fig:layout} mostra o layout final de cada plataforma, exportado pelo OpenROAD; os fillers (3.648 e 6.891) preenchem o core fora das células. GDS, DEF, ODB, netlist final, SDC exportado e SPEF estão em \cod{SinteseFisica/<plataforma>/evidencias/artefatos/results/}.
 
 \begin{figure}[!htb]\centering
-  \includegraphics[width=0.4\linewidth]{figuras/layout_nangate45_all.png}\hspace{0.05\linewidth}
-  \includegraphics[width=0.4\linewidth]{figuras/layout_sky130hd_all.png}
+  \includegraphics[width=0.34\linewidth]{figuras/layout_nangate45_all.png}\hspace{0.05\linewidth}
+  \includegraphics[width=0.34\linewidth]{figuras/layout_sky130hd_all.png}
   \caption{Layout final (vista completa gerada pelo ORFS). Esquerda: Nangate45, die de 149,74$\times$149,74\,µm. Direita: Sky130HD, 295,42$\times$295,42\,µm. As imagens não estão na mesma escala.}\label{fig:layout}
 \end{figure}
 
@@ -285,8 +319,7 @@ As duas execuções usam o mesmo RTL, o mesmo SDC comum, os mesmos períodos e a
 \textbf{Dificuldades encontradas.}
 \begin{itemize}
   \item \textbf{Exceções do SDC.} A primeira versão usava pinos Q como origem do \cod{set_max_delay} do barramento e gerava avisos de \emph{startpoint} (STA-1554); a final parte das células lançadoras. Variáveis do SDC em escopo local eram trocadas por padrões ao carregar pelo \emph{hook}; passaram ao namespace global. A carga de saída supunha pF na Nangate45, cuja unidade é fF \fonte{SinteseFisica/nangate45/README.md}.
-  \item \textbf{Leitura das métricas.} O \cod{6_report.json} tem chaves duplicadas, e os JSON de caminhos do OpenSTA usam segundos; o coletor registra as duplicações, converte para ns e confere contra os \cod{.rpt}. O “hold WS” da Nangate45 só foi interpretado (como removal) ao abrir o caminho no relatório.
-  \item \textbf{583 $\times$ 587 FF.} A diferença entre a checagem preliminar e a síntese final exigiu repetir a síntese genérica com e sem o passo \cod{fsm}.
+  \item \textbf{Leitura das métricas.} O \cod{6_report.json} tem chaves duplicadas e os JSON do OpenSTA usam segundos; o “hold WS” da Nangate45 só foi entendido como removal ao abrir o caminho. A diferença 583 $\times$ 587 FF exigiu repetir a síntese genérica com e sem \cod{fsm}.
   \item \textbf{Reprodutibilidade.} Fora da VM, o fluxo foi reexecutado em Docker com OpenROAD mais novo; o removal da Nangate45 mudou de sinal e a potência da Sky130HD caiu de 2,558 para 2,2275\,mW (Seção~\ref{sec:fisica}).
 \end{itemize}
 
@@ -297,14 +330,13 @@ As duas execuções usam o mesmo RTL, o mesmo SDC comum, os mesmos períodos e a
 % =================================================================
 \section{Conclusão e reprodução}\label{sec:concl}
 
-O circuito implementa a especificação com duas FSMs, bancos de registradores, contadores de 5 bits, sincronizadores de dois FF só em REQ/ACK, barramento bundled-data e reset com \emph{assertion} assíncrona e liberação síncrona por domínio. Em simulação RTL passaram as 63 execuções de integração, as 57 unitárias do Sender e do Receiver, as 120 de estresse de clock e as 432 de metaestabilidade emulada, e os 19 mutantes foram detectados (com a lacuna M6a/M6b). A síntese lógica produziu 587 FF, e a diferença para 583 vem da recodificação das FSMs. O fluxo físico terminou nas duas plataformas sem violações na versão de referência da ferramenta; o SDC exclui só os pinos D dos primeiros FF de REQ/ACK e os pinos de set dos sincronizadores de reset, e limita o barramento a 10\,ns. Isso não prova ausência de metaestabilidade nem correção física: a metaestabilidade é tratada pela arquitetura e pela simulação, com os limites da Seção~\ref{sec:limsta}, e o removal da Nangate45 não tem margem.
+O circuito implementa a especificação com duas FSMs, bancos de registradores, sincronizadores de dois FF só em REQ/ACK, barramento bundled-data e reset por domínio. Em simulação RTL passaram as 63 execuções de integração, as 57 unitárias do Sender e do Receiver, as 120 de estresse de clock e as 432 de metaestabilidade emulada, e os 19 mutantes foram detectados (com a lacuna M6a/M6b). A síntese lógica produziu 587 FF, e a diferença para 583 vem da recodificação das FSMs. O fluxo físico terminou nas duas plataformas sem violações na versão de referência da ferramenta; o SDC exclui só os pinos D dos primeiros FF de REQ/ACK e os pinos de set dos sincronizadores de reset, e limita o barramento a 10\,ns. Isso não prova ausência de metaestabilidade nem correção física: a metaestabilidade é tratada pela arquitetura e pela simulação, com os limites da Seção~\ref{sec:limsta}, e o removal da Nangate45 não tem margem.
 
 {\raggedright \textbf{Reprodução} (na raiz do repositório):
 \begin{itemize}
-  \item Verificação completa: \cod{make -f Makefile.simulation all} (sem \cod{RUN_ID}; executa unitários, \cod{cdc-unit}, integração, estresse, defeitos e metaestabilidade, e para no primeiro erro). Regressão de integração: \cod{make -f Makefile.simulation regression RUN_ID=<novo>}.
-  \item Síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh} (Docker \cod{openroad/orfs}).
-  \item Síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem com \cod{PLATAFORMA=sky130hd}), depois \cod{make -f Makefile.physical reports} com o mesmo \cod{RUN_ID}.
-  \item Tabelas e gráficos deste relatório: \cod{python3 -I Relatorio/gerar_dados.py}; PDF: \cod{bash Relatorio/compilar.sh}.
+  \item Verificação completa: \cod{make -f Makefile.simulation all} (sem \cod{RUN_ID}; todas as suítes, para no primeiro erro). Regressão de integração: \cod{make -f Makefile.simulation regression RUN_ID=<novo>}.
+  \item Síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh} (Docker \cod{openroad/orfs}). Síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem com \cod{PLATAFORMA=sky130hd}), depois \cod{make -f Makefile.physical reports} com o mesmo \cod{RUN_ID}.
+  \item Tabelas e gráficos deste relatório: \cod{python3 -I Relatorio/gerar_dados.py}; formas de onda: \cod{python3 Relatorio/figuras/gerar_ondas.py} (matplotlib); PDF: \cod{bash Relatorio/compilar.sh}.
 \end{itemize}\par}
 
 \begin{thebibliography}{9}\small
@@ -318,22 +350,30 @@ O circuito implementa a especificação com duas FSMs, bancos de registradores, 
 \section{Exceções e restrições do SDC}\label{ap:sdc}
 A Tabela~\ref{tab:sdc} lista todos os comandos de \cod{SinteseFisica/comum/restricoes_cdc.tcl}, com o número de linha, o que cada um exclui ou limita e o que continua temporizado.
 
-\begin{table}[H]\centering\small
+\begin{table}[H]\centering\footnotesize
   \caption{Comandos de restrição do SDC comum e seu efeito na análise.}\label{tab:sdc}
   \input{tabelas/tab_sdc}
 \end{table}
 
+\section{Trecho da netlist mapeada}\label{ap:netlist}
+Copiado de \cod{SinteseLogica/orfs_nangate45/1_2_yosys.v} (linhas 12907–12953; só a formatação foi compactada, sem os atributos \cod{src}). O \cod{QN} de \cod{u_reset_b.reset_ff2} (rede \cod{_0008_}) é o reset ativo em nível baixo (\cod{RN}) dos dois FF da cadeia; \cod{_0052_} é \cod{RESET} invertido.
+{\scriptsize\begin{verbatim}
+DFFR_X1 \u_req_sync.sync_ff1$_DFF_PP0_ (.CK(CLK_B), .D(req), .Q(\u_req_sync.sync_ff1 ),
+        .QN(_1398_), .RN(_0008_));
+DFFR_X1 \u_req_sync.sync_ff2$_DFF_PP0_ (.CK(CLK_B), .D(\u_req_sync.sync_ff1 ),
+        .Q(\u_req_sync.sync_ff2 ), .QN(_0010_), .RN(_0008_));
+DFFS_X1 \u_reset_b.reset_ff2$_DFF_PP1_ (.CK(CLK_B), .D(\u_reset_b.reset_ff1 ),
+        .Q(\u_reset_b.reset_ff2 ), .QN(_0008_), .SN(_0052_));
+\end{verbatim}}
+
 \section{Formas de onda adicionais}\label{ap:ondas}
 \begin{figure}[H]\centering
-\captionsetup{justification=raggedright,singlelinecheck=false,margin=0pt}
-\begin{minipage}[t]{0.4\linewidth}\vspace{0pt}\centering
-  \includegraphics[width=\linewidth]{../Documentacao/Figuras/onda_01_nominal_visao_geral.png}
+  \includegraphics[width=\linewidth]{figuras/ondas/onda_visao_geral.png}
   \caption{Transação completa (\cod{003_nominal_complete}): captura das 16 palavras em CLK\_A (\cod{capture_count} 0$\to$16, \cod{IN_READY} cai), 16 handshakes REQ/ACK, \cod{RX_DONE} após a 16.ª recepção, leitura externa e \cod{OUT_DONE}.}\label{fig:onda_geral}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\centering
-  \includegraphics[width=\linewidth]{../Documentacao/Figuras/onda_09_reset_durante_handshake.png}
-  \caption{Reset durante o handshake (\cod{011_reset_during_handshake}), aplicado 123\,ps depois de cada uma das quatro transições (REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$). Em todos os casos REQ, ACK, os sincronizadores, os contadores e os estados voltam ao repouso no instante do RESET (zoom à direita, em ps), e os domínios liberam separadamente.}\label{fig:onda_hsreset}
-\end{minipage}
+\end{figure}
+\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{figuras/ondas/onda_reset_handshake.png}
+  \caption{Reset durante o handshake (\cod{011_reset_during_handshake}), aplicado 123\,ps depois de cada uma das quatro transições (REQ$\uparrow$, ACK$\uparrow$, REQ$\downarrow$, ACK$\downarrow$); zoom de $\pm$400\,ps em torno do RESET. Em todos os casos REQ, ACK, os sincronizadores e os estados voltam ao repouso no instante do RESET, sem esperar borda de clock. A liberação, separada por domínio, aparece na Figura~\ref{fig:onda_reset} e na versão completa em \cod{Documentacao/Figuras/onda_09_reset_durante_handshake.png}.}\label{fig:onda_hsreset}
 \end{figure}
 
 \end{document}

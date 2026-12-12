@@ -24,8 +24,9 @@
   \draw[trans] (load) -- node[cond, above] {transfer\_count\\$<$ 16} (areq);
   \draw[trans] (areq) -- node[cond, right] {incondicional} (wh);
   \draw[trans] (wh) -- node[cond, above] {ACK\_SYNC = 1} (wl);
-  \draw[trans] (wl) -- node[cond, above] {$\neg$ACK\_SYNC\\$\wedge$ transfer\_count\\= 15} (done);
+  \draw[trans] ([yshift=1.5mm]wl.west) -- node[cond, above] {$\neg$ACK\_SYNC\\$\wedge$ transfer\_count\\= 15} ([yshift=1.5mm]done.east);
   \draw[trans] (wl) -- node[cond, right] {$\neg$ACK\_SYNC $\wedge$\\transfer\_count $<$ 15} (load);
+  \draw[transdef] ([yshift=-4.5mm]wl.west) -- node[cond, below] {$\neg$ACK\_SYNC $\wedge$\\transfer\_count $>$ 15} ([yshift=-4.5mm]done.east);
   \draw[transdef] (load.south west) -- node[cond, pos=0.35, left] {transfer\_count\\$\geq$ 16\\(defensiva)} (done.north east);
 
   % laços

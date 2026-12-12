@@ -240,9 +240,13 @@ def tabela_comparativa():
     lin("Violações de slew / cap / fanout",
         f"{g(n,'finish__timing__drv__max_slew')} / {g(n,'finish__timing__drv__max_cap')} / {g(n,'finish__timing__drv__max_fanout')}",
         f"{g(s,'finish__timing__drv__max_slew')} / {g(s,'finish__timing__drv__max_cap')} / {g(s,'finish__timing__drv__max_fanout')}")
-    lin("Avisos / erros do fluxo",
+    lin("Avisos / erros na métrica da etapa \\emph{finish}",
         f"{g(n,'finish__flow__warnings__count')} / {g(n,'finish__flow__errors__count')}",
         f"{g(s,'finish__flow__warnings__count')} / {g(s,'finish__flow__errors__count')}")
+    AV = {p: avisos_logs(p) for p in PLATS}
+    fontes += [AV[p][3] for p in PLATS]
+    lin("Avisos / erros em todos os logs do fluxo", f"{AV[n][0]} / {AV[n][1]}", f"{AV[s][0]} / {AV[s][1]}",
+        nota="\\textsuperscript{c}")
     L.append("  \\bottomrule")
     L.append("\\end{tabularx}")
     L.append("\\par\\smallskip")
@@ -256,9 +260,86 @@ def tabela_comparativa():
     L.append("\\textsuperscript{b}~Estimativa do OpenSTA com atividade padrão, sem VCD/SAIF; indicativa. Na Sky130HD o valor do fluxo "
              "(2,558\\,mW) não é reproduzível: 2,26\\,mW na reprodução independente (aviso STA-2402) e 2,2275\\,mW "
              "na reexecução completa com 26Q4-2853, daí a faixa 2,23 a 2,56\\,mW. A razão S/N varia de 6,1 a 7,0.\\par")
+    desc = lambda p: ", ".join(f"{q} {c}" for c, q in AV[p][2])
+    L.append("\\textsuperscript{c}~Contagem de linhas \\texttt{[WARNING ...]} e \\texttt{[ERROR ...]} nos logs commitados de todas as etapas "
+             "(a métrica do \\emph{finish} conta só a última). Nangate45: " + desc(n) + "; Sky130HD: " + desc(s) + ". "
+             "RSZ-0104: redes de um só pino, isto é, saídas sem carga (QN de FF e S de meio-somador na Nangate45; SUM de \\texttt{ha\\_1} na Sky130HD, conferido em \\texttt{6\\_final.v}); FLW-0010: atualização de SDC pulada por haver dois clocks; "
+             "GRT-0246: plataforma sem célula de diodo (0 antenas violadas); DRT-0349: regra LEF58 de via4 não suportada pelo roteador; "
+             "IFP-0028: origem do core ajustada à grade; EST-0027: floorplan sem parasitas; PDN-1051: grades de macro sem macros. "
+             "Interpretação detalhada em \\texttt{SinteseFisica/nangate45/README.md}.\\par")
     L.append("}")
     L.append("\\endgroup")
     escrever(TAB / "tab_comparativa.tex", sorted(set(fontes)), "\n".join(L) + "\n")
+
+
+def avisos_logs(plat):
+    """(avisos, erros, [(código, qtde)], fonte) contados nos logs commitados de todas as etapas."""
+    d = caminhos(plat)["json"].parent
+    cod = {}
+    erros = 0
+    for f in sorted(d.glob("*.log")):
+        for ln in ler(f).splitlines():
+            m = re.search(r"\[WARNING ([A-Z]+-[0-9]+)\]", ln)
+            if m:
+                cod[m.group(1)] = cod.get(m.group(1), 0) + 1
+            erros += "[ERROR" in ln
+    itens = sorted(cod.items(), key=lambda kv: (-kv[1], kv[0]))
+    return sum(cod.values()), erros, itens, rel(d) + "/*.log"
+
+
+# ------------------------------------------------ netlist: tipo de célula por registrador
+GRUPOS_NETLIST = [  # (rótulo, regex do nome da instância sem o sufixo $_DFF_)
+    ("Bancos \\cod{u_sender.storage}, \\cod{u_receiver.storage}", r"u_(sender|receiver)\.storage"),
+    ("\\cod{u_sender.DATA_LINK}, \\cod{u_receiver.DATA_OUT}", r"u_sender\.DATA_LINK|u_receiver\.DATA_OUT"),
+    ("Contadores (\\cod{capture}, \\cod{transfer}, \\cod{receive}, \\cod{output_count})", r"u_\w+\.\w+_count"),
+    ("\\cod{state[0]} das duas FSMs (estado inicial)", r"u_(sender|receiver)\.state\[0\]"),
+    ("\\cod{state[1,2,3,5]} das duas FSMs", r"u_(sender|receiver)\.state\[[1-9]\]"),
+    ("\\cod{REQ}, \\cod{ACK}, \\cod{OUT_VALID}, \\cod{RX_DONE}, \\cod{OUT_DONE}", r"u_sender\.REQ|u_receiver\.(ACK|OUT_VALID|RX_DONE|OUT_DONE)"),
+    ("\\cod{u_req_sync}, \\cod{u_ack_sync} (\\cod{sync_ff1}, \\cod{sync_ff2})", r"u_(req|ack)_sync\.sync_ff[12]"),
+    ("\\cod{u_reset_a}, \\cod{u_reset_b} (\\cod{reset_ff1}, \\cod{reset_ff2})", r"u_reset_[ab]\.reset_ff[12]"),
+]
+
+
+def ler_ff_netlist(plat):
+    """{instância: (célula, {pino: rede})} dos FF nomeados do RTL em 1_2_yosys.v."""
+    p = ROOT / "SinteseLogica" / f"orfs_{plat}" / "1_2_yosys.v"
+    ff = {}
+    for m in re.finditer(r"^\s+(\S+) \\(u_\S+?)\$_DFF\S*\s+\((.*?)\);", ler(p), flags=re.M | re.S):
+        pinos = dict(re.findall(r"\.(\w+)\(\s*\\?([^\s)]+)\s*\)", m.group(3)))
+        ff[m.group(2)] = (m.group(1).replace("sky130_fd_sc_hd__", ""), pinos)
+    return ff, rel(p)
+
+
+def tabela_netlist():
+    FF, fontes = {}, []
+    for p in PLATS:
+        FF[p], f = ler_ff_netlist(p)
+        fontes.append(f)
+    # conferências estruturais citadas no texto (abortam se a netlist mudar)
+    n = FF["nangate45"]
+    assert n["u_req_sync.sync_ff1"][1]["D"] == "req" and n["u_req_sync.sync_ff1"][1]["CK"] == "CLK_B"
+    assert n["u_req_sync.sync_ff2"][1]["D"] == "u_req_sync.sync_ff1"
+    assert n["u_ack_sync.sync_ff1"][1]["D"] == "ack" and n["u_ack_sync.sync_ff1"][1]["CK"] == "CLK_A"
+    assert n["u_ack_sync.sync_ff2"][1]["D"] == "u_ack_sync.sync_ff1"
+    assert n["u_reset_a.reset_ff2"][1]["D"] == "u_reset_a.reset_ff1"
+    L = ["\\begin{tabularx}{\\linewidth}{@{}>{\\raggedright\\arraybackslash}X r l l@{}}", "  \\toprule",
+         "  Registradores (instâncias da netlist) & FF & Nangate45 & Sky130HD \\\\", "  \\midrule"]
+    total = 0
+    usados = set()
+    for rot, rx in GRUPOS_NETLIST:
+        cel = {}
+        for p in PLATS:
+            nomes = [i for i in FF[p] if re.fullmatch(rf"(?:{rx})(?:\[\d+\])?(?:\[\d+\])?", i)]
+            cel[p] = sorted({FF[p][i][0] for i in nomes})
+            if p == "nangate45":
+                qt = len(nomes)
+                usados |= set(nomes)
+        total += qt
+        L.append(f"  {rot} & {qt} & {tex(', '.join(cel['nangate45']))} & {tex(', '.join(cel['sky130hd']))} \\\\")
+    if usados != set(FF["nangate45"]):
+        sys.exit(f"ERRO: FF da netlist fora dos grupos: {sorted(set(FF['nangate45']) - usados)[:5]}")
+    L += ["  \\midrule", f"  \\textbf{{Total}} & \\textbf{{{total}}} & & \\\\", "  \\bottomrule", "\\end{tabularx}"]
+    escrever(TAB / "tab_netlist.tex", fontes, "\n".join(L) + "\n")
 
 
 # ------------------------------------------------ (ii) células por categoria
@@ -539,6 +620,7 @@ def main():
     inv = tabela_celulas()
     tabela_verificacao()
     tabela_sdc()
+    tabela_netlist()
     graficos(inv)
 
 

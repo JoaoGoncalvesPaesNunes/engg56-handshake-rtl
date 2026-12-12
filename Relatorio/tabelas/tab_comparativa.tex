@@ -1,5 +1,6 @@
 % fonte: SinteseFisica/comum/tabela_comparativa.md
 % fonte: SinteseFisica/nangate45/README.md
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/logs/nangate45/handshake_top/base/*.log
 % fonte: SinteseFisica/nangate45/evidencias/artefatos/logs/nangate45/handshake_top/base/5_2_route.json
 % fonte: SinteseFisica/nangate45/evidencias/artefatos/logs/nangate45/handshake_top/base/6_report.json
 % fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_bundled_max.rpt
@@ -11,6 +12,7 @@
 % fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/timing_CLK_B_min.json
 % fonte: SinteseFisica/nangate45/handshake_top.sdc
 % fonte: SinteseFisica/sky130hd/README.md
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/logs/sky130hd/handshake_top/base/*.log
 % fonte: SinteseFisica/sky130hd/evidencias/artefatos/logs/sky130hd/handshake_top/base/5_2_route.json
 % fonte: SinteseFisica/sky130hd/evidencias/artefatos/logs/sky130hd/handshake_top/base/6_report.json
 % fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_bundled_max.rpt
@@ -63,12 +65,14 @@
   DRC do roteador detalhado & \num{0} & \num{0} &  \\
   Antenas (redes / pinos); diodos & 0 / 0; 0 & 0 / 0; 0 &  \\
   Violações de slew / cap / fanout & 0 / 0 / 0 & 0 / 0 / 0 &  \\
-  Avisos / erros do fluxo & 0 / 0 & 0 / 0 &  \\
+  Avisos / erros na métrica da etapa \emph{finish} & 0 / 0 & 0 / 0 &  \\
+  Avisos / erros em todos os logs do fluxo\textsuperscript{c} & 579 / 0 & 33 / 0 &  \\
   \bottomrule
 \end{tabularx}
 \par\smallskip
 {\footnotesize\raggedright
 \textsuperscript{a}~Na Nangate45 a menor folga de hold do JSON (\SI{+2.12}{ps}) é um \emph{removal} do reset assíncrono, não um hold de dado; ele foi obtido com seis buffers de hold, só no corner típico, e \textbf{não se reproduz} com OpenROAD 26Q4-2853, em que fica em $-3{,}1$\,ps (a evidência commitada usa 26Q4-518, a versão da VM de referência). Na Sky130HD o pior hold do JSON (\SI{+291.3}{ps}) é hold de dado. Por isso os dois “hold WS” do JSON não são comparáveis entre si.\par
 \textsuperscript{b}~Estimativa do OpenSTA com atividade padrão, sem VCD/SAIF; indicativa. Na Sky130HD o valor do fluxo (2,558\,mW) não é reproduzível: 2,26\,mW na reprodução independente (aviso STA-2402) e 2,2275\,mW na reexecução completa com 26Q4-2853, daí a faixa 2,23 a 2,56\,mW. A razão S/N varia de 6,1 a 7,0.\par
+\textsuperscript{c}~Contagem de linhas \texttt{[WARNING ...]} e \texttt{[ERROR ...]} nos logs commitados de todas as etapas (a métrica do \emph{finish} conta só a última). Nangate45: 572 RSZ-0104, 2 GRT-0246, 2 PDN-1051, 1 EST-0027, 1 FLW-0010, 1 IFP-0028; Sky130HD: 20 DRT-0349, 8 RSZ-0104, 2 PDN-1051, 1 EST-0027, 1 FLW-0010, 1 IFP-0028. RSZ-0104: redes de um só pino, isto é, saídas sem carga (QN de FF e S de meio-somador na Nangate45; SUM de \texttt{ha\_1} na Sky130HD, conferido em \texttt{6\_final.v}); FLW-0010: atualização de SDC pulada por haver dois clocks; GRT-0246: plataforma sem célula de diodo (0 antenas violadas); DRT-0349: regra LEF58 de via4 não suportada pelo roteador; IFP-0028: origem do core ajustada à grade; EST-0027: floorplan sem parasitas; PDN-1051: grades de macro sem macros. Interpretação detalhada em \texttt{SinteseFisica/nangate45/README.md}.\par
 }
 \endgroup
