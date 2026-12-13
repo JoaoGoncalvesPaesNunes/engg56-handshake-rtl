@@ -1,4 +1,4 @@
-Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
+Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 11.4.0)
 Using ABC speed script.
 1. Executing RTLIL frontend.
 2. Executing HIERARCHY pass (managing design hierarchy).
@@ -146,8 +146,8 @@ Using ABC speed script.
 4.3.25. Executing OPT_EXPR pass (perform const folding).
 4.3.26. Finished fast OPT passes. (There is nothing left to do.)
 4.4. Executing TECHMAP pass (map to technology primitives).
-4.4.1. Executing Verilog-2005 frontend: /home/asic/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
-4.4.2. Executing Verilog-2005 frontend: /home/asic/OpenROAD-flow-scripts/flow/platforms/common/lcu_kogge_stone.v
+4.4.1. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
+4.4.2. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/flow/platforms/common/lcu_kogge_stone.v
 4.4.3. Continuing TECHMAP pass.
 4.5. Executing OPT pass (performing simple optimizations).
 4.5.1. Executing OPT_EXPR pass (perform const folding).
@@ -179,10 +179,10 @@ Using ABC speed script.
 5.16. Finished fast OPT passes. (There is nothing left to do.)
 6. Executing EXTRACT_FA pass (find and extract full/half adders).
 7. Executing TECHMAP pass (map to technology primitives).
-7.1. Executing Verilog-2005 frontend: /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/cells_adders_hd.v
+7.1. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/flow/platforms/sky130hd/cells_adders_hd.v
 7.2. Continuing TECHMAP pass.
 8. Executing TECHMAP pass (map to technology primitives).
-8.1. Executing Verilog-2005 frontend: /home/asic/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
+8.1. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
 8.2. Continuing TECHMAP pass.
 9. Executing OPT pass (performing simple optimizations).
 9.1. Executing OPT_EXPR pass (perform const folding).
@@ -192,7 +192,7 @@ Using ABC speed script.
 9.5. Finished fast OPT passes.
 10. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
 11. Executing TECHMAP pass (map to technology primitives).
-11.1. Executing Verilog-2005 frontend: /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/cells_latch_hd.v
+11.1. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/flow/platforms/sky130hd/cells_latch_hd.v
 11.2. Continuing TECHMAP pass.
 12. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
 12.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
@@ -214,7 +214,7 @@ Using ABC speed script.
 13.15. Executing OPT_EXPR pass (perform const folding).
 13.16. Finished fast OPT passes. (There is nothing left to do.)
 14. Executing SETUNDEF pass (replace undef values with defined constants).
-abc -script /home/asic/OpenROAD-flow-scripts/flow/scripts/abc_speed.script -liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use sky130_fd_sc_hd__probe_p_8 -dont_use sky130_fd_sc_hd__probec_p_8 -dont_use sky130_fd_sc_hd__lpflow_bleeder_1 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_1 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_16 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_2 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_4 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_8 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_1 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_16 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_2 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_4 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_8 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_12 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_3 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_4 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_6 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_8 -dont_use sky130_fd_sc_hd__lpflow_inputiso0n_1 -dont_use sky130_fd_sc_hd__lpflow_inputiso0p_1 -dont_use sky130_fd_sc_hd__lpflow_inputiso1n_1 -dont_use sky130_fd_sc_hd__lpflow_inputiso1p_1 -dont_use sky130_fd_sc_hd__lpflow_inputisolatch_1 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_1 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_16 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_2 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_4 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_8 -dont_use sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4 -constr /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/objects/sky130hd/handshake_top/base/abc.constr
+abc -script /OpenROAD-flow-scripts/flow/scripts/abc_speed.script -liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use sky130_fd_sc_hd__probe_p_8 -dont_use sky130_fd_sc_hd__probec_p_8 -dont_use sky130_fd_sc_hd__lpflow_bleeder_1 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_1 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_16 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_2 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_4 -dont_use sky130_fd_sc_hd__lpflow_clkbufkapwr_8 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_1 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_16 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_2 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_4 -dont_use sky130_fd_sc_hd__lpflow_clkinvkapwr_8 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_12 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_3 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_4 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_6 -dont_use sky130_fd_sc_hd__lpflow_decapkapwr_8 -dont_use sky130_fd_sc_hd__lpflow_inputiso0n_1 -dont_use sky130_fd_sc_hd__lpflow_inputiso0p_1 -dont_use sky130_fd_sc_hd__lpflow_inputiso1n_1 -dont_use sky130_fd_sc_hd__lpflow_inputiso1p_1 -dont_use sky130_fd_sc_hd__lpflow_inputisolatch_1 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_1 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_16 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_2 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_4 -dont_use sky130_fd_sc_hd__lpflow_isobufsrc_8 -dont_use sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 -dont_use sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4 -constr /out/ref_sky130hd/sky130hd/objects/sky130hd/handshake_top/base/abc.constr
 15. Executing ABC pass (technology mapping using ABC).
 15.1. Extracting gate netlist of module `\handshake_top' to `<abc-temp-dir>/input.blif'..
 15.1.1. Executed ABC.
@@ -229,10 +229,10 @@ abc -script /home/asic/OpenROAD-flow-scripts/flow/scripts/abc_speed.script -libe
 23. Executing Verilog backend.
 23.1. Executing BMUXMAP pass.
 23.2. Executing DEMUXMAP pass.
-End of script. Logfile hash: 78393d8c09, time: 8.08s, user: 4.65s, system: 1.78s, MEM: 61.36 MB peak
-Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]
-Time spent: 20% 1x abc (1 sec), 18% 27x opt_clean (1 sec), ...
-Elapsed time: 0:08.11[h:]min:sec. CPU time: user 4.99 sys 3.11 (99%). Peak memory: 64672KB.
+End of script. Logfile hash: a6a1e1894e, time: 2.20s, user: 0.52s, system: 0.32s, MEM: 61.12 MB peak
+Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 11.4.0)
+Time spent: 62% 1x abc (1 sec), 9% 27x opt_clean (0 sec), ...
+Elapsed time: 0:02.21[h:]min:sec. CPU time: user 1.62 sys 0.58 (99%). Peak memory: 64484KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-1_2_yosys              .v            8        8     1.00       63 4f468a58ef
+1_2_yosys              .v            2        2     1.00       62 e308b16735

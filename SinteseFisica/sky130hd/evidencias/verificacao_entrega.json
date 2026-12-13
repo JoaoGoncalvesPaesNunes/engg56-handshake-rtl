@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "platform": "sky130hd",
-  "run_id": "joao_sky130hd_02",
+  "run_id": "ref_sky130hd",
   "stages_passed": 7,
   "manifest_files_checked": 90,
   "current_inputs_match_executed": true,

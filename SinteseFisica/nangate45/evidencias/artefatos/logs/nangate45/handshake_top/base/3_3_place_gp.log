@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_2_place_iop.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_2_place_iop.odb
+read_sdc /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
 [INFO RSZ-0026] Removed 168 buffers.
 Perform port buffering...
 [INFO RSZ-0027] Inserted 19 BUF_X1 input buffers.
@@ -198,7 +198,6 @@ Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
 [INFO GPL-1013] Total timing-driven delta area: 20.31 (+0.37%)
 [INFO GPL-1014] Final placement area: 5553.44 (+0.37%)
 [INFO GPL-1018] Final HPWL (um): 15048.91
-Took 14 seconds: global_placement -density 0.45 -pad_left 0 -pad_right 0 -routability_driven -timing_driven -force_center_initial_place -min_phi_coef 0.95 -max_phi_coef 1.05
 estimate_parasitics -placement
 Report metrics stage 3, global place...
 
@@ -206,8 +205,8 @@ Report metrics stage 3, global place...
 global place report_design_area
 --------------------------------------------------------------------------
 Design area 4986 um^2 30% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_3_place_gp.odb
-Elapsed time: 0:14.98[h:]min:sec. CPU time: user 7.50 sys 7.66 (101%). Peak memory: 397016KB.
+write_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_3_place_gp.odb
+Elapsed time: 0:02.07[h:]min:sec. CPU time: user 2.61 sys 0.22 (136%). Peak memory: 411328KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_3_place_gp           .odb         14       15     1.01      387 f70354d825
+3_3_place_gp           .odb          2        3     1.37      401 859b1fa10a

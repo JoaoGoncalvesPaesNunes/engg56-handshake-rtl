@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_4_place_resized.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_4_place_resized.odb
+read_sdc /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
 detailed_placement
 [INFO DPL-0006] Core area: 16508.49 um^2
 [INFO DPL-0007] Movable instances area: 4951.32 um^2
@@ -26,7 +26,7 @@ Iteration | Violations |    Cells |    Sites
         0 |        689 |       155 |       528
         1 |          0 |         0 |         0
 Negotiation phase 1 converged at iteration 1.
-[INFO DPL-0500] Runtime: 0.04s
+[INFO DPL-0500] Runtime: 0.02s
 Detailed Placement Analysis
 ---------------------------------
 legalizer            negotiation
@@ -114,9 +114,9 @@ Report metrics stage 3, detailed place...
 detailed place report_design_area
 --------------------------------------------------------------------------
 Design area 5012 um^2 30% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_5_place_dp.odb
-write_sdc -no_timestamp /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_place.sdc
-Elapsed time: 0:03.07[h:]min:sec. CPU time: user 2.75 sys 0.64 (110%). Peak memory: 226200KB.
+write_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_5_place_dp.odb
+write_sdc -no_timestamp /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_place.sdc
+Elapsed time: 0:01.20[h:]min:sec. CPU time: user 1.38 sys 0.06 (120%). Peak memory: 246424KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_5_place_dp           .odb          3        3     1.10      220 7173fb4dc9
+3_5_place_dp           .odb          1        1     1.20      240 587087ee24

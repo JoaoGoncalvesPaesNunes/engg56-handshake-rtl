@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_4_place_resized.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_4_place_resized.odb
+read_sdc /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
 detailed_placement
 [INFO DPL-0006] Core area: 74821.76 um^2
 [INFO DPL-0007] Movable instances area: 23281.08 um^2
@@ -26,7 +26,7 @@ Iteration | Violations |    Cells |    Sites
         0 |        245 |        59 |       186
         1 |          0 |         0 |         0
 Negotiation phase 1 converged at iteration 1.
-[INFO DPL-0500] Runtime: 0.03s
+[INFO DPL-0500] Runtime: 0.01s
 Detailed Placement Analysis
 ---------------------------------
 legalizer            negotiation
@@ -114,9 +114,9 @@ Report metrics stage 3, detailed place...
 detailed place report_design_area
 --------------------------------------------------------------------------
 Design area 24493 um^2 33% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_5_place_dp.odb
-write_sdc -no_timestamp /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_place.sdc
-Elapsed time: 0:04.24[h:]min:sec. CPU time: user 3.70 sys 0.76 (105%). Peak memory: 235028KB.
+write_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_5_place_dp.odb
+write_sdc -no_timestamp /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_place.sdc
+Elapsed time: 0:01.13[h:]min:sec. CPU time: user 1.21 sys 0.07 (113%). Peak memory: 251332KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_5_place_dp           .odb          4        4     1.05      229 363c72d147
+3_5_place_dp           .odb          1        1     1.13      245 c4468df099

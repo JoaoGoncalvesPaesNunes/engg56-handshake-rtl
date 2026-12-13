@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/2_floorplan.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/2_floorplan.odb
+read_sdc /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
 global_placement -skip_io -density 0.45 -pad_left 0 -pad_right 0
 [INFO GPL-0001] ---- Initialize GPL Main Data Structures
 [INFO GPL-0002] DBU: 2000
@@ -100,10 +100,9 @@ Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
 [INFO GPL-1009]     - For 50% usage of free space: 0.6904
 [INFO GPL-1014] Final placement area: 5677.86 (+0.00%)
 [INFO GPL-1018] Final HPWL (um): 16930.01
-Took 8 seconds: global_placement -skip_io -density 0.45 -pad_left 0 -pad_right 0
 Design area 5111 um^2 31% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_1_place_gp_skip_io.odb
-Elapsed time: 0:10.37[h:]min:sec. CPU time: user 3.97 sys 5.89 (95%). Peak memory: 105136KB.
+write_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_1_place_gp_skip_io.odb
+Elapsed time: 0:00.49[h:]min:sec. CPU time: user 0.66 sys 0.06 (145%). Peak memory: 111084KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_1_place_gp_skip_io   .odb         10       10     0.95      102 5a8680ab97
+3_1_place_gp_skip_io   .odb          0        1     1.47      108 51be9a589a

@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/4_cts.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/4_cts.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/4_cts.odb
+read_sdc /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/4_cts.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
 pin_access
 [INFO DRT-0149] Reading tech and libs.
 [WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
@@ -93,9 +93,9 @@ Number of nets:           1277
 #macroValidViaAp       = 0
 #macroNoAp             = 0
 [INFO DRT-0166] Complete pin access.
-[INFO DRT-0267] cpu time = 00:00:52, elapsed time = 00:00:17, memory = 129.52 (MB), peak = 129.04 (MB)
-Took 17 seconds: pin_access
-global_route -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
+[INFO DRT-0267] cpu time = 00:00:46, elapsed time = 00:00:12, memory = 136.51 (MB), peak = 136.06 (MB)
+Took 13 seconds: pin_access
+global_route -congestion_report_file /out/ref_sky130hd/sky130hd/reports/sky130hd/handshake_top/base/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
 [INFO GRT-0020] Min routing layer: met1
 [INFO GRT-0021] Max routing layer: met5
 [INFO GRT-0022] Global adjustment: 0%
@@ -294,29 +294,29 @@ Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
      1330 |     +0.0% |       0 |       0 |             0 |         0
     final |     +0.0% |       0 |       0 |             0 |         0
 ---------------------------------------------------------------------
-[INFO RSZ-0504] Runtime: 0.44s
+[INFO RSZ-0504] Runtime: 0.16s
 global_route -start_incremental
 detailed_placement -quiet
 [INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 38751.1 -> 38751.1 u (+0.0 %).
 [INFO DPL-0500] Runtime: 0.02s
-global_route -end_incremental -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_repair_design.rpt
+global_route -end_incremental -congestion_report_file /out/ref_sky130hd/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_repair_design.rpt
 Repair setup and hold violations...
 estimate_parasitics -global_routing
 repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
 [INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
 [INFO RSZ-0098] No setup violations found
-[INFO RSZ-0505] Runtime: 0.25s
+[INFO RSZ-0505] Runtime: 0.10s
 [INFO RSZ-0033] No hold violations found.
-[INFO RSZ-0506] Runtime: 0.07s
+[INFO RSZ-0506] Runtime: 0.04s
 global_route -start_incremental
 detailed_placement -quiet
 [INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 38751.1 -> 38751.1 u (+0.0 %).
 [INFO DPL-0500] Runtime: 0.02s
 check_placement -verbose
-global_route -end_incremental -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_repair_timing.rpt
+global_route -end_incremental -congestion_report_file /out/ref_sky130hd/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_repair_timing.rpt
 estimate_parasitics -global_routing
 global_route -start_incremental
-global_route -end_incremental -congestion_report_file /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_recover_power.rpt
+global_route -end_incremental -congestion_report_file /out/ref_sky130hd/sky130hd/reports/sky130hd/handshake_top/base/congestion_post_recover_power.rpt
 Repair antennas...
 [INFO GRT-0012] Found 0 antenna violations.
 [INFO ANT-0002] Found 0 net violations.
@@ -332,10 +332,10 @@ Design area 26636 um^2 36% utilization.
 [INFO FLW-0007] clock CLK_A period 20.000000
 [WARNING FLW-0010] more than one clock found. Skipping sdc update.
 [INFO FLW-0011] Path endpoint path count 1251
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/5_1_grt.odb
-write_sdc -no_timestamp /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/5_1_grt.sdc
-Elapsed time: 0:23.24[h:]min:sec. CPU time: user 53.61 sys 8.61 (267%). Peak memory: 288980KB.
+write_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/5_1_grt.odb
+write_sdc -no_timestamp /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/5_1_grt.sdc
+Elapsed time: 0:16.33[h:]min:sec. CPU time: user 54.66 sys 0.39 (337%). Peak memory: 295240KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-5_1_grt                .odb         23       62     2.68      282 952022f834
-5_1_grt                .sdc                                       ff6ea4e402
+5_1_grt                .odb         16       55     3.37      288 48bc398399
+5_1_grt                .sdc                                       aa7c3d936d

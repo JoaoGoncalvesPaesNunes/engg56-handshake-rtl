@@ -24,3 +24,8 @@ endif
 
 # Resolve o helper mesmo quando o ORFS copia o SDC para results/.
 export PCID_CDC_COMMON = $(PCID_PROJECT_DIR)/SinteseFisica/comum/restricoes_cdc.tcl
+
+# Margem explícita no reparo de hold/removal (unidade = ns da Liberty; 0.02 = 20 ps).
+# Com margem 0 o removal final ficava a poucos ps de zero e mudava de sinal entre
+# versões do OpenROAD (ver README, seção "Riscos aceitos").
+export HOLD_SLACK_MARGIN = 0.02

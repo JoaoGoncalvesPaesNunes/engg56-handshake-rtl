@@ -51,6 +51,7 @@ set_input_delay 0.5000 -clock [get_clocks {CLK_A}] -min -add_delay [get_ports {I
 set_input_delay 4.0000 -clock [get_clocks {CLK_A}] -max -add_delay [get_ports {IN_VALID}]
 set_input_delay 0.5000 -clock [get_clocks {CLK_B}] -min -add_delay [get_ports {OUT_READY}]
 set_input_delay 6.0000 -clock [get_clocks {CLK_B}] -max -add_delay [get_ports {OUT_READY}]
+set_input_delay 0.0000 -clock [get_clocks {CLK_A}] -add_delay [get_ports {RESET}]
 set_output_delay 0.5000 -clock [get_clocks {CLK_B}] -min -add_delay [get_ports {DATA_OUT[0]}]
 set_output_delay 6.0000 -clock [get_clocks {CLK_B}] -max -add_delay [get_ports {DATA_OUT[0]}]
 set_output_delay 0.5000 -clock [get_clocks {CLK_B}] -min -add_delay [get_ports {DATA_OUT[10]}]

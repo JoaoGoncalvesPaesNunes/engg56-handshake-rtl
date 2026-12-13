@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_2_place_iop.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_2_place_iop.odb
+read_sdc /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
 [INFO RSZ-0026] Removed 64 buffers.
 Perform port buffering...
 [INFO RSZ-0027] Inserted 19 sky130_fd_sc_hd__clkdlybuf4s50_1 input buffers.
@@ -200,7 +200,6 @@ Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
 [INFO GPL-1013] Total timing-driven delta area: 392.94 (+1.68%)
 [INFO GPL-1014] Final placement area: 23802.21 (+1.68%)
 [INFO GPL-1018] Final HPWL (um): 32056.42
-Took 11 seconds: global_placement -density 0.45 -pad_left 0 -pad_right 0 -routability_driven -timing_driven -force_center_initial_place -min_phi_coef 0.95 -max_phi_coef 1.05
 estimate_parasitics -placement
 Report metrics stage 3, global place...
 
@@ -208,8 +207,8 @@ Report metrics stage 3, global place...
 global place report_design_area
 --------------------------------------------------------------------------
 Design area 24493 um^2 33% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_3_place_gp.odb
-Elapsed time: 0:12.77[h:]min:sec. CPU time: user 5.36 sys 6.72 (94%). Peak memory: 346984KB.
+write_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_3_place_gp.odb
+Elapsed time: 0:01.74[h:]min:sec. CPU time: user 2.03 sys 0.17 (126%). Peak memory: 364308KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_3_place_gp           .odb         12       12     0.95      338 381b1f427c
+3_3_place_gp           .odb          1        2     1.26      355 303fca65d6

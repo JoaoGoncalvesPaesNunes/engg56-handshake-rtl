@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_1_place_gp_skip_io.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_1_place_gp_skip_io.odb
+read_sdc /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
 place_pins -hor_layers met3 -ver_layers met2
 Found 0 macro blocks.
 Using 2 tracks default min distance between IO pins.
@@ -21,8 +21,8 @@ Using 2 tracks default min distance between IO pins.
 [INFO PPL-0008] Successfully assigned pins to sections.
 [INFO PPL-0012] I/O nets HPWL: 6445.14 um.
 Design area 23973 um^2 32% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_2_place_iop.odb
-Elapsed time: 0:02.52[h:]min:sec. CPU time: user 2.23 sys 0.28 (99%). Peak memory: 108412KB.
+write_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_2_place_iop.odb
+Elapsed time: 0:00.35[h:]min:sec. CPU time: user 0.31 sys 0.03 (99%). Peak memory: 114264KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_2_place_iop          .odb          2        3     1.00      105 e864baf60a
+3_2_place_iop          .odb          0        0     0.97      111 29a5c5054a

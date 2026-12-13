@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_1_place_gp_skip_io.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_1_place_gp_skip_io.odb
+read_sdc /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
 place_pins -hor_layers metal5 -ver_layers metal6
 Found 0 macro blocks.
 Using 2 tracks default min distance between IO pins.
@@ -21,8 +21,8 @@ Using 2 tracks default min distance between IO pins.
 [INFO PPL-0008] Successfully assigned pins to sections.
 [INFO PPL-0012] I/O nets HPWL: 2325.26 um.
 Design area 5111 um^2 31% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_2_place_iop.odb
-Elapsed time: 0:00.62[h:]min:sec. CPU time: user 0.48 sys 0.14 (99%). Peak memory: 100636KB.
+write_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_2_place_iop.odb
+Elapsed time: 0:00.27[h:]min:sec. CPU time: user 0.25 sys 0.02 (99%). Peak memory: 107964KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_2_place_iop          .odb          0        1     1.00       98 7e3846ad7c
+3_2_place_iop          .odb          0        0     1.00      105 b0a647465e

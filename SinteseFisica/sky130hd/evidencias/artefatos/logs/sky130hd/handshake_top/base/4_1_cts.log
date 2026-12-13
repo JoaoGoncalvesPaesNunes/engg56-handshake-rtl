@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_place.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_place.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_place.odb
+read_sdc /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_place.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
 clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
 [INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
 [INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
@@ -84,25 +84,25 @@ clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
 [INFO CTS-0101]  Average sink wire length 326.23 um
 [INFO CTS-0102]  Path depth 2 - 3
 [INFO CTS-0207]  Dummy loads inserted 26
-[INFO CTS-0500] Runtime: 0.68s
+[INFO CTS-0500] Runtime: 0.43s
 estimate_parasitics -placement
 detailed_placement -quiet
 [INFO DPL-0501] Legalized with 1076 moves: displacement total 1066.0 u, max 16.3 u; HPWL 38370.9 -> 38751.1 u (+1.0 %).
-[INFO DPL-0500] Runtime: 0.03s
+[INFO DPL-0500] Runtime: 0.01s
 estimate_parasitics -placement
 Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
 repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -match_cell_footprint -verbose
 [INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
 [INFO RSZ-0098] No setup violations found
-[INFO RSZ-0505] Runtime: 0.19s
+[INFO RSZ-0505] Runtime: 0.06s
 [INFO RSZ-0033] No hold violations found.
-[INFO RSZ-0506] Runtime: 0.07s
+[INFO RSZ-0506] Runtime: 0.01s
 Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
-Elapsed time: 0:00.48[h:]min:sec. CPU time: user 0.14 sys 0.35 (101%). Peak memory: 28340KB.
+Elapsed time: 0:00.30[h:]min:sec. CPU time: user 0.30 sys 0.01 (104%). Peak memory: 34804KB.
 Repair timing output passed lec test
 detailed_placement -quiet
 [INFO DPL-0501] Legalized with 0 moves: displacement total 0.0 u, max 0.0 u; HPWL 38751.1 -> 38751.1 u (+0.0 %).
-[INFO DPL-0500] Runtime: 0.02s
+[INFO DPL-0500] Runtime: 0.01s
 estimate_parasitics -placement
 Report metrics stage 4, cts final...
 
@@ -110,9 +110,9 @@ Report metrics stage 4, cts final...
 cts final report_design_area
 --------------------------------------------------------------------------
 Design area 26636 um^2 36% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/4_1_cts.odb
-write_sdc -no_timestamp /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/4_cts.sdc
-Elapsed time: 0:04.43[h:]min:sec. CPU time: user 3.57 sys 1.46 (113%). Peak memory: 258616KB.
+write_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/4_1_cts.odb
+write_sdc -no_timestamp /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/4_cts.sdc
+Elapsed time: 0:01.65[h:]min:sec. CPU time: user 1.90 sys 0.12 (122%). Peak memory: 260848KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-4_1_cts                .odb          0        0     1.02       27 f53415d9d7
+4_1_cts                .odb          0        0     1.03       33 4ab0da211f

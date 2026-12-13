@@ -2573,6 +2573,7 @@ module handshake_top (CLK_A,
  wire net134;
  wire net135;
  wire net136;
+ wire net137;
 
  AND2_X1 _1968_ (.A1(_0001_),
     .A2(\u_receiver.state[3] ),
@@ -7549,7 +7550,7 @@ module handshake_top (CLK_A,
  INV_X1 clkload70 (.A(clknet_leaf_24_CLK_B));
  INV_X1 clkload8 (.A(clknet_leaf_5_CLK_A));
  INV_X1 clkload9 (.A(clknet_leaf_6_CLK_A));
- CLKBUF_X1 hold124 (.A(net134),
+ CLKBUF_X1 hold124 (.A(net135),
     .Z(net123));
  CLKBUF_X1 hold125 (.A(net128),
     .Z(net124));
@@ -7557,7 +7558,7 @@ module handshake_top (CLK_A,
     .Z(net125));
  CLKBUF_X1 hold127 (.A(net129),
     .Z(net126));
- CLKBUF_X1 hold128 (.A(_0008_),
+ CLKBUF_X1 hold128 (.A(net131),
     .Z(net127));
  CLKBUF_X1 hold129 (.A(net125),
     .Z(net128));
@@ -7565,18 +7566,20 @@ module handshake_top (CLK_A,
     .Z(net129));
  CLKBUF_X1 hold131 (.A(net126),
     .Z(net130));
- CLKBUF_X1 hold132 (.A(net133),
+ CLKBUF_X1 hold132 (.A(_0008_),
     .Z(net131));
- CLKBUF_X1 hold133 (.A(net135),
+ CLKBUF_X1 hold133 (.A(net134),
     .Z(net132));
- CLKBUF_X1 hold134 (.A(_0009_),
+ CLKBUF_X1 hold134 (.A(net136),
     .Z(net133));
- CLKBUF_X1 hold135 (.A(net131),
+ CLKBUF_X1 hold135 (.A(_0009_),
     .Z(net134));
- CLKBUF_X1 hold136 (.A(net123),
+ CLKBUF_X1 hold136 (.A(net132),
     .Z(net135));
- CLKBUF_X1 hold137 (.A(net132),
+ CLKBUF_X1 hold137 (.A(net123),
     .Z(net136));
+ CLKBUF_X1 hold138 (.A(net133),
+    .Z(net137));
  BUF_X1 input10 (.A(DATA_IN[1]),
     .Z(net9));
  BUF_X1 input11 (.A(DATA_IN[2]),
@@ -7695,7 +7698,7 @@ module handshake_top (CLK_A,
     .Z(net103));
  BUF_X1 place105 (.A(net126),
     .Z(net104));
- BUF_X2 place106 (.A(net132),
+ BUF_X2 place106 (.A(net133),
     .Z(net105));
  BUF_X1 place107 (.A(\u_receiver.state[1] ),
     .Z(net106));
@@ -8965,7 +8968,7 @@ module handshake_top (CLK_A,
     .Q(\u_reset_b.reset_ff2 ),
     .QN(_0008_));
  DFFR_X1 \u_sender.DATA_LINK[0]$_DFFE_PP0P_  (.D(_0067_),
-    .RN(net136),
+    .RN(net137),
     .CK(clknet_leaf_31_CLK_A),
     .Q(\data_link[0] ),
     .QN(_1943_));
@@ -8975,7 +8978,7 @@ module handshake_top (CLK_A,
     .Q(\data_link[10] ),
     .QN(_1953_));
  DFFR_X1 \u_sender.DATA_LINK[11]$_DFFE_PP0P_  (.D(_0056_),
-    .RN(net132),
+    .RN(net137),
     .CK(clknet_leaf_28_CLK_A),
     .Q(\data_link[11] ),
     .QN(_1954_));
@@ -8985,12 +8988,12 @@ module handshake_top (CLK_A,
     .Q(\data_link[12] ),
     .QN(_1955_));
  DFFR_X1 \u_sender.DATA_LINK[13]$_DFFE_PP0P_  (.D(_0054_),
-    .RN(net132),
+    .RN(net137),
     .CK(clknet_leaf_28_CLK_A),
     .Q(\data_link[13] ),
     .QN(_1956_));
  DFFR_X1 \u_sender.DATA_LINK[14]$_DFFE_PP0P_  (.D(_0053_),
-    .RN(net132),
+    .RN(net137),
     .CK(clknet_leaf_28_CLK_A),
     .Q(\data_link[14] ),
     .QN(_1957_));
@@ -9005,12 +9008,12 @@ module handshake_top (CLK_A,
     .Q(\data_link[1] ),
     .QN(_1944_));
  DFFR_X1 \u_sender.DATA_LINK[2]$_DFFE_PP0P_  (.D(_0065_),
-    .RN(net136),
+    .RN(net137),
     .CK(clknet_leaf_32_CLK_A),
     .Q(\data_link[2] ),
     .QN(_1945_));
  DFFR_X1 \u_sender.DATA_LINK[3]$_DFFE_PP0P_  (.D(_0064_),
-    .RN(net136),
+    .RN(net137),
     .CK(clknet_leaf_31_CLK_A),
     .Q(\data_link[3] ),
     .QN(_1946_));
@@ -9020,12 +9023,12 @@ module handshake_top (CLK_A,
     .Q(\data_link[4] ),
     .QN(_1947_));
  DFFR_X1 \u_sender.DATA_LINK[5]$_DFFE_PP0P_  (.D(_0062_),
-    .RN(net136),
+    .RN(net137),
     .CK(clknet_leaf_31_CLK_A),
     .Q(\data_link[5] ),
     .QN(_1948_));
  DFFR_X1 \u_sender.DATA_LINK[6]$_DFFE_PP0P_  (.D(_0061_),
-    .RN(net136),
+    .RN(net137),
     .CK(clknet_leaf_29_CLK_A),
     .Q(\data_link[6] ),
     .QN(_1949_));
@@ -9040,7 +9043,7 @@ module handshake_top (CLK_A,
     .Q(\data_link[8] ),
     .QN(_1951_));
  DFFR_X1 \u_sender.DATA_LINK[9]$_DFFE_PP0P_  (.D(_0058_),
-    .RN(net132),
+    .RN(net137),
     .CK(clknet_leaf_28_CLK_A),
     .Q(\data_link[9] ),
     .QN(_1952_));

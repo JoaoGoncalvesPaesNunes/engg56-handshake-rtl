@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_place.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/3_place.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_place.odb
+read_sdc /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/3_place.sdc
+source /OpenROAD-flow-scripts/flow/platforms/nangate45/setRC.tcl
 clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
 [INFO CTS-0050] Root buffer is CLKBUF_X3.
 [INFO CTS-0051] Sink buffer is CLKBUF_X3.
@@ -89,46 +89,46 @@ clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
 [INFO CTS-0101]  Average sink wire length 149.48 um
 [INFO CTS-0102]  Path depth 2 - 3
 [INFO CTS-0207]  Dummy loads inserted 37
-[INFO CTS-0500] Runtime: 0.88s
+[INFO CTS-0500] Runtime: 0.41s
 estimate_parasitics -placement
 detailed_placement -quiet
 [INFO DPL-0501] Legalized with 1735 moves: displacement total 1169.1 u, max 6.0 u; HPWL 19240.4 -> 19759.5 u (+2.7 %).
 [INFO DPL-0500] Runtime: 0.02s
 estimate_parasitics -placement
-repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+repair_timing -setup_margin 0 -hold_margin 0.02 -repair_tns 100 -verbose
 [INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
 [INFO RSZ-0098] No setup violations found
-[INFO RSZ-0505] Runtime: 0.26s
+[INFO RSZ-0505] Runtime: 0.06s
 [INFO RSZ-0046] Found 71 endpoints with hold violations.
 Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
 --------------------------------------------------------------------------------------
         0 |       0 |       0 |            0 |    +0.0% |  -0.184 |  -7.481 | u_sender.DATA_LINK[3]$_DFFE_PP0P_/RN
-       10 |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
-       20 |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
-       30 |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
-       40 |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
-       50 |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
-       60 |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
-       70 |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
-    final |       0 |      14 |            0 |    +0.2% |   0.003 |   0.000 | u_sender.DATA_LINK[14]$_DFFE_PP0P_/RN
+       10 |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
+       20 |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
+       30 |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
+       40 |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
+       50 |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
+       60 |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
+       70 |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
+    final |       0 |      15 |            0 |    +0.2% |   0.030 |   0.000 | u_reset_a.reset_ff2$_DFF_PP1_/D
 --------------------------------------------------------------------------------------
-[INFO RSZ-0032] Inserted 14 hold buffers.
-[INFO RSZ-0506] Runtime: 0.42s
-Elapsed time: 0:00.46[h:]min:sec. CPU time: user 0.41 sys 0.08 (105%). Peak memory: 27960KB.
+[INFO RSZ-0032] Inserted 15 hold buffers.
+[INFO RSZ-0506] Runtime: 0.09s
+Elapsed time: 0:00.25[h:]min:sec. CPU time: user 0.27 sys 0.01 (110%). Peak memory: 35416KB.
 Repair timing output passed lec test
 detailed_placement -quiet
-[INFO DPL-0501] Legalized with 111 moves: displacement total 15.5 u, max 2.6 u; HPWL 19936.8 -> 19936.2 u (-0.0 %).
-[INFO DPL-0500] Runtime: 0.02s
+[INFO DPL-0501] Legalized with 119 moves: displacement total 15.9 u, max 2.6 u; HPWL 19906.1 -> 19903.5 u (-0.0 %).
+[INFO DPL-0500] Runtime: 0.01s
 estimate_parasitics -placement
 Report metrics stage 4, cts final...
 
 ==========================================================================
 cts final report_design_area
 --------------------------------------------------------------------------
-Design area 5206 um^2 32% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/4_1_cts.odb
-write_sdc -no_timestamp /home/asic/ENGG56_FISICA_JOAO/joao_nangate45_02/nangate45/results/nangate45/handshake_top/base/4_cts.sdc
-Elapsed time: 0:05.23[h:]min:sec. CPU time: user 5.03 sys 1.33 (121%). Peak memory: 240792KB.
+Design area 5207 um^2 32% utilization.
+write_db /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/4_1_cts.odb
+write_sdc -no_timestamp /out/ref_nangate45_m20/nangate45/results/nangate45/handshake_top/base/4_cts.sdc
+Elapsed time: 0:01.63[h:]min:sec. CPU time: user 2.16 sys 0.11 (139%). Peak memory: 255136KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-4_1_cts                .odb          0        0     1.07       27 b5ab325fe8
+4_1_cts                .odb          0        0     1.12       34 7cb558d43e

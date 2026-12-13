@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.odb
+read_sdc /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
 global_placement -skip_io -density 0.45 -pad_left 0 -pad_right 0
 [INFO GPL-0001] ---- Initialize GPL Main Data Structures
 [INFO GPL-0002] DBU: 1000
@@ -99,10 +99,9 @@ Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
 [INFO GPL-1009]     - For 50% usage of free space: 0.6339
 [INFO GPL-1014] Final placement area: 23328.93 (+0.00%)
 [INFO GPL-1018] Final HPWL (um): 28638.80
-Took 6 seconds: global_placement -skip_io -density 0.45 -pad_left 0 -pad_right 0
 Design area 23973 um^2 32% utilization.
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_1_place_gp_skip_io.odb
-Elapsed time: 0:07.42[h:]min:sec. CPU time: user 2.12 sys 4.47 (88%). Peak memory: 111532KB.
+write_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_1_place_gp_skip_io.odb
+Elapsed time: 0:00.51[h:]min:sec. CPU time: user 0.59 sys 0.06 (125%). Peak memory: 119020KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_1_place_gp_skip_io   .odb          7        7     0.89      108 65797e261a
+3_1_place_gp_skip_io   .odb          0        1     1.27      116 2307f83de2

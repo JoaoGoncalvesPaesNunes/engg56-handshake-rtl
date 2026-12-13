@@ -1,12 +1,12 @@
-OpenROAD 26Q4-518-gbc739caf43 
+OpenROAD unknown 
 Features included (+) or not (-): -GPU +GUI -Python
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ORD-0030] Using 4 thread(s).
-read_liberty /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
-read_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_3_place_gp.odb
-read_sdc /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
-source /home/asic/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_3_place_gp.odb
+read_sdc /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/2_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
 estimate_parasitics -placement
 Perform buffer insertion and gate resizing...
 repair_design -verbose -match_cell_footprint
@@ -136,7 +136,7 @@ Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
      1210 |     +0.0% |       0 |       0 |             0 |         5
     final |     +0.0% |       0 |       0 |             0 |         0
 ---------------------------------------------------------------------
-[INFO RSZ-0504] Runtime: 0.24s
+[INFO RSZ-0504] Runtime: 0.07s
 Floating nets: 
 Report metrics stage 3, resizer...
 
@@ -146,8 +146,8 @@ resizer report_design_area
 Design area 24493 um^2 33% utilization.
 Instance count before 2148, after 2148
 Pin count before 4835, after 4835
-write_db /home/asic/ENGG56_FISICA_JOAO/joao_sky130hd_02/sky130hd/results/sky130hd/handshake_top/base/3_4_place_resized.odb
-Elapsed time: 0:02.99[h:]min:sec. CPU time: user 2.50 sys 0.72 (107%). Peak memory: 232388KB.
+write_db /out/ref_sky130hd/sky130hd/results/sky130hd/handshake_top/base/3_4_place_resized.odb
+Elapsed time: 0:01.04[h:]min:sec. CPU time: user 1.12 sys 0.08 (115%). Peak memory: 248144KB.
 Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
                                      s        s  Elapsed       MB [0:10)
-3_4_place_resized      .odb          2        3     1.08      226 381b1f427c
+3_4_place_resized      .odb          1        1     1.15      242 303fca65d6

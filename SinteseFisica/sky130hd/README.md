@@ -1,12 +1,12 @@
 # Implementação física do handshake em Sky130HD
 
-O circuito `handshake_top` concluiu o fluxo OpenROAD na plataforma Sky130HD, da síntese necessária ao fluxo físico até `finish`, na execução **`joao_sky130hd_02`**. O processamento ocorreu em **09/12/2026, entre 11:04:41 e 11:09:40 UTC**, com os períodos nominais de **20 ns em CLK_A e 30 ns em CLK_B, sem relaxamento dos clocks**.
+O circuito `handshake_top` concluiu o fluxo OpenROAD na plataforma Sky130HD, da síntese necessária ao fluxo físico até `finish`, na execução **`ref_sky130hd`**. O processamento ocorreu em **13/12/2026, entre 00:10:56 e 00:12:29 UTC**, com o SDC atual, com os períodos nominais de **20 ns em CLK_A e 30 ns em CLK_B, sem relaxamento dos clocks**.
 
 O registro [execucao.json](evidencias/execucao.json) documenta os comandos, horários, códigos de saída e hashes das entradas. As sete etapas terminaram com código zero, sem timeout, e as entradas permaneceram preservadas. A [coleta](evidencias/coleta.json) exportou 86 artefatos; os resultados consolidados estão em [metricas_tratadas.json](evidencias/metricas_tratadas.json), acompanhados do [manifesto SHA-256](evidencias/manifesto_sha256.json).
 
 ## Ambiente e escolhas de implementação
 
-Foi utilizado o ambiente da disciplina: OpenROAD-flow-scripts no commit `f52850725e4ffe4030175328aa976cd8fb4943b9`, OpenROAD `26Q4-518-gbc739caf43` e Yosys `0.68+`, revisão `a5af9d690`. A biblioteca alvo é `sky130_fd_sc_hd__tt_025C_1v80.lib`, corner típico TT, 25 °C e tensão nominal de 1,8 V. As unidades publicadas pelo fluxo incluem **1 ns para tempo e 1 pF para capacitância**.
+Foi utilizado o OpenROAD-flow-scripts no commit `f52850725e4ffe4030175328aa976cd8fb4943b9`, o mesmo da VM da disciplina, executado na imagem Docker `openroad/orfs:26Q4-174-gf52850725` (nela `openroad -version` imprime `unknown`; Yosys `0.68+post`). A execução anterior na VM (`joao_sky130hd_02`, 09/12/2026, OpenROAD `26Q4-518-gbc739caf43`, helper SDC antigo) e esta regeneração dão **os mesmos números** em todas as métricas (área, utilização, instâncias, slacks de setup/hold/removal/recovery, potência, DRC); DEF, netlist final e as vistas de layout `final_all`/`final_routing`/`final_placement` saíram idênticos byte a byte, e o `6_final.sdc` difere só pela linha `set_input_delay` de `RESET`. Imagem, comando e sha256 do SDC estão em `execucao.json`, campo `ambiente`. A biblioteca alvo é `sky130_fd_sc_hd__tt_025C_1v80.lib`, corner típico TT, 25 °C e tensão nominal de 1,8 V. As unidades publicadas pelo fluxo incluem **1 ns para tempo e 1 pF para capacitância**.
 
 | Parâmetro | Valor adotado |
 |---|---:|
@@ -104,20 +104,20 @@ O fluxo executa `check_setup` apenas no início do floorplan, e a saída está n
 Warning: There is 1 input port missing set_input_delay.
 ```
 
-O aviso não nomeia a porta, e o log da Nangate45 mostra exatamente o mesmo. Não há `check_setup`/`check_timing` sobre o design **final** (pós-CTS/roteamento) em nenhum artefato commitado, nem relatório de caminhos sem restrição: nenhum desses comandos aparece em `post_final.tcl`, `auditar_cdc_sta.tcl` ou `Makefile.physical` (busca por `check_setup`/`check_timing` no repositório só encontra os dois `2_1_floorplan.log`). Na prática, os relatórios por clock acima cobrem apenas endpoints já restringidos; um endpoint sem restrição ficaria de fora sem violação, e é isso que um `check_setup` final exclui.
+O aviso não nomeia a porta (é `RESET`, ver abaixo). Este trecho é da execução anterior, com o helper SDC antigo; com o SDC atual o `set_input_delay` de `RESET` existe. Não há `check_setup`/`check_timing` sobre o design **final** (pós-CTS/roteamento) em nenhum artefato commitado, nem relatório de caminhos sem restrição: nenhum desses comandos aparece em `post_final.tcl`, `auditar_cdc_sta.tcl` ou `Makefile.physical`. Na prática, os relatórios por clock acima cobrem apenas endpoints já restringidos; um endpoint sem restrição ficaria de fora sem violação, e é isso que um `check_setup` final exclui.
 
-Para fechar a lacuna, `check_setup -verbose` foi rodado depois, fora do fluxo original, sobre os artefatos finais (`6_final.odb`, `6_final.sdc`, `6_final.spef`) com `openroad/orfs:latest` (OpenROAD `26Q4-2853-g93e80ffb10`, diferente do `26Q4-518` do fluxo original) e a Liberty `sky130_fd_sc_hd__tt_025C_1v80.lib` da imagem. Script: `read_liberty`, `read_db 6_final.odb`, `read_sdc 6_final.sdc`, `source <plataforma>/setRC.tcl`, `read_spef 6_final.spef`, `check_setup -verbose`. Saída:
+Para fechar a lacuna, `check_setup -verbose` foi rodado fora do fluxo sobre os artefatos finais. Nos artefatos anteriores (helper antigo), com `openroad/orfs:latest` (OpenROAD `26Q4-2853-g93e80ffb10`) e a Liberty `sky130_fd_sc_hd__tt_025C_1v80.lib` da imagem (script: `read_liberty`, `read_db 6_final.odb`, `read_sdc 6_final.sdc`, `source <plataforma>/setRC.tcl`, `read_spef 6_final.spef`, `check_setup -verbose`), a saída foi:
 
 ```
 Warning: There is 1 input port missing set_input_delay.
   RESET
 ```
 
-Interpretação: o único problema reportado é `RESET` sem `set_input_delay`; não há aviso de registrador sem clock, endpoint sem restrição, loop combinacional ou clock gerado sem definição (o comando só imprime classes com ocorrências). Nos artefatos commitados, a falta de input delay em `RESET` é coerente com o SDC usado na execução (helper anterior; ver "Proveniência do SDC" abaixo): `RESET` é assíncrono, e a única exceção que o alcança é o `set_false_path -from RESET` até os quatro pinos assíncronos dos FF de reset (`restricoes_cdc.tcl`, linha 196; as exceções de REQ/ACK estão nas linhas 186-187); do segundo FF de cada cadeia até os resets funcionais, recovery/removal continuam temporizados (pior recovery +19,07 ns, pior removal +0,342 ns em [cdc_recovery_removal.json](evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_recovery_removal.json)). A Nangate45 produz o mesmo aviso, apenas para `RESET`. Em `report_checks -unconstrained` da mesma sessão, os piores setups por grupo reproduzem os do fluxo: `asynchronous` +19,07, `path delay` +9,10, `CLK_A` +13,86 (`IN_READY`), `CLK_B` +22,27 ns (`DATA_OUT[11]`).
+Nos artefatos regenerados (SDC atual), o mesmo `check_setup -verbose`, rodado na imagem de referência, **não emite aviso**: o `6_final.sdc` declara `set_input_delay 0.0000 -clock CLK_A` em `RESET`. Interpretação do aviso antigo: era o único problema reportado; não havia aviso de registrador sem clock, endpoint sem restrição, loop combinacional ou clock gerado sem definição (o comando só imprime classes com ocorrências). `RESET` é assíncrono, e a única exceção que o alcança é o `set_false_path -from RESET` até os quatro pinos assíncronos dos FF de reset (`restricoes_cdc.tcl`, linha 196; as exceções de REQ/ACK estão nas linhas 186-187); do segundo FF de cada cadeia até os resets funcionais, recovery/removal continuam temporizados (pior recovery +19,07 ns, pior removal +0,342 ns em [cdc_recovery_removal.json](evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_recovery_removal.json)). Em `report_checks -unconstrained` da sessão com os artefatos antigos, os piores setups por grupo reproduziam os do fluxo: `asynchronous` +19,07, `path delay` +9,10, `CLK_A` +13,86 (`IN_READY`), `CLK_B` +22,27 ns (`DATA_OUT[11]`).
 
-`check_timing` não existe nesta versão (`invalid command name "check_timing"`); `check_setup` o substitui e cobre as mesmas classes (entradas sem delay, sem clock, endpoints sem restrição, loops, clocks gerados). Esta verificação foi rodada fora do fluxo original e não está nos artefatos coletados.
+`check_timing` não existe nesta versão (`invalid command name "check_timing"`); `check_setup` o substitui e cobre as mesmas classes (entradas sem delay, sem clock, endpoints sem restrição, loops, clocks gerados). Essas verificações foram rodadas fora do fluxo e não estão nos artefatos coletados.
 
-**Proveniência do SDC.** O helper SDC entregue (`SinteseFisica/comum/restricoes_cdc.tcl`, sha256 `6c0f523b…`) contém a linha `set_input_delay -clock CLK_A 0.0 [get_ports RESET]` (linha 192), acrescentada para que o `check_setup` não acuse a porta. As evidências físicas commitadas (OpenROAD `26Q4-518`, VM de referência, execuções `*_02`) foram geradas com a versão anterior do helper, sem essa linha (sha256 `650bc789…`, registrado em `evidencias/execucao.json`, campo `inputs_before`; por isso o `6_final.sdc` commitado não tem input delay em `RESET`). Os JSONs de evidência não foram alterados; a diferença de hash é só essa linha e o comentário de 4 linhas acima dela. Ela não tem efeito de temporização: em reprodução controlada (OpenROAD `26Q4-2853`, mesmos `6_final.odb`/`6_final.spef`, com e sem a linha) os slacks são idênticos, e com ela o `check_setup -verbose` fica sem avisos. As evidências não foram regeneradas com o helper atual.
+**Proveniência do SDC.** As evidências atuais foram geradas com o helper SDC entregue (`SinteseFisica/comum/restricoes_cdc.tcl`, sha256 `6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422`) e `handshake_top.sdc` sha256 `0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a`, registrados em `evidencias/execucao.json` (`inputs_before` e `ambiente.sdc_sha256`). A execução anterior `joao_sky130hd_02` usou o helper antigo (sha256 `650bc789…`), sem a linha `set_input_delay -clock CLK_A 0.0 [get_ports RESET]` (linha 192 do helper atual). A regeneração confirma que a linha não tem efeito de temporização: todas as métricas ficaram iguais.
 
 ## Roteamento e potência estimada
 
@@ -206,22 +206,27 @@ make -f Makefile.physical finish PLATAFORMA=sky130hd RUN_ID="$RUN_ID" NUM_CORES=
 make -f Makefile.physical reports PLATAFORMA=sky130hd RUN_ID="$RUN_ID"
 ```
 
-O ORFS resolve as dependências até `finish`. Na execução de referência, os sete alvos foram chamados individualmente, na ordem **`synth` → `floorplan` → `place` → `cts` → `grt` → `route` → `finish`**, mantendo o mesmo `RUN_ID`. O comando histórico de `finish` foi:
+O ORFS resolve as dependências até `finish`; os sete alvos também podem ser chamados individualmente, na ordem **`synth` → `floorplan` → `place` → `cts` → `grt` → `route` → `finish`**, mantendo o mesmo `RUN_ID`. Os resultados ficam, por padrão, em `$HOME/ENGG56_FISICA_JOAO/<RUN_ID>/sky130hd`. Para escolher outra raiz, forneça `PHYSICAL_WORK_ROOT` em todos os comandos da mesma execução.
+
+As evidências atuais foram geradas em Docker, com o próprio `Scripts/executar_fluxo_fisico.py` (que chama `Makefile.physical` etapa a etapa) e o coletor do projeto. A raiz do projeto é montada somente leitura em `/work`; `/out` é um diretório de saída no host:
 
 ```bash
-make --no-print-directory -j1 -f Makefile.physical finish \
-  PLATAFORMA=sky130hd RUN_ID=joao_sky130hd_02 \
-  PHYSICAL_WORK_ROOT=/home/asic/ENGG56_FISICA_JOAO NUM_CORES=4
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e ORFS_HOME=/OpenROAD-flow-scripts \
+  -v "<raiz_do_projeto>:/work:ro" -v "<saida>:/out" -w /work openroad/orfs:26Q4-174-gf52850725 \
+  python3 Scripts/executar_fluxo_fisico.py --project-dir /work --platform sky130hd \
+    --run-id ref_sky130hd --work-root /out --jobs 4
+python3 -I Scripts/coletar_resultados_fisicos.py --work-home <saida>/ref_sky130hd/sky130hd \
+  --platform sky130hd --output-dir SinteseFisica/sky130hd/evidencias
 ```
 
-Seu diretório de trabalho era `/media/sf_TrabalhoFinal/ETAPA_4_JOAO_20261208/projeto_02`; o caminho identifica a execução original e não é uma dependência fixa do repositório. Os resultados ficam, por padrão, em `$HOME/ENGG56_FISICA_JOAO/<RUN_ID>/sky130hd`. Para escolher outra raiz, forneça `PHYSICAL_WORK_ROOT` em todos os comandos da mesma execução.
+Os sete comandos `make`, horários e códigos de saída estão em `execucao.json`. Nos JSONs de evidência, caminhos do host foram trocados por `<raiz_do_projeto>`; `/work`, `/out` e `/OpenROAD-flow-scripts` são caminhos do contêiner. O fluxo completo levou cerca de 1,5 minuto.
 
 O wrapper guarda os hashes das entradas e recusa uma retomada com arquivos alterados ou sem o marcador de execução esperado. Use um identificador novo nessas situações; não há alvo de limpeza destrutiva. `synth` é a síntese necessária à implementação física e não substitui o entregável independente de síntese lógica (`SinteseLogica/`).
 
-Para abrir o banco final em uma sessão gráfica da VM, com os resultados originais disponíveis:
+Para abrir o banco final de uma execução feita na VM, em uma sessão gráfica, com os resultados disponíveis:
 
 ```bash
-make -f Makefile.physical gui PLATAFORMA=sky130hd RUN_ID=joao_sky130hd_02
+make -f Makefile.physical gui PLATAFORMA=sky130hd RUN_ID=<RUN_ID>
 ```
 
 O alvo carrega o design por `gui_final` do ORFS. Para uma nova execução, use o seu novo identificador.

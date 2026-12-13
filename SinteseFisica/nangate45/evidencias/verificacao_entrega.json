@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "platform": "nangate45",
-  "run_id": "joao_nangate45_02",
+  "run_id": "ref_nangate45_m20",
   "stages_passed": 7,
   "manifest_files_checked": 90,
   "current_inputs_match_executed": true,
@@ -33,7 +33,7 @@
   "drc_routing": 0,
   "invalid_startpoint_warnings": 0,
   "final_hook_read_only": true,
-  "gds_bytes": 1951260,
+  "gds_bytes": 1953384,
   "gds_structures": 57,
   "gds_all_structure_references_resolved": true,
   "scope": "Conferência automática dos artefatos; não substitui revisão de outro integrante nem signoff físico"
