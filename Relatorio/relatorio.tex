@@ -75,7 +75,7 @@
 
 O enunciado~\cite{enunciado} pede um circuito digital, em um único die, que captura 16 palavras de 16 bits por uma interface valid/ready no domínio \cod{CLK_A}, transfere o bloco ao domínio \cod{CLK_B} por um handshake REQ/ACK de quatro fases e, depois da recepção completa, entrega as palavras por outra interface valid/ready. Os dois clocks são independentes, sem relação de frequência ou fase. O projeto foi descrito em SystemVerilog, simulado com Icarus Verilog~\cite{iverilog}, sintetizado com Yosys~\cite{yosys} e implementado com OpenROAD/ORFS~\cite{orfs} nas plataformas Nangate45~\cite{nangate} e Sky130HD~\cite{sky130}, conforme o Guia~\cite{guia}.
 
-Os números são lidos de arquivos do repositório entregue~\cite{repo}, com a fonte entre colchetes e caminho abreviado; as exceções (a reexecução com OpenROAD 26Q4-2853 e duas leituras de potência da Sky130HD, sem log no repositório) estão declaradas nas Seções~\ref{sec:versao} e~\ref{sec:potencia}. As tabelas de resultados foram geradas por script a partir desses arquivos. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
+Os números são lidos de arquivos do repositório entregue~\cite{repo}, com a fonte entre colchetes e caminho abreviado; as exceções (as reexecuções de conferência com OpenROAD 26Q4-2853 e duas leituras de potência da Sky130HD fora do fluxo, sem log no repositório) estão declaradas nas Seções~\ref{sec:versao} e~\ref{sec:potencia}. As tabelas de resultados foram geradas por script a partir desses arquivos. A Tabela~\ref{tab:matriz} liga cada requisito à evidência e à seção.
 
 \begin{table}[!htb]\centering\footnotesize
 \caption[Requisitos do enunciado e evidências]{Requisitos do enunciado e onde estão as evidências.}\label{tab:matriz}
@@ -267,17 +267,25 @@ DFFS_X1 \u_reset_b.reset_ff2$_DFF_PP1_ (.CK(CLK_B),
   \input{tabelas/tab_netlist}
 \end{table}
 
-\textbf{Limites.} O ABC não recebe o período de clock nesta versão do ORFS (\cod{abc} sem \cod{-D}); a temporização só é avaliada na STA. Os esquemáticos \cod{view_rtl}/\cod{view_mapped} do Guia~\cite{guia} não foram gerados.
+\textbf{Esquemáticos.} Os equivalentes de \cod{view_rtl}/\cod{view_mapped} do Guia~\cite{guia} foram gerados em arquivo (DOT, SVG e PNG) em \cod{SinteseLogica/esquematicos/}, por \cod{SinteseLogica/scripts/gerar_esquematicos.sh}: topo em blocos, FSMs, sincronizadores em RTL e mapeados, e um recorte da netlist do ORFS com os 8 FF de sincronização. A Figura~\ref{fig:esq} mostra os sincronizadores mapeados na Nangate45.
+
+\begin{figure}[!htb]\centering
+  \includegraphics[width=\linewidth]{../SinteseLogica/esquematicos/mapped_nangate45_cdc_sync.png}\par\smallskip
+  \includegraphics[width=\linewidth]{../SinteseLogica/esquematicos/mapped_nangate45_reset_sync.png}
+  \caption[Esquemáticos mapeados dos sincronizadores (Nangate45)]{Esquemáticos \cod{view_mapped} (Yosys, Nangate45) de \cod{cdc_sync} (acima) e \cod{reset_sync} (abaixo), da síntese independente do Guia, sem os scripts do ORFS. Os dois FF em cadeia são \cod{DFFR_X1} (reset para 0) e \cod{DFFS_X1} (set para 1); os \cod{INV_X1} existem porque \cod{RN}/\cod{SN} são ativos em baixo. Na netlist do ORFS, achatada, o reset dos FF vem direto do \cod{QN} de \cod{reset_ff2} (trecho acima).}\label{fig:esq}
+\end{figure}
+
+\textbf{Limites.} O ABC não recebe o período de clock nesta versão do ORFS (\cod{abc} sem \cod{-D}); a temporização só é avaliada na STA.
 
 % =================================================================
 \section{Síntese física (OpenROAD)}\label{sec:fisica}
 
 \begin{resumo}
-O fluxo completou nas duas plataformas sem violações na versão de referência (OpenROAD 26Q4-518): setup com mais de 9\,ns de folga, TNS zero, sem DRC, antena ou violação elétrica. O ponto frágil é o \emph{removal} do reset na Nangate45 (+2,1\,ps), negativo em outra versão (Seção~\ref{sec:versao}).
+O fluxo completou nas duas plataformas sem violações: setup com mais de 9\,ns de folga, TNS zero, sem DRC, antena ou violação elétrica. Na Nangate45, o \emph{removal} do reset fecha com +33,8\,ps graças a uma margem explícita de reparo de hold de 20\,ps; sem ela, fechava por cerca de 2\,ps e dependia da versão do OpenROAD (Seção~\ref{sec:versao}).
 \end{resumo}
 
 \subsection{Fluxo e configuração}
-ORFS e OpenROAD 26Q4-518, versões da VM~\cite{vm}, via \cod{Makefile.physical}, etapas \emph{synth} a \emph{finish}, todas com código de saída zero \fonte{SinteseFisica/*/evidencias/execucao.json}. Os dois \cod{config.mk} diferem só em \cod{PLATFORM}: utilização inicial 30\,\%, densidade 0,45, margem core–die 10\,µm, razão de aspecto 1, sem varredura. Pinos do domínio A na borda inferior, do B à direita e RESET à esquerda; CTS com árvores separadas (292 e 295 \emph{sinks} na Nangate45). Um \emph{hook} (\cod{post_final.tcl}) exporta relatórios por clock, do barramento e de recovery/removal.
+Imagem Docker \cod{openroad/orfs:26Q4-174-gf52850725}, com o ORFS \cod{f52850725}, o commit da VM~\cite{vm}, via \cod{Makefile.physical}, etapas \emph{synth} a \emph{finish}, todas com código de saída zero; \cod{execucao.json} registra imagem, comando e o sha256 do SDC \fonte{SinteseFisica/*/evidencias/execucao.json}. Sem margem de hold, essa imagem reproduz exatamente a evidência gerada na VM (OpenROAD 26Q4-518), e a Sky130HD regenerada dá os mesmos números. Os dois \cod{config.mk} diferem em \cod{PLATFORM} e em \cod{HOLD_SLACK_MARGIN = 0.02} (20\,ps), só na Nangate45 (Seção~\ref{sec:versao}); de resto: utilização inicial 30\,\%, densidade 0,45, margem core–die 10\,µm, razão de aspecto 1, sem varredura. Pinos do domínio A na borda inferior, do B à direita e RESET à esquerda; CTS com árvores separadas (292 e 295 \emph{sinks} na Nangate45). Um \emph{hook} (\cod{post_final.tcl}) exporta relatórios por clock, do barramento e de recovery/removal.
 
 \subsection{Restrições (SDC)}\label{sec:sdc}
 Os SDCs de plataforma carregam o arquivo comum \cod{restricoes_cdc.tcl}, de \cod{SinteseFisica/comum/}, resumido na Tabela~\ref{tab:sdc}. \cod{CLK_A} (20\,ns) e \cod{CLK_B} (30\,ns) são declarados separadamente; os atrasos de interface (máximo 4\,ns em A e 6\,ns em B, mínimo 0,5\,ns, carga de 10\,fF) são hipóteses acadêmicas. \textbf{Não há \cod{set_clock_groups}} nem exclusão ampla entre os domínios: o material da disciplina~\cite{slide13} apresenta o \cod{set_false_path} amplo, mas o enunciado pede tratá-lo com cuidado, e por isso as exclusões são pontuais.
@@ -299,21 +307,21 @@ A linha 192 (\cod{set_input_delay} 0 em RESET) só satisfaz o \cod{check_setup};
 \end{table}
 
 \subsection{Temporização, removal e sensibilidade à versão}\label{sec:versao}
-Setup fecha com folga (pior +9,76 e +9,10\,ns, no grupo do barramento), TNS de setup e hold é zero, e não há DRC do roteador, antena nem violação de slew/cap/fanout \fonte{6_report.json, 5_2_route.json}. O caminho máximo do barramento chega em 0,205\,ns (Nangate45) e 0,645\,ns (Sky130HD), contra 10\,ns \fonte{cdc_bundled_max.rpt}.
+Setup fecha com folga (pior +9,76 e +9,10\,ns, no grupo do barramento), TNS de setup e hold é zero, e não há DRC do roteador, antena nem violação de slew/cap/fanout \fonte{6_report.json, 5_2_route.json}. O caminho máximo do barramento chega em 0,203\,ns (Nangate45) e 0,645\,ns (Sky130HD), contra 10\,ns \fonte{cdc_bundled_max.rpt}.
 
-Na Nangate45, o pior “hold” do \cod{6_report.json} (+2,1\,ps) é o \emph{removal} da liberação do reset do domínio A até um FF de \cod{DATA_LINK}, obtido com buffers de hold, só no corner típico; o pior hold de dado é +30\,ps. Na Sky130HD: removal +342\,ps, hold de dado +291\,ps \fonte{cdc_recovery_removal.rpt, timing_CLK_*_min.rpt}.
+Na Nangate45, o pior \emph{removal} (+33,8\,ps) vai da liberação do reset do domínio B a um FF de \cod{output_count}, por uma cadeia de buffers de hold; o pior hold de dado (+30,1\,ps, o “hold” do \cod{6_report.json}) é interno ao \cod{reset_sync} do domínio A; ambos só no corner típico. Na Sky130HD: removal +342\,ps, hold de dado +291\,ps \fonte{cdc_recovery_removal.rpt, timing_CLK_*_min.rpt}.
 
-\textbf{O removal da Nangate45 é sensível à versão:} com OpenROAD 26Q4-2853 e o SDC entregue fica em $-3{,}1$\,ps (TNS $-9{,}3$\,ps, 7 violações), contra +2,1\,ps na 26Q4-518; a Sky130HD fecha nas duas. Margem explícita de hold e análise multi-corner seriam o tratamento adequado.
+\textbf{Margem de hold e sensibilidade à versão.} Com a margem padrão do ORFS (zero), o reparo de hold do CTS mira folga zero sobre parasitas estimados e não há reparo após o roteamento: o removal da Nangate45 terminava em +2,1\,ps na versão da VM e em $-3{,}1$\,ps (TNS $-9{,}3$\,ps, 7 violações) com OpenROAD 26Q4-2853. Por isso foi adotada \cod{HOLD_SLACK_MARGIN = 0.02} no \cod{config.mk} da Nangate45: o reparo insere 15 buffers de hold no CTS e o removal fica em +33,8\,ps; com o mesmo \cod{config.mk}, o 26Q4-2853 fecha com +30,6\,ps e nenhuma violação (conferência sem log no repositório). Na Sky130HD não há hold a reparar e a margem não muda nada.
 
 \subsection{Potência, avisos e proveniência}\label{sec:potencia}
-\textbf{Potência} é estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW (Nangate45) e 2,558\,mW (Sky130HD). Na Sky130HD o valor não se reproduz (2,26 e 2,2275\,mW em reproduções sem log no repositório) e é tratado como faixa indicativa 2,23–2,56\,mW.
+\textbf{Potência} é estimativa do OpenSTA com atividade padrão, sem VCD/SAIF: 0,366\,mW (Nangate45) e 2,558\,mW (Sky130HD). A Sky130HD regenerada reproduz 2,558\,mW, mas leituras fora do fluxo deram 2,26\,mW (sessão do STA com aviso de não convergência da atividade) e 2,2275\,mW (OpenROAD 26Q4-2853), sem log no repositório; o valor é tratado como faixa indicativa 2,23–2,56\,mW.
 
 \textbf{Avisos.} O 0/0 do \cod{6_report.json} vale só para a etapa \emph{finish}; nos logs de todas as etapas há 579 avisos na Nangate45 (572 RSZ-0104, saídas sem carga) e 33 na Sky130HD, nenhum erro (nota c da Tabela~\ref{tab:comp}).
 
-\textbf{Proveniência.} As evidências foram geradas com 26Q4-518 e com o SDC anterior à linha 192 (sem efeito de temporização, Seção~\ref{sec:sdc}); uma reprodução controlada deu folgas idênticas com e sem a linha, sem log no repositório.
+\textbf{Proveniência.} As evidências das duas plataformas foram geradas com o SDC entregue e o \cod{config.mk} atual, na mesma imagem.
 
 \subsection{Layout final}
-A Figura~\ref{fig:layout} mostra o layout final; fillers (3.648 e 6.891) ocupam o core fora das células. GDS, DEF, ODB, netlist, SDC exportado e SPEF estão em \cod{SinteseFisica/<plataforma>/evidencias/artefatos/results/}.
+A Figura~\ref{fig:layout} mostra o layout final; fillers (3.647 e 6.891) ocupam o core fora das células. GDS, DEF, ODB, netlist, SDC exportado e SPEF estão em \cod{SinteseFisica/<plataforma>/evidencias/artefatos/results/}.
 
 \begin{figure}[!htb]\centering
   \includegraphics[width=0.48\linewidth]{figuras/layout_nangate45_all.png}\hfill
@@ -327,46 +335,46 @@ A Figura~\ref{fig:layout} mostra o layout final; fillers (3.648 e 6.891) ocupam 
   \item No barramento, verifica só o atraso máximo absoluto (10\,ns): não a ordem dado/REQ (REQ está em \emph{false path}) nem a retenção (\cod{set_min_delay} 0 é trivial: chegada mínima de 0,179\,ns na Nangate45). Essas propriedades vêm do protocolo e só foram verificadas em simulação RTL.
   \item Os fios REQ/ACK até \cod{sync_ff1} não têm limite de atraso (alternativa não adotada, Seção~\ref{sec:sdc}).
   \item Corner típico único: sem MCMM, LVS, signoff de foundry ou verificação CDC estrutural dedicada; DRC zero é do roteador.
-  \item O \cod{check_setup} do fluxo roda só no floorplan; sobre os artefatos finais (fora do fluxo, OpenROAD 2853) só acusou RESET sem atraso de entrada, resolvido pela linha 192.
+  \item O \cod{check_setup} do fluxo roda só no floorplan; sobre os artefatos finais (fora do fluxo, na mesma imagem) não emite avisos; o de RESET sem atraso de entrada foi resolvido pela linha 192.
 \end{itemize}
 
 % =================================================================
 \section{\texorpdfstring{Comparação Nangate45 $\times$ Sky130HD}{Comparação Nangate45 × Sky130HD}}\label{sec:comp}
 
-Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangate45 típica, 1,1\,V; Sky130HD TT, 25\,°C, 1,8\,V). A Tabela~\ref{tab:comp} reúne os resultados.
+Mesmo RTL, SDC, períodos e floorplan; diferem a biblioteca e o processo (Nangate45 típica, 1,1\,V; Sky130HD TT, 25\,°C, 1,8\,V) e a margem de reparo de hold, neutra na Sky130HD. A Tabela~\ref{tab:comp} reúne os resultados.
 
 \begin{table}[!htb]\centering\captionsetup{skip=2pt}
-  \caption[Comparação entre Nangate45 e Sky130HD]{Comparação entre as plataformas (OpenROAD 26Q4-518, corner típico). Fontes: relatórios e logs de cada plataforma em \cod{SinteseFisica/}.}\label{tab:comp}
+  \caption[Comparação entre Nangate45 e Sky130HD]{Comparação entre as plataformas (ORFS \cod{f52850725}, corner típico; Nangate45 com margem de reparo de hold de 20\,ps). Fontes: relatórios e logs de cada plataforma em \cod{SinteseFisica/}.}\label{tab:comp}
   \input{tabelas/tab_comparativa}
 \end{table}
 
-\textbf{Área.} A área de células é 5,12$\times$ maior na Sky130HD com quase o mesmo número de células (2.263 contra 2.271). Os 587 FF respondem por 67,9\,\% da diferença (4,62 contra 29,41\,µm² por FF). A razão sequencial (6,36$\times$) supera a combinacional (2,45$\times$) em parte por mapeamento: o mux de \emph{enable} está dentro do \cod{edfxtp_1} na Sky130HD e é um \cod{MUX2} separado na Nangate45. Core (4,53$\times$) e die (3,89$\times$) crescem menos porque o floorplan segue a área sintetizada com a mesma meta de 30\,\% e margem fixa; a utilização final da Sky130HD é maior (35,6 contra 31,5\,\%) porque CTS e reparo acrescentaram 17\,\% de área, contra 3\,\%.
+\textbf{Área.} A área de células é 5,12$\times$ maior na Sky130HD com quase o mesmo número de células (2.263 contra 2.272). Os 587 FF respondem por 67,9\,\% da diferença (4,62 contra 29,41\,µm² por FF). A razão sequencial (6,36$\times$) supera a combinacional (2,45$\times$) em parte por mapeamento: o mux de \emph{enable} está dentro do \cod{edfxtp_1} na Sky130HD e é um \cod{MUX2} separado na Nangate45. Core (4,53$\times$) e die (3,89$\times$) crescem menos porque o floorplan segue a área sintetizada com a mesma meta de 30\,\% e margem fixa; a utilização final da Sky130HD é maior (35,6 contra 31,5\,\%) porque CTS e reparo acrescentaram 17\,\% de área, contra 3\,\%.
 
-\textbf{Temporização.} As folgas de setup só mostram que 20/30\,ns é folgado; não medem o limite do projeto. O \emph{fmax} (226/156\,MHz na Nangate45, 163/129\,MHz na Sky130HD, CLK\_A/CLK\_B) é coerente com células mais lentas na Sky130HD. No hold ocorre o inverso: centenas de ps na Sky130HD, dezenas de ps (dados) e poucos ps (removal) na Nangate45, cujas células rápidas deixam os caminhos curtos dependentes do reparo de hold.
+\textbf{Temporização.} As folgas de setup só mostram que 20/30\,ns é folgado; não medem o limite do projeto. O \emph{fmax} (226/156\,MHz na Nangate45, 163/129\,MHz na Sky130HD, CLK\_A/CLK\_B) é coerente com células mais lentas na Sky130HD. No hold ocorre o inverso: centenas de ps na Sky130HD e cerca de 30\,ps na Nangate45, cujas células rápidas deixam os caminhos curtos (dados e removal) dependentes do reparo de hold e da sua margem.
 
 \textbf{Potência.} A razão de 6,1 a 7,0$\times$ reflete tensão (1,8 contra 1,1\,V) e capacitâncias maiores; com atividade padrão, é indicativa.
 
 % =================================================================
 \section{Dificuldades e trabalho futuro}\label{sec:dific}
 
-\textbf{Dificuldades.} (i) SDC: acertar os pontos de origem do \cod{set_max_delay} e a unidade de carga de cada biblioteca exigiu iterações. (ii) Métricas: o “hold WS” da Nangate45 só foi entendido como removal ao abrir o caminho. (iii) Reprodutibilidade: fora da VM, com OpenROAD mais novo, o removal da Nangate45 mudou de sinal e a potência da Sky130HD mudou (Seções~\ref{sec:versao} e~\ref{sec:potencia}).
+\textbf{Dificuldades.} (i) SDC: acertar os pontos de origem do \cod{set_max_delay} e a unidade de carga de cada biblioteca exigiu iterações. (ii) Métricas: o “hold WS” da Nangate45 só foi entendido como removal ao abrir o caminho. (iii) Reprodutibilidade: com OpenROAD mais novo, o removal da Nangate45 mudou de sinal até a adoção da margem de reparo de hold, e a potência da Sky130HD variou (Seções~\ref{sec:versao} e~\ref{sec:potencia}).
 
 \textbf{Limitações} estão declaradas uma vez, onde se aplicam: arquitetura na Seção~\ref{sec:arq}, verificação na Seção~\ref{sec:lacunas}, STA e implementação física nas Seções~\ref{sec:versao}–\ref{sec:limsta}.
 
-\textbf{Trabalho futuro.} Margem de hold e análise multi-corner na Nangate45; \cod{set_max_delay} nos fios REQ/ACK; VCD/SAIF no \cod{report_power}; MTBF com parâmetros das células e simulação pós-layout com SDF; \emph{backpressure} no meio do bloco e deriva de fase no testbench oficial; varredura de utilização.
+\textbf{Trabalho futuro.} Análise multi-corner, sobretudo das folgas de hold e removal da Nangate45; \cod{set_max_delay} nos fios REQ/ACK; VCD/SAIF no \cod{report_power}; MTBF com parâmetros das células e simulação pós-layout com SDF; \emph{backpressure} no meio do bloco e deriva de fase no testbench oficial; varredura de utilização.
 
 % =================================================================
 \section{Conclusão e reprodução}\label{sec:concl}
 
-\textbf{Resultados.} O circuito implementa a especificação com duas FSMs, bancos de registradores, sincronizadores de 2 FF só em REQ/ACK, barramento bundled-data e reset por domínio. Em simulação RTL passaram 63 execuções de integração, 57 unitárias, 120 de estresse e 432 de metaestabilidade emulada, e os 19 mutantes foram detectados. A síntese lógica dá 587 FF. O fluxo físico terminou nas duas plataformas sem violações na versão de referência, com o SDC excluindo só os D dos primeiros FF de REQ/ACK e os sets dos sincronizadores de reset.
+\textbf{Resultados.} O circuito implementa a especificação com duas FSMs, bancos de registradores, sincronizadores de 2 FF só em REQ/ACK, barramento bundled-data e reset por domínio. Em simulação RTL passaram 63 execuções de integração, 57 unitárias, 120 de estresse e 432 de metaestabilidade emulada, e os 19 mutantes foram detectados. A síntese lógica dá 587 FF. O fluxo físico terminou nas duas plataformas sem violações, com o SDC excluindo só os D dos primeiros FF de REQ/ACK e os sets dos sincronizadores de reset, e com margem de reparo de hold de 20\,ps na Nangate45.
 
-\textbf{O que não foi provado.} Ausência de metaestabilidade e correção física; o removal da Nangate45 em outra versão da ferramenta (Seção~\ref{sec:versao}).
+\textbf{O que não foi provado.} Ausência de metaestabilidade e correção física; as folgas de hold e removal fora do corner típico (Seção~\ref{sec:limsta}).
 
 \textbf{Reprodução} (na raiz do repositório):
 \begin{itemize}
   \item verificação: \cod{make -f Makefile.simulation all}; os 13 mutantes dos sincronizadores, com \cod{bash Verificacao/unitarios_cdc/run.sh --mutantes};
-  \item síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh};
-  \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e o alvo \cod{reports} com o mesmo \cod{RUN_ID}.
+  \item síntese lógica: \cod{bash SinteseLogica/scripts/sintese_logica.sh}; esquemáticos: \cod{bash SinteseLogica/scripts/gerar_esquematicos.sh};
+  \item síntese física: \cod{make -f Makefile.physical finish PLATAFORMA=nangate45 RUN_ID=<novo>} (idem \cod{sky130hd}) e o alvo \cod{reports} com o mesmo \cod{RUN_ID}; a margem de hold já está no \cod{config.mk} da Nangate45.
 \end{itemize}
 
 

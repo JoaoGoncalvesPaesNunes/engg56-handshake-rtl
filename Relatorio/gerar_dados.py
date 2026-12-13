@@ -9,7 +9,7 @@ Lê somente arquivos de evidência já versionados no projeto (JSON de métricas
 ORFS, relatórios OpenSTA, inventários do Yosys, resumos de verificação, SDC) e
 escreve em Relatorio/tabelas/ e Relatorio/graficos/. Determinístico: sem datas,
 sem aleatoriedade, ordem fixa. Nenhum número é digitado à mão, exceto as ressalvas
-já declaradas nos READMEs (removal na versão 2853, faixa de potência da Sky130HD);
+já declaradas nos READMEs (removal sem margem e na versão 2853, faixa de potência da Sky130HD);
 para estas, o script confere que a frase-fonte existe no README e aborta se não existir.
 
 Cada arquivo gerado começa com comentários `% fonte: <arquivo>`.
@@ -141,6 +141,8 @@ def tabela_comparativa():
     exigir(rd_n, "OpenROAD `26Q4-2853`", S["nangate45"]["readme"])
     exigir(rd_n, "OpenROAD `26Q4-518`", S["nangate45"]["readme"])
     exigir(rd_n, "+2,1 ps", S["nangate45"]["readme"])
+    exigir(rd_n, "removal **+30,6 ps**", S["nangate45"]["readme"])
+    exigir(rd_n, "`HOLD_SLACK_MARGIN = 0.02`", S["nangate45"]["readme"])
     exigir(rd_s, "**2,23 a 2,56 mW**", S["sky130hd"]["readme"])
     exigir(rd_s, "2,2275 mW", S["sky130hd"]["readme"])
     exigir(rd_n, "hold WS +0,18 ns", S["nangate45"]["readme"])
@@ -197,7 +199,7 @@ def tabela_comparativa():
         razao(g(n, "finish__design__instance__count__stdcell"), g(s, "finish__design__instance__count__stdcell"), 2))
     ks = "finish__design__instance__count__class:sequential_cell"
     lin("Células sequenciais", num(g(n, ks)), num(g(s, ks)), razao(g(n, ks), g(s, ks), 2))
-    grupo("Temporização (corner típico, OpenROAD 26Q4-518)")
+    grupo("Temporização (corner típico, ORFS f52850725)")
     lin("Setup: pior folga global", si(g(n, "finish__timing__setup__ws"), "ns", 2, True),
         si(g(s, "finish__timing__setup__ws"), "ns", 2, True))
     lin("Setup: pior folga em CLK\\_A", si(M[n]["setupA"], "ns", 2, True), si(M[s]["setupA"], "ns", 2, True))
@@ -208,7 +210,7 @@ def tabela_comparativa():
     lin("Hold de dado em CLK\\_B", si(M[n]["holdB"] * 1000, "ps", 1, True), si(M[s]["holdB"] * 1000, "ps", 1, True))
     lin("Hold: DATA\\_LINK", si(M[n]["bund_hold"] * 1000, "ps", 1, True),
         si(M[s]["bund_hold"] * 1000, "ps", 1, True))
-    lin("Removal do reset (pior), evidência 518", si(M[n]["removal"] * 1000, "ps", 1, True),
+    lin("Removal do reset (pior)", si(M[n]["removal"] * 1000, "ps", 1, True),
         si(M[s]["removal"] * 1000, "ps", 1, True), nota="\\textsuperscript{a}")
     lin("Recovery do reset (pior)", si(M[n]["recovery"], "ns", 2, True), si(M[s]["recovery"], "ns", 2, True))
     lin("TNS de setup / hold", "0 / 0" if g(n, "finish__timing__setup__tns") == 0 and g(n, "finish__timing__hold__tns") == 0 else "ver JSON",
@@ -223,7 +225,7 @@ def tabela_comparativa():
     lin("Potência total (fluxo ORFS)", si(g(n, "finish__power__total") * 1e3, "mW", 3),
         si(g(s, "finish__power__total") * 1e3, "mW", 3),
         razao(g(n, "finish__power__total"), g(s, "finish__power__total"), 1), nota="\\textsuperscript{b}")
-    pw = lambda p, k: f"\\num[round-mode=figures,round-precision=3,group-digits=none]{{{g(p, k) * 1e6!r}}}"
+    pw = lambda p, k: f"\\num[round-mode=figures,round-precision=3,group-digits=none]{{{g(p, k) * 1e6:.6g}}}"
     lin("\\quad interna / chaveamento / fuga (\\si{\\micro\\watt})",
         f"{pw(n,'finish__power__internal__total')} / {pw(n,'finish__power__switching__total')} / {pw(n,'finish__power__leakage__total')}",
         f"{pw(s,'finish__power__internal__total')} / {pw(s,'finish__power__switching__total')} / {pw(s,'finish__power__leakage__total')}")
@@ -248,7 +250,7 @@ def tabela_comparativa():
     L.append("\\par\\vspace{1pt}")
     L.append("{\\footnotesize\\raggedright")
     rsz = dict(AV[n][2]).get("RSZ-0104", 0)
-    L.append("\\textsuperscript{a}~Na Nangate45 é \\emph{removal} do reset, não hold de dado; com OpenROAD 26Q4-2853 fica em $-3{,}1$\\,ps na Nangate45 (Seção~\\ref{sec:versao}).\\par")
+    L.append("\\textsuperscript{a}~Na Nangate45, com margem de reparo de hold de 20\\,ps; sem ela, +2,1\\,ps nesta versão e $-3{,}1$\\,ps com OpenROAD 26Q4-2853 (Seção~\\ref{sec:versao}).\\par")
     L.append("\\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; indicativa. Em reproduções, 0,366–0,369\\,mW e 2,23–2,56\\,mW (razão 6,1 a 7,0; Seção~\\ref{sec:potencia}).\\par")
     L.append(f"\\textsuperscript{{c}}~Todas as etapas; o 0/0 da linha anterior é só da etapa \\emph{{finish}}. Na Nangate45, {rsz} são RSZ-0104 (saídas sem carga); "
              "as demais classes são informativas do fluxo.\\par")

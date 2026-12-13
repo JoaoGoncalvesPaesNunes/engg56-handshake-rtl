@@ -1,0 +1,168 @@
+
+26. Printing statistics.
+
+=== handshake_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+       63 wire bits
+       18 public wires
+       63 public wire bits
+       11 ports
+       41 port bits
+        6 submodules
+        2   cdc_sync
+        1   receiver
+        2   reset_sync
+        1   sender
+
+=== receiver ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      969 wires
+     1256 wire bits
+       29 public wires
+      312 public wire bits
+       10 ports
+       40 port bits
+      940 cells
+        5   AND2_X1
+        5   AND3_X1
+        5   AND4_X1
+       23   AOI21_X1
+       44   AOI221_X1
+        7   AOI222_X1
+       83   AOI22_X1
+       34   DFFR_X1
+        1   DFFS_X1
+      256   DFF_X1
+       51   INV_X1
+      257   MUX2_X1
+       52   NAND2_X1
+       30   NAND3_X1
+        2   NAND4_X1
+       24   NOR2_X1
+        5   NOR3_X1
+       28   OAI21_X1
+        7   OAI221_X1
+        3   OAI222_X1
+        6   OAI22_X1
+        7   OR2_X1
+        4   XNOR2_X1
+        1   XOR2_X1
+
+=== sender ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      960 wires
+     1251 wire bits
+       27 public wires
+      310 public wire bits
+        8 ports
+       38 port bits
+      934 cells
+        3   AND2_X1
+        1   AND3_X1
+        1   AND4_X1
+        6   AOI211_X1
+       32   AOI21_X1
+       73   AOI221_X1
+       10   AOI222_X1
+        7   AOI22_X1
+       31   DFFR_X1
+        1   DFFS_X1
+      256   DFF_X1
+       84   INV_X1
+      301   MUX2_X1
+       44   NAND2_X1
+       15   NAND3_X1
+       13   NOR2_X1
+       46   OAI21_X1
+        4   OR3_X1
+        6   XNOR2_X1
+
+=== cdc_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+       10 wire bits
+        6 public wires
+        6 public wire bits
+        4 ports
+        4 port bits
+        4 cells
+        2   DFFR_X1
+        2   INV_X1
+
+=== reset_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+        9 wire bits
+        5 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        4 cells
+        2   DFFS_X1
+        2   INV_X1
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1890 handshake_top
+        4 cdc_sync
+      940 receiver
+        4 reset_sync
+      934 sender
+
+        +----------Count including submodules.
+        | 
+     1985 wires
+     2608 wire bits
+       96 public wires
+      707 public wire bits
+       43 ports
+      133 port bits
+        - memories
+        - memory bits
+        - processes
+     1890 cells
+        8   AND2_X1
+        6   AND3_X1
+        6   AND4_X1
+        6   AOI211_X1
+       55   AOI21_X1
+      117   AOI221_X1
+       17   AOI222_X1
+       90   AOI22_X1
+       69   DFFR_X1
+        6   DFFS_X1
+      512   DFF_X1
+      143   INV_X1
+      558   MUX2_X1
+       96   NAND2_X1
+       45   NAND3_X1
+        2   NAND4_X1
+       37   NOR2_X1
+        5   NOR3_X1
+       74   OAI21_X1
+        7   OAI221_X1
+        3   OAI222_X1
+        6   OAI22_X1
+        7   OR2_X1
+        4   OR3_X1
+       10   XNOR2_X1
+        1   XOR2_X1
+        6 submodules
+        2   cdc_sync
+        1   receiver
+        2   reset_sync
+        1   sender
+

@@ -139,7 +139,7 @@ O atributo `ASYNC_REG` do RTL não muda o mapeamento no Yosys; o que garante a c
 
 ## Síntese genérica × mapeada
 
-O Guia do professor (§4.1 e §4.2) distingue a **síntese genérica** (`view_rtl`: o RTL já em recursos inferidos, sem biblioteca) do **mapeamento tecnológico** (`view_mapped`: células da Liberty). O script [`scripts/sintese_generica.ys`](scripts/sintese_generica.ys) faz a primeira com o mesmo Yosys, em `synth -top handshake_top -flatten`, com e sem o passo `fsm` (`-nofsm`); o mapeamento é a etapa `synth` do ORFS (seções anteriores). Saídas em [`generica/`](generica/). Não foram gerados os esquemáticos gráficos (`view_rtl`/`view_mapped` do `Makefile.synth` do professor); a comparação abaixo é numérica.
+O Guia do professor (§4.1 e §4.2) distingue a **síntese genérica** (`view_rtl`: o RTL já em recursos inferidos, sem biblioteca) do **mapeamento tecnológico** (`view_mapped`: células da Liberty). O script [`scripts/sintese_generica.ys`](scripts/sintese_generica.ys) faz a primeira com o mesmo Yosys, em `synth -top handshake_top -flatten`, com e sem o passo `fsm` (`-nofsm`); o mapeamento é a etapa `synth` do ORFS (seções anteriores). Saídas em [`generica/`](generica/). Os esquemáticos gráficos equivalentes (`view_rtl`/`view_mapped`) foram gerados em arquivo em [`esquematicos/`](esquematicos/) por `bash SinteseLogica/scripts/gerar_esquematicos.sh` (ver [`esquematicos/README.md`](esquematicos/README.md)); a comparação abaixo é numérica.
 
 **Recursos inferidos de nível de palavra** (`synth -run begin:fine`, depois de `proc`, `fsm`, `opt`, `alumacc`, `share`; [`generica_A1_coarse_com_fsm.txt`](generica/generica_A1_coarse_com_fsm.txt) e [`generica_A2_coarse_sem_fsm.txt`](generica/generica_A2_coarse_sem_fsm.txt)):
 
@@ -189,7 +189,7 @@ O que o ABC recebe como restrição é só o arquivo `abc.constr` de cada plataf
 
 ## Limitações
 
-- **Esquemáticos e Makefile.synth**: o `Makefile.synth` desta entrega fica em `SinteseLogica/scripts/Makefile.synth` (não na raiz, e não é o do professor); não há alvos `view_rtl`/`view_mapped` e os esquemáticos gráficos correspondentes não foram gerados. A reprodução é por `bash SinteseLogica/scripts/sintese_logica.sh` (ou `make -f SinteseLogica/scripts/Makefile.synth synth`, que só chama o script). A síntese genérica e o mapeamento foram feitos pelo Yosys e documentados numericamente (seção "Síntese genérica × mapeada").
+- **Esquemáticos e Makefile.synth**: o `Makefile.synth` desta entrega fica em `SinteseLogica/scripts/Makefile.synth` (não na raiz, e não é o do professor); não há alvos `view_rtl`/`view_mapped`; os esquemáticos correspondentes são gerados em arquivo por `bash SinteseLogica/scripts/gerar_esquematicos.sh`, em [`esquematicos/`](esquematicos/). A reprodução é por `bash SinteseLogica/scripts/sintese_logica.sh` (ou `make -f SinteseLogica/scripts/Makefile.synth synth`, que só chama o script). A síntese genérica e o mapeamento foram feitos pelo Yosys e documentados numericamente (seção "Síntese genérica × mapeada").
 - **Netlist usada nos inventários**: `inventario.md` vem da **netlist de síntese** (`1_2_yosys.v`). O `inventario_pos_fisico.md` vem da `6_final.v` (pós-físico) e só difere em um ponto: dois bits de `transfer_count` na Sky130HD aparecem como `dfrtp_2` (3× `dfrtp_1` + 2× `dfrtp_2`), um redimensionamento do fluxo físico; na síntese são 5× `dfrtp_1`. As contagens de FF e a classificação dos muxes são idênticas nas duas.
 - **Sem estimativa de timing** na síntese (ver "Relação com as restrições de clock").
 

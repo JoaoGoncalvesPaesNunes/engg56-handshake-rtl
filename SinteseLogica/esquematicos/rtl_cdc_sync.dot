@@ -1,0 +1,24 @@
+digraph "cdc_sync" {
+label="cdc_sync";
+rankdir="LR";
+remincross=true;
+n1 [ shape=diamond, label="sync_ff2", color="black", fontcolor="black"];
+n2 [ shape=diamond, label="sync_ff1", color="black", fontcolor="black"];
+n3 [ shape=octagon, label="SYNC_OUT", color="black", fontcolor="black"];
+n4 [ shape=octagon, label="ASYNC_IN", color="black", fontcolor="black"];
+n5 [ shape=octagon, label="RESET_SYNC", color="black", fontcolor="black"];
+n6 [ shape=octagon, label="CLK", color="black", fontcolor="black"];
+c10 [ shape=record, label="{{<p7> ARST|<p6> CLK|<p8> D}|$391\n$adff|{<p9> Q}}",  ];
+c11 [ shape=record, label="{{<p7> ARST|<p6> CLK|<p8> D}|$394\n$adff|{<p9> Q}}",  ];
+x0 [shape=point, ];
+c11:p9:e -> n1:w [color="black", fontcolor="black", label=""];
+n1:e -> x0:w [color="black", fontcolor="black", label=""];
+c10:p9:e -> n2:w [color="black", fontcolor="black", label=""];
+n2:e -> c11:p8:w [color="black", fontcolor="black", label=""];
+x0:e -> n3:w [color="black", fontcolor="black", label=""];
+n4:e -> c10:p8:w [color="black", fontcolor="black", label=""];
+n5:e -> c10:p7:w [color="black", fontcolor="black", label=""];
+n5:e -> c11:p7:w [color="black", fontcolor="black", label=""];
+n6:e -> c10:p6:w [color="black", fontcolor="black", label=""];
+n6:e -> c11:p6:w [color="black", fontcolor="black", label=""];
+}

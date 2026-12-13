@@ -1,0 +1,32 @@
+digraph "reset_sync" {
+label="reset_sync";
+rankdir="LR";
+remincross=true;
+n5 [ shape=diamond, label="reset_ff2", color="black", fontcolor="black"];
+n6 [ shape=diamond, label="reset_ff1", color="black", fontcolor="black"];
+n7 [ shape=octagon, label="SYNC_RESET", color="black", fontcolor="black"];
+n8 [ shape=octagon, label="ASYNC_RESET", color="black", fontcolor="black"];
+n9 [ shape=octagon, label="CLK", color="black", fontcolor="black"];
+c12 [ shape=record, label="{{<p10> A}|$8006\nINV_X1|{<p11> ZN}}",  ];
+c13 [ shape=record, label="{{<p10> A}|$8007\nINV_X1|{<p11> ZN}}",  ];
+v0 [ label="1'0" ];
+c19 [ shape=record, label="{{<p14> CK|<p15> D|<p16> SN}|$1715\nDFFS_X1|{<p17> Q|<p18> QN}}",  ];
+c20 [ shape=record, label="{{<p14> CK|<p15> D|<p16> SN}|$1716\nDFFS_X1|{<p17> Q|<p18> QN}}",  ];
+x1 [shape=point, ];
+n1 [ shape=diamond, label="$6703" ];
+c19:p18:e -> n1:w [color="black", fontcolor="black", label=""];
+n2 [ shape=diamond, label="$6702" ];
+c20:p18:e -> n2:w [color="black", fontcolor="black", label=""];
+c12:p11:e -> c19:p16:w [color="black", fontcolor="black", label=""];
+c13:p11:e -> c20:p16:w [color="black", fontcolor="black", label=""];
+c20:p17:e -> n5:w [color="black", fontcolor="black", label=""];
+n5:e -> x1:w [color="black", fontcolor="black", label=""];
+c19:p17:e -> n6:w [color="black", fontcolor="black", label=""];
+n6:e -> c20:p15:w [color="black", fontcolor="black", label=""];
+x1:e -> n7:w [color="black", fontcolor="black", label=""];
+n8:e -> c12:p10:w [color="black", fontcolor="black", label=""];
+n8:e -> c13:p10:w [color="black", fontcolor="black", label=""];
+n9:e -> c19:p14:w [color="black", fontcolor="black", label=""];
+n9:e -> c20:p14:w [color="black", fontcolor="black", label=""];
+v0:e -> c19:p15:w [color="black", fontcolor="black", label=""];
+}

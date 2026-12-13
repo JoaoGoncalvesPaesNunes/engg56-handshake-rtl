@@ -1,4 +1,5 @@
-# Alvo mínimo de síntese lógica (não é o Makefile.synth do professor; não gera view_rtl/view_mapped).
+# Alvo mínimo de síntese lógica (não é o Makefile.synth do professor; sem alvos view_rtl/view_mapped:
+# os esquemáticos são gerados por scripts/gerar_esquematicos.sh).
 # Uso, na raiz do repositório:  make -f SinteseLogica/scripts/Makefile.synth synth
 SCRIPT_DIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 
