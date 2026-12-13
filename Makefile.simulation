@@ -19,7 +19,7 @@ COMMON = --project-dir "$(PROJECT_DIR)" --iverilog "$(IVERILOG)" --vvp "$(VVP)" 
 VERIFY_COMMON = $(COMMON) --cases "$(TEST_CASE)" --seeds "$(SEEDS)"
 
 # Alvos de verificacao: um identificador por invocacao; saidas pesadas ficam em
-# Simulacao/verificacao/<VRUN> (ignorado pelo Git). Use VRUN/RUN_ID novo a cada vez.
+# Simulacao/verificacao/<VRUN>. Use VRUN/RUN_ID novo a cada vez.
 VRUN := $(if $(RUN_ID),$(RUN_ID),verif_$(shell date +%Y%m%d_%H%M%S))
 VWORK := $(PROJECT_DIR)/Simulacao/verificacao/$(VRUN)
 # Executa o comando $(2), imprime o tempo gasto com o rotulo $(1) e propaga o codigo de saida.
@@ -42,7 +42,7 @@ help:
 	@echo "run        - Alias de sim; nao abre GUI automaticamente"
 	@echo ""
 	@echo "Alvos de verificacao (cada um sai com codigo != 0 se falhar):"
-	@echo "unit             - Unitarios sender e receiver (#13)"
+	@echo "unit             - Unitarios sender e receiver"
 	@echo "cdc-unit         - Unitarios reset_sync/cdc_sync (Verificacao/unitarios_cdc/run.sh)"
 	@echo "e2e              - Regressao de integracao (como regression; SEEDS=$(SEEDS))"
 	@echo "stress           - Estresse de clock (Scripts/estresse/executar_estresse.py)"
@@ -81,7 +81,7 @@ wave_receiver:
 wave_integration:
 	$(PYTHON) "$(VERIFY)" --project-dir "$(PROJECT_DIR)" --wave integration --gtkwave "$(GTKWAVE)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
 
-# ---- Alvos de verificacao (etapa 4f) ----
+# ---- Alvos de verificacao ----
 unit:
 	$(call TIMED,unit,$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench sender && $(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench receiver)
 cdc-unit:

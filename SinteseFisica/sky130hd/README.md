@@ -6,7 +6,7 @@ O registro [execucao.json](evidencias/execucao.json) documenta os comandos, hor�
 
 ## Ambiente e escolhas de implementação
 
-Foi utilizado o OpenROAD-flow-scripts no commit `f52850725e4ffe4030175328aa976cd8fb4943b9`, o mesmo da VM da disciplina, executado na imagem Docker `openroad/orfs:26Q4-174-gf52850725` (nela `openroad -version` imprime `unknown`; Yosys `0.68+post`). A execução anterior na VM (`joao_sky130hd_02`, 09/12/2026, OpenROAD `26Q4-518-gbc739caf43`, helper SDC antigo) e esta regeneração dão **os mesmos números** em todas as métricas (área, utilização, instâncias, slacks de setup/hold/removal/recovery, potência, DRC); DEF, netlist final e as vistas de layout `final_all`/`final_routing`/`final_placement` saíram idênticos byte a byte, e o `6_final.sdc` difere só pela linha `set_input_delay` de `RESET`. Imagem, comando e sha256 do SDC estão em `execucao.json`, campo `ambiente`. A biblioteca alvo é `sky130_fd_sc_hd__tt_025C_1v80.lib`, corner típico TT, 25 °C e tensão nominal de 1,8 V. As unidades publicadas pelo fluxo incluem **1 ns para tempo e 1 pF para capacitância**.
+Foi utilizado o OpenROAD-flow-scripts no commit `f52850725e4ffe4030175328aa976cd8fb4943b9`, o mesmo da VM da disciplina, executado na imagem Docker `openroad/orfs:26Q4-174-gf52850725` (nela `openroad -version` imprime `unknown`; Yosys `0.68+post`). A execução anterior na VM (`sky130hd_02`, 09/12/2026, OpenROAD `26Q4-518-gbc739caf43`, helper SDC antigo) e esta regeneração dão **os mesmos números** em todas as métricas (área, utilização, instâncias, slacks de setup/hold/removal/recovery, potência, DRC); DEF, netlist final e as vistas de layout `final_all`/`final_routing`/`final_placement` saíram idênticos byte a byte, e o `6_final.sdc` difere só pela linha `set_input_delay` de `RESET`. Imagem, comando e sha256 do SDC estão em `execucao.json`, campo `ambiente`. A biblioteca alvo é `sky130_fd_sc_hd__tt_025C_1v80.lib`, corner típico TT, 25 °C e tensão nominal de 1,8 V. As unidades publicadas pelo fluxo incluem **1 ns para tempo e 1 pF para capacitância**.
 
 | Parâmetro | Valor adotado |
 |---|---:|
@@ -117,7 +117,7 @@ Nos artefatos regenerados (SDC atual), o mesmo `check_setup -verbose`, rodado na
 
 `check_timing` não existe nesta versão (`invalid command name "check_timing"`); `check_setup` o substitui e cobre as mesmas classes (entradas sem delay, sem clock, endpoints sem restrição, loops, clocks gerados). Essas verificações foram rodadas fora do fluxo e não estão nos artefatos coletados.
 
-**Proveniência do SDC.** As evidências atuais foram geradas com o helper SDC entregue (`SinteseFisica/comum/restricoes_cdc.tcl`, sha256 `6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422`) e `handshake_top.sdc` sha256 `0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a`, registrados em `evidencias/execucao.json` (`inputs_before` e `ambiente.sdc_sha256`). A execução anterior `joao_sky130hd_02` usou o helper antigo (sha256 `650bc789…`), sem a linha `set_input_delay -clock CLK_A 0.0 [get_ports RESET]` (linha 192 do helper atual). A regeneração confirma que a linha não tem efeito de temporização: todas as métricas ficaram iguais.
+**Proveniência do SDC.** As evidências atuais foram geradas com o helper SDC entregue (`SinteseFisica/comum/restricoes_cdc.tcl`, sha256 `6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422`) e `handshake_top.sdc` sha256 `0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a`, registrados em `evidencias/execucao.json` (`inputs_before` e `ambiente.sdc_sha256`). A execução anterior `sky130hd_02` usou o helper antigo (sha256 `650bc789…`), sem a linha `set_input_delay -clock CLK_A 0.0 [get_ports RESET]` (linha 192 do helper atual). A regeneração confirma que a linha não tem efeito de temporização: todas as métricas ficaram iguais.
 
 ## Roteamento e potência estimada
 
@@ -206,7 +206,7 @@ make -f Makefile.physical finish PLATAFORMA=sky130hd RUN_ID="$RUN_ID" NUM_CORES=
 make -f Makefile.physical reports PLATAFORMA=sky130hd RUN_ID="$RUN_ID"
 ```
 
-O ORFS resolve as dependências até `finish`; os sete alvos também podem ser chamados individualmente, na ordem **`synth` → `floorplan` → `place` → `cts` → `grt` → `route` → `finish`**, mantendo o mesmo `RUN_ID`. Os resultados ficam, por padrão, em `$HOME/ENGG56_FISICA_JOAO/<RUN_ID>/sky130hd`. Para escolher outra raiz, forneça `PHYSICAL_WORK_ROOT` em todos os comandos da mesma execução.
+O ORFS resolve as dependências até `finish`; os sete alvos também podem ser chamados individualmente, na ordem **`synth` → `floorplan` → `place` → `cts` → `grt` → `route` → `finish`**, mantendo o mesmo `RUN_ID`. Os resultados ficam, por padrão, em `$HOME/ENGG56_FISICA/<RUN_ID>/sky130hd`. Para escolher outra raiz, forneça `PHYSICAL_WORK_ROOT` em todos os comandos da mesma execução.
 
 As evidências atuais foram geradas em Docker, com o próprio `Scripts/executar_fluxo_fisico.py` (que chama `Makefile.physical` etapa a etapa) e o coletor do projeto. A raiz do projeto é montada somente leitura em `/work`; `/out` é um diretório de saída no host:
 

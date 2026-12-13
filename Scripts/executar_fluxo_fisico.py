@@ -25,7 +25,7 @@ def main():
     parser.add_argument('--project-dir', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--platform', choices=('nangate45', 'sky130hd'), required=True)
     parser.add_argument('--run-id', required=True)
-    parser.add_argument('--work-root', type=Path, default=Path.home() / 'ENGG56_FISICA_JOAO')
+    parser.add_argument('--work-root', type=Path, default=Path.home() / 'ENGG56_FISICA')
     parser.add_argument('--through', choices=STAGES, default='finish')
     parser.add_argument('--jobs', type=int, default=4)
     parser.add_argument('--stage-timeout', type=int, default=3600)

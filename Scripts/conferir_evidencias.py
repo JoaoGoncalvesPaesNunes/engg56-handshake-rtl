@@ -31,7 +31,7 @@ def main():
     sources = read(RUN / 'fontes_antes.json')
     require(sources == read(RUN / 'fontes_depois.json'), 'Fontes mudaram durante a execução')
     for name, record in sources.items():
-        # O TB evolui nesta branch; a referencia de 2026-12-08 continua auditada
+        # O TB evoluiu desde a referencia; a referencia de 2026-12-08 continua auditada
         # contra seus bytes originais, sem alterar hashes ou resultados antigos.
         source = (ROOT / 'Documentacao/Referencias/BaselineEtapa2' / name
                   if name == 'tb_handshake.sv' else ROOT / 'SystemVerilog' / name)

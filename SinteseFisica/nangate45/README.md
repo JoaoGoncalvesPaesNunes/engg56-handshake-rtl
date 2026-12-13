@@ -1,6 +1,6 @@
 # Implementação física do handshake em Nangate45
 
-O circuito `handshake_top` concluiu o fluxo OpenROAD na plataforma Nangate45, da síntese necessária ao fluxo físico até `finish`, com dois clocks separados. A execução de referência é **`ref_nangate45_m20`**, realizada em **13/12/2026, entre 00:10:56 e 00:11:59 UTC**, com `HOLD_SLACK_MARGIN = 0.02` (20 ps) no [config.mk](config.mk) e o SDC atual. As evidências foram coletadas e consolidadas logo em seguida. Ela substitui a execução anterior `joao_nangate45_02` (08/12/2026, sem margem de hold, helper SDC anterior), cujos números aparecem abaixo apenas como histórico. Este documento apresenta os resultados dessa execução; os números do contador usado anteriormente para validar a VM não são reutilizados.
+O circuito `handshake_top` concluiu o fluxo OpenROAD na plataforma Nangate45, da síntese necessária ao fluxo físico até `finish`, com dois clocks separados. A execução de referência é **`ref_nangate45_m20`**, realizada em **13/12/2026, entre 00:10:56 e 00:11:59 UTC**, com `HOLD_SLACK_MARGIN = 0.02` (20 ps) no [config.mk](config.mk) e o SDC atual. As evidências foram coletadas e consolidadas logo em seguida. Ela substitui a execução anterior `nangate45_02` (08/12/2026, sem margem de hold, helper SDC anterior), cujos números aparecem abaixo apenas como histórico. Este documento apresenta os resultados dessa execução; os números do contador usado anteriormente para validar a VM não são reutilizados.
 
 O registro [execucao.json](evidencias/execucao.json) contém os comandos, os sete códigos de saída, os horários e os hashes das entradas antes e depois do fluxo. Todas as etapas terminaram com código zero e sem timeout, e os hashes de entrada permaneceram iguais. A [coleta](evidencias/coleta.json) preservou 86 artefatos, incluindo layout, netlist, parasitas, restrições, relatórios e imagens. O [manifesto SHA-256](evidencias/manifesto_sha256.json) permite conferir os arquivos exportados.
 
@@ -117,7 +117,7 @@ A potência é a estimativa ORFS/OpenSTA com atividade padrão ou não especific
 
 ### Avisos das etapas anteriores
 
-A contagem zero vale só para o `finish`. Nos logs commitados em `evidencias/artefatos/logs/nangate45/handshake_top/base/` aparecem os avisos abaixo (contagem por `grep` de `[WARNING ...]`):
+A contagem zero vale só para o `finish`. Nos logs em `evidencias/artefatos/logs/nangate45/handshake_top/base/` aparecem os avisos abaixo (contagem por `grep` de `[WARNING ...]`):
 
 | Aviso | Log | Qtde | Descrição e por que é benigno |
 |---|---|---:|---|
@@ -132,7 +132,7 @@ A contagem zero vale só para o `finish`. Nos logs commitados em `evidencias/art
 
 Um `check_setup -verbose` do OpenSTA sobre os artefatos finais regenerados (`6_final.odb`, `6_final.sdc`, `6_final.spef`), rodado na mesma imagem de referência fora do fluxo, **não emite aviso**. O `6_final.sdc` atual declara `set_input_delay 0.0000 -clock CLK_A` em `RESET` (linha 54). Isso não cria caminho temporizado a partir da porta: os únicos destinos de `RESET` são os quatro pinos `SN` das cadeias de reset, cobertos por `set_false_path -from RESET`. Na execução anterior (helper SDC antigo), o mesmo `check_setup` acusava `There is 1 input port missing set_input_delay. RESET`.
 
-**Proveniência do SDC.** As evidências atuais foram geradas com o helper SDC entregue (`SinteseFisica/comum/restricoes_cdc.tcl`, sha256 `6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422`) e com `handshake_top.sdc` sha256 `952b7fc8356262d92aae72f1e0e2fb352652af5e9ea6c50c5d1fbf0b3edddf77`, registrados em `evidencias/execucao.json` (campos `inputs_before` e `ambiente.sdc_sha256`). A execução anterior `joao_nangate45_02` usou a versão antiga do helper (sha256 `650bc789…`), que não tinha a linha `set_input_delay -clock CLK_A 0.0 [get_ports RESET]` (linha 192 do helper atual). As exceções de REQ/ACK e de RESET estão em `restricoes_cdc.tcl` (linhas 186-187 e 196).
+**Proveniência do SDC.** As evidências atuais foram geradas com o helper SDC entregue (`SinteseFisica/comum/restricoes_cdc.tcl`, sha256 `6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422`) e com `handshake_top.sdc` sha256 `952b7fc8356262d92aae72f1e0e2fb352652af5e9ea6c50c5d1fbf0b3edddf77`, registrados em `evidencias/execucao.json` (campos `inputs_before` e `ambiente.sdc_sha256`). A execução anterior `nangate45_02` usou a versão antiga do helper (sha256 `650bc789…`), que não tinha a linha `set_input_delay -clock CLK_A 0.0 [get_ports RESET]` (linha 192 do helper atual). As exceções de REQ/ACK e de RESET estão em `restricoes_cdc.tcl` (linhas 186-187 e 196).
 
 ### Riscos aceitos
 
@@ -163,7 +163,7 @@ make -f Makefile.physical reports PLATAFORMA=nangate45 RUN_ID="$RUN_ID"
 
 O ORFS resolve as dependências até `finish`. Os alvos também podem ser chamados individualmente, mantendo o mesmo identificador: **`synth` → `floorplan` → `place` → `cts` → `grt` → `route` → `finish`**. `synth` é a síntese necessária à implementação física; não substitui o entregável de síntese lógica independente (`SinteseLogica/`).
 
-O diretório de escrita é `<PHYSICAL_WORK_ROOT>/<RUN_ID>/nangate45`; o padrão é `$HOME/ENGG56_FISICA_JOAO/<RUN_ID>/nangate45`. A raiz pode ser substituída por `PHYSICAL_WORK_ROOT=/outro/caminho` em todos os comandos da mesma execução. O wrapper cria um marcador de hashes das entradas e recusa retomar um resultado sem seu marcador ou com fontes/restrições alterados. Nesse caso use um novo `RUN_ID`. Não existe alvo de limpeza destrutiva no wrapper.
+O diretório de escrita é `<PHYSICAL_WORK_ROOT>/<RUN_ID>/nangate45`; o padrão é `$HOME/ENGG56_FISICA/<RUN_ID>/nangate45`. A raiz pode ser substituída por `PHYSICAL_WORK_ROOT=/outro/caminho` em todos os comandos da mesma execução. O wrapper cria um marcador de hashes das entradas e recusa retomar um resultado sem seu marcador ou com fontes/restrições alterados. Nesse caso use um novo `RUN_ID`. Não existe alvo de limpeza destrutiva no wrapper.
 
 As evidências atuais foram geradas em Docker, na imagem `openroad/orfs:26Q4-174-gf52850725` (ORFS `f52850725`, o da VM), com o próprio `Scripts/executar_fluxo_fisico.py`, que chama `Makefile.physical` etapa a etapa. A raiz do projeto é montada somente leitura em `/work`; `/out` é um diretório de saída no host:
 
@@ -184,13 +184,13 @@ O alvo usa `gui_final` do ORFS para carregar tecnologia e banco de dados. Para v
 
 | Ocorrência real | Tratamento adotado na execução de referência |
 |---|---|
-| A execução `joao_nangate45_01` chegou a `finish`, mas reportou avisos de startpoint ao usar pinos Q em `set_max_delay` | A execução `02` usa as 16 células sequenciais lançadoras como startpoints legais e inclui CK → Q/QN no orçamento, mantendo o limite de 10 ns. O relatório exportado mostra o caminho efetivamente analisado. |
+| A execução `nangate45_01` chegou a `finish`, mas reportou avisos de startpoint ao usar pinos Q em `set_max_delay` | A execução `02` usa as 16 células sequenciais lançadoras como startpoints legais e inclui CK → Q/QN no orçamento, mantendo o limite de 10 ns. O relatório exportado mostra o caminho efetivamente analisado. |
 | Variáveis do SDC podiam ficar em escopo local durante o carregamento pelo hook | As configurações passaram a usar o namespace global `::`, e os procedimentos do helper são explicitamente `::pcid_cdc::...`, evitando que defaults substituam os parâmetros da plataforma. |
 | A carga inicial assumia incorretamente a unidade pF | A unidade Nangate45 foi conferida como 1 fF; o SDC final usa `10.0` para a hipótese de 10 fF por saída. |
 | Relatórios JSON apresentavam duplicações de chaves e unidades de slack diferentes entre métricas e `report_checks` | A coleta registra as duplicações, consolida a última ocorrência e converte os slacks internos para ns, com confronto de precisão contra os `.rpt`. |
 | Com margem de reparo de hold 0 (padrão do ORFS), o removal do reset fechava com +2,1 ps na VM e violava (−3,1 ps, 7 violações) com OpenROAD `26Q4-2853` | `HOLD_SLACK_MARGIN = 0.02` no `config.mk` e evidências regeneradas na imagem de referência (`ref_nangate45_m20`): removal +33,8 ps; com `26Q4-2853`, +30,6 ps. |
 
-Os resultados da primeira execução não são usados nas tabelas finais. A correção das restrições e da carga foi seguida por nova execução completa, preservando os registros anteriores. [preservacao_exemplo.json](evidencias/preservacao_exemplo.json) confirma que os oito arquivos de referência do exemplo do professor permaneceram preservados (registro feito na VM, na execução `joao_nangate45_02`, e mantido; a regeneração em Docker não usa o exemplo do professor).
+Os resultados da primeira execução não são usados nas tabelas finais. A correção das restrições e da carga foi seguida por nova execução completa, preservando os registros anteriores. [preservacao_exemplo.json](evidencias/preservacao_exemplo.json) confirma que os oito arquivos de referência do exemplo do professor permaneceram preservados (registro feito na VM, na execução `nangate45_02`, e mantido; a regeneração em Docker não usa o exemplo do professor).
 
 ## Limites da análise
 

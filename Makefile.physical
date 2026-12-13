@@ -9,7 +9,7 @@ NUM_CORES ?= 4
 FLOW_VARIANT ?= base
 ORFS_HOME ?= $(HOME)/OpenROAD-flow-scripts
 ORFS_FLOW ?= $(ORFS_HOME)/flow
-PHYSICAL_WORK_ROOT ?= $(HOME)/ENGG56_FISICA_JOAO
+PHYSICAL_WORK_ROOT ?= $(HOME)/ENGG56_FISICA
 
 # O diretório de escrita depende somente da raiz escolhida, execução e plataforma.
 # Para reiniciar com entradas diferentes, use um RUN_ID novo; não existe clean.
