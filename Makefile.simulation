@@ -6,6 +6,7 @@ GTKWAVE ?= gtkwave
 PYTHON ?= python3
 PROJECT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 RUNNER := $(PROJECT_DIR)/Scripts/executar_simulacao.py
+VERIFY := $(PROJECT_DIR)/Scripts/executar_verificacao.py
 CASE ?= nominal_complete
 SEED ?= 1
 SEEDS ?= 1,7,42
@@ -13,21 +14,47 @@ RUN_ID ?=
 TIMEOUT ?= 120
 VCD ?=
 GTKW ?=
+TEST_CASE ?= all
 COMMON = --project-dir "$(PROJECT_DIR)" --iverilog "$(IVERILOG)" --vvp "$(VVP)" --timeout "$(TIMEOUT)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+VERIFY_COMMON = $(COMMON) --cases "$(TEST_CASE)" --seeds "$(SEEDS)"
 
+# Alvos de verificacao: um identificador por invocacao; saidas pesadas ficam em
+# Simulacao/verificacao/<VRUN>. Use VRUN/RUN_ID novo a cada vez.
+VRUN := $(if $(RUN_ID),$(RUN_ID),verif_$(shell date +%Y%m%d_%H%M%S))
+VWORK := $(PROJECT_DIR)/Simulacao/verificacao/$(VRUN)
+# Executa o comando $(2), imprime o tempo gasto com o rotulo $(1) e propaga o codigo de saida.
+define TIMED
+@s=$$(date +%s); $(2); rc=$$?; echo "[tempo] $(1): $$(( $$(date +%s) - s ))s (codigo $$rc)"; exit $$rc
+endef
+
+.NOTPARALLEL:
 .DEFAULT_GOAL := help
-.PHONY: all help compile sim regression wave run
+.PHONY: all help unit cdc-unit e2e stress defeitos metaestabilidade compile sim regression wave run test_sender test_receiver test_integration test_all wave_sender wave_receiver wave_integration
 
 help:
 	@echo "compile    - Compila os cinco RTL e o testbench; preserva logs"
 	@echo "sim        - Executa CASE=$(CASE), SEED=$(SEED), em RUN_ID novo"
-	@echo "regression - Todos os18 cenarios +variacoes de fase, SEEDS=$(SEEDS)"
+	@echo "regression - 18 cenarios preservados + reset B primeiro; SEEDS=$(SEEDS)"
+	@echo "test_sender/test_receiver/test_integration - Suites independentes; TEST_CASE=all"
+	@echo "test_all   - Tres testbenches, logs/VCDs separados e resumo consolidado"
+	@echo "wave_sender/wave_receiver/wave_integration - Abre onda aprovada recente (ou RUN_ID)"
 	@echo "wave       - Abre VCD e GTKW indicados explicitamente"
 	@echo "run        - Alias de sim; nao abre GUI automaticamente"
+	@echo ""
+	@echo "Alvos de verificacao (cada um sai com codigo != 0 se falhar):"
+	@echo "unit             - Unitarios sender e receiver"
+	@echo "cdc-unit         - Unitarios reset_sync/cdc_sync (Verificacao/unitarios_cdc/run.sh)"
+	@echo "e2e              - Regressao de integracao (como regression; SEEDS=$(SEEDS))"
+	@echo "stress           - Estresse de clock (Scripts/estresse/executar_estresse.py)"
+	@echo "defeitos         - Defeito injetado em copias; exige FAIL (Scripts/defeitos/executar_defeitos.py)"
+	@echo "metaestabilidade - Resolucao 0/1 em sync_ff1 via force (Verificacao/metaestabilidade/run.py)"
+	@echo "all              - unit, cdc-unit, e2e, stress, defeitos, metaestabilidade; para no primeiro erro"
+	@echo "Saidas pesadas (copias, logs, VCDs) vao para Simulacao/verificacao/$(VRUN), ignorada pelo Git."
 	@echo "Exemplo: make -f Makefile.simulation regression RUN_ID=etapa2_01"
 	@echo "Resultados nunca sao removidos por este Makefile. Use sempre RUN_ID novo."
 
-all: sim
+all: unit cdc-unit e2e stress defeitos metaestabilidade
+	@echo "== all: todos os alvos de verificacao passaram (VRUN=$(VRUN)) =="
 compile:
 	$(PYTHON) "$(RUNNER)" $(COMMON) --compile-only
 sim:
@@ -38,3 +65,32 @@ wave:
 	@test -n "$(VCD)" -a -f "$(VCD)" || (echo "Informe VCD=arquivo existente"; exit 1)
 	$(GTKWAVE) "$(VCD)" $(if $(GTKW),"$(GTKW)",)
 run: sim
+
+test_sender:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench sender
+test_receiver:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench receiver
+test_integration:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench integration
+test_all:
+	$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench all
+wave_sender:
+	$(PYTHON) "$(VERIFY)" --project-dir "$(PROJECT_DIR)" --wave sender --gtkwave "$(GTKWAVE)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+wave_receiver:
+	$(PYTHON) "$(VERIFY)" --project-dir "$(PROJECT_DIR)" --wave receiver --gtkwave "$(GTKWAVE)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+wave_integration:
+	$(PYTHON) "$(VERIFY)" --project-dir "$(PROJECT_DIR)" --wave integration --gtkwave "$(GTKWAVE)" $(if $(RUN_ID),--run-id "$(RUN_ID)",)
+
+# ---- Alvos de verificacao ----
+unit:
+	$(call TIMED,unit,$(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench sender && $(PYTHON) "$(VERIFY)" $(VERIFY_COMMON) --bench receiver)
+cdc-unit:
+	$(call TIMED,cdc-unit,WORK="$(VWORK)/cdc_unit" "$(PROJECT_DIR)/Verificacao/unitarios_cdc/run.sh")
+e2e:
+	$(call TIMED,e2e,$(PYTHON) "$(RUNNER)" $(COMMON) --cases all --seeds "$(SEEDS)")
+stress:
+	$(call TIMED,stress,$(PYTHON) "$(PROJECT_DIR)/Scripts/estresse/executar_estresse.py" --project-dir "$(PROJECT_DIR)" --workdir "$(VWORK)/estresse" --out "$(VWORK)/estresse_resumo")
+defeitos:
+	$(call TIMED,defeitos,$(PYTHON) "$(PROJECT_DIR)/Scripts/defeitos/executar_defeitos.py" --trabalho "$(VWORK)/defeitos" --saida "$(VWORK)/resumo_defeitos.json")
+metaestabilidade:
+	$(call TIMED,metaestabilidade,$(PYTHON) "$(PROJECT_DIR)/Verificacao/metaestabilidade/run.py" --work "$(VWORK)/metaestabilidade")

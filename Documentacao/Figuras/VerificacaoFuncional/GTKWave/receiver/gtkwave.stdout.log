@@ -1,0 +1,18 @@
+PCID_GTKWAVE_CAPTURA_INICIO
+TCL_VERSION=8.6.14
+DUMP=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Receiver/unit_20261210_01/004_backpressure_varied_s1/waveform.vcd
+DUMP_TYPE=VCD
+NUM_FACS=71
+TOTAL_TRACES=13
+DISPLAYED_SIGNALS=13
+DISPLAYED_SIGNAL_NAMES=tb_receiver.CLK_B tb_receiver.RESET_B tb_receiver.REQ_SYNC tb_receiver.ACK tb_receiver.RX_DONE tb_receiver.OUT_VALID tb_receiver.OUT_READY tb_receiver.OUT_DONE tb_receiver.DATA_LINK[15:0] tb_receiver.DATA_OUT[15:0] tb_receiver.dut.state[2:0] tb_receiver.dut.receive_count[4:0] tb_receiver.dut.output_count[4:0] 
+MIN_TIME=0
+MAX_TIME=5070000
+getFromEntry=0 sec
+getToEntry=5070 ns
+PCID_GTKWAVE_PS_OK
+PS_BYTES=77867
+PCID_GTKWAVE_PNG_OK
+PNG_BYTES=18781
+PCID_GTKWAVE_OK
+Exiting.

@@ -1,0 +1,35 @@
+# Síntese lógica GENÉRICA (sem biblioteca) do handshake_top com o Yosys.
+# Executar com a raiz do repositório como diretório atual e o diretório de
+# saída em /out (feito por SinteseLogica/scripts/sintese_logica.sh):
+#   yosys -l /out/generica/generica_completa.log -s SinteseLogica/scripts/sintese_generica.ys
+# Mesmo escopo do ORFS: hierarquia achatada (-flatten), topo handshake_top.
+# Os arquivos (e a ordem) são os do VERILOG_FILES de SinteseFisica/*/config.mk.
+
+read_verilog -sv SystemVerilog/reset_sync.sv SystemVerilog/cdc_sync.sv SystemVerilog/sender.sv SystemVerilog/receiver.sv SystemVerilog/handshake_top.sv
+hierarchy -check -top handshake_top
+design -save rtl
+
+# ---- A. Recursos inferidos (nível de palavra: $adff, $dffe, $mux, $alu, $eq, $lt ...)
+# `synth -run begin:fine` executa begin/coarse (proc, fsm, opt, alumacc, share, memory ...).
+log "=== A1. COM passo fsm: recursos de nível de palavra ==="
+synth -top handshake_top -flatten -run begin:fine
+tee -o /out/generica/generica_A1_coarse_com_fsm.txt stat
+
+design -load rtl
+log "=== A2. SEM passo fsm (synth -nofsm): recursos de nível de palavra ==="
+synth -top handshake_top -flatten -nofsm -run begin:fine
+tee -o /out/generica/generica_A2_coarse_sem_fsm.txt stat
+
+# ---- B. Síntese genérica completa até portas ($_DFF_*_, $_MUX_, $_AND_ ...), sem Liberty
+design -load rtl
+log "=== B1. COM passo fsm: portas genéricas ==="
+synth -top handshake_top -flatten
+check
+tee -o /out/generica/generica_B1_portas_com_fsm.txt stat
+write_verilog -noattr /out/generica/generica_com_fsm.v
+
+design -load rtl
+log "=== B2. SEM passo fsm: portas genéricas ==="
+synth -top handshake_top -flatten -nofsm
+check
+tee -o /out/generica/generica_B2_portas_sem_fsm.txt stat

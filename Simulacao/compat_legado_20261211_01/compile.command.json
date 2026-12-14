@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_handshake",
+    "-o",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/compat_legado_20261211_01/bin/simulacao.vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/reset_sync.sv",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/cdc_sync.sv",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/sender.sv",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/receiver.sv",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/handshake_top.sv",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/tb_handshake.sv"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "utc": "2026-12-11T11:17:00.439750+00:00"
+}

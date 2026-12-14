@@ -1,0 +1,18 @@
+% fonte: SinteseLogica/orfs_nangate45/inventario.md
+% fonte: SinteseLogica/orfs_sky130hd/inventario.md
+% Gerado por Relatorio/gerar_dados.py; não editar à mão.
+\begin{tikzpicture}
+\begin{axis}[
+    xbar, bar width=6pt, width=0.86\linewidth, height=7.4cm,
+    xmin=0, xmax=21500, enlarge y limits=0.12,
+    symbolic y coords={Lógica combinacional,Constantes,Meio-somadores,Buffers e clock,Multiplexadores,Flip-flops}, ytick=data, xtick pos=left, ytick pos=left,
+    xlabel={Área na síntese lógica (µm²)}, xmajorgrids, grid style={black!15},
+    scaled x ticks=false, xticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={\,}},
+    legend style={at={(0.98,0.5)}, anchor=east, font=\sffamily\scriptsize, draw=black!40, fill=white},
+    tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\footnotesize},
+    nodes near coords, nodes near coords align={horizontal}, every node near coord/.append style={font=\sffamily\tiny, text=black, /pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/use comma, /pgf/number format/1000 sep={\,}}]
+\addplot+[fill=corA!70, draw=corA!80!black, pattern=north east lines, pattern color=corA!80!black] coordinates {(146.8,Lógica combinacional) (0.5,Constantes) (34.6,Meio-somadores) (176.9,Buffers e clock) (1976.6,Multiplexadores) (2714.3,Flip-flops)};
+\addplot+[fill=corRst!35, draw=corRst!85!black, pattern=crosshatch dots, pattern color=corRst!85!black] coordinates {(1775.5,Lógica combinacional) (3.8,Constantes) (162.7,Meio-somadores) (310.3,Buffers e clock) (3245.6,Multiplexadores) (17259.1,Flip-flops)};
+\legend{{Nangate45 (total 5\,049,7 µm²)},{Sky130HD (total 22\,756,8 µm²)}}
+\end{axis}
+\end{tikzpicture}

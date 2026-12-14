@@ -1,0 +1,19 @@
+% fonte: SinteseLogica/orfs_nangate45/1_2_yosys.v
+% fonte: SinteseLogica/orfs_sky130hd/1_2_yosys.v
+% Gerado por Relatorio/gerar_dados.py; não editar à mão.
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r l l@{}}
+  \toprule
+  Registradores (instâncias da netlist) & FF & Nangate45 & Sky130HD \\
+  \midrule
+  Bancos \cod{u_sender.storage}, \cod{u_receiver.storage} & 512 & DFF\_X1 & edfxtp\_1 \\
+  \cod{u_sender.DATA_LINK}, \cod{u_receiver.DATA_OUT} & 32 & DFFR\_X1 & dfrtp\_1 \\
+  Contadores (\cod{capture}, \cod{transfer}, \cod{receive}, \cod{output_count}) & 20 & DFFR\_X1 & dfrtp\_1 \\
+  \cod{state[0]} das duas FSMs (estado inicial) & 2 & DFFS\_X1 & dfstp\_2 \\
+  \cod{state[1,2,3,5]} das duas FSMs & 8 & DFFR\_X1 & dfrtp\_1 \\
+  \cod{REQ}, \cod{ACK}, \cod{OUT_VALID}, \cod{RX_DONE}, \cod{OUT_DONE} & 5 & DFFR\_X1 & dfrtp\_1 \\
+  \cod{u_req_sync}, \cod{u_ack_sync} (\cod{sync_ff1}, \cod{sync_ff2}) & 4 & DFFR\_X1 & dfrtp\_1 \\
+  \cod{u_reset_a}, \cod{u_reset_b} (\cod{reset_ff1}, \cod{reset_ff2}) & 4 & DFFS\_X1 & dfstp\_2 \\
+  \midrule
+  \textbf{Total} & \textbf{587} & & \\
+  \bottomrule
+\end{tabularx}

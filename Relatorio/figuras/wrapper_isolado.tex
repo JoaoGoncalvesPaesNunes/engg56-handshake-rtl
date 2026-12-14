@@ -1,0 +1,10 @@
+% Compila UMA figura isolada:
+%   xelatex -interaction=nonstopmode "\def\figura{blocos}\input{wrapper_isolado}"
+% (executar dentro de Relatorio/figuras; a figura é lida de \figura.tex)
+\documentclass[border=6pt]{standalone}
+\input{pacotes_figuras}
+\input{estilo}
+\setlength{\textwidth}{16cm}\setlength{\linewidth}{16cm}
+\begin{document}
+\input{\figura}
+\end{document}

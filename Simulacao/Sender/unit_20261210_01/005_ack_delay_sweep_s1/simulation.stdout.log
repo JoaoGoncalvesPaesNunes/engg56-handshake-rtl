@@ -1,0 +1,86 @@
+VCD info: dumpfile waveform.vcd opened for output.
+TB_START MODULE=sender CASE=ack_delay_sweep SEED=1 PERIOD_NS=20
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=410.001 from=S_CAPTURE to=S_LOAD accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=430.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=450.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=490.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=530.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=550.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=570.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=630.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=1
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=730.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=750.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=770.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=850.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=2
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=930.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=950.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=970.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1070.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=3
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1130.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1150.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1170.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1290.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=4
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1330.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1350.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1370.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1410.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=5
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1510.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1530.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1550.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1610.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=6
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1690.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1710.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1730.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1810.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=7
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1870.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1890.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=1910.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2010.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=8
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2050.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2070.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2090.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2210.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=9
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2310.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2330.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2350.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2390.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=10
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2470.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2490.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2510.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2570.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=11
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2630.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2650.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2670.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2750.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=12
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2790.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2810.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2830.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=2930.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=13
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3030.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3050.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3070.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3190.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=14
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3270.001 from=S_WAIT_ACK_LOW to=S_LOAD accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3290.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3310.001 from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3350.001 from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW accepted=16 transferred=15
+FSM_TRANSITION MODULE=sender CASE=ack_delay_sweep TIME_NS=3410.001 from=S_WAIT_ACK_LOW to=S_DONE accepted=16 transferred=16
+COVER_STATE MODULE=sender state=S_CAPTURE observations=17
+COVER_STATE MODULE=sender state=S_LOAD observations=16
+COVER_STATE MODULE=sender state=S_ASSERT_REQ observations=16
+COVER_STATE MODULE=sender state=S_WAIT_ACK_HIGH observations=62
+COVER_STATE MODULE=sender state=S_WAIT_ACK_LOW observations=56
+COVER_STATE MODULE=sender state=S_DONE observations=13
+COVER_TRANSITION MODULE=sender from=S_CAPTURE to=S_CAPTURE count=17
+COVER_TRANSITION MODULE=sender from=S_CAPTURE to=S_LOAD count=1
+COVER_TRANSITION MODULE=sender from=S_LOAD to=S_ASSERT_REQ count=16
+COVER_TRANSITION MODULE=sender from=S_ASSERT_REQ to=S_WAIT_ACK_HIGH count=16
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_HIGH count=46
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_HIGH to=S_WAIT_ACK_LOW count=16
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_LOW to=S_LOAD count=15
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_LOW to=S_WAIT_ACK_LOW count=40
+COVER_TRANSITION MODULE=sender from=S_WAIT_ACK_LOW to=S_DONE count=1
+COVER_TRANSITION MODULE=sender from=S_DONE to=S_DONE count=12
+PASS MODULE=sender CASE=ack_delay_sweep SEED=1
+TB_RESULT {"case":"ack_delay_sweep","seed":1,"status":"PASS","accepted":16,"transferred":16,"checks":1809,"completed_transactions":1,"states_visited":63,"transitions_visited":35204923651,"total_accepted":16,"total_transferred":16,"req_rises":16,"ack_rises":16,"wait_ack_high_cycles":46,"wait_ack_low_cycles":40,"rejected_offers":12,"input_gap_cycles":2,"resets":1,"reset_transfer_phases":0,"reset_transfer_phase_mask":0,"stability_checks":118,"ack_high_delay_seen":31,"ack_low_delay_seen":15}
+/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/Testbenches/tb_sender.sv:404: $finish called at 3660001 (1ps)

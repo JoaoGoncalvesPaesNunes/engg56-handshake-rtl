@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Receiver/unit_20261212_m6/bin/tb_receiver.vvp",
+    "+CASE=reject_extra_req",
+    "+SEED=42",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Receiver/unit_20261212_m6/027_reject_extra_req_s42",
+  "utc": "2026-12-12T22:16:43.458453+00:00"
+}

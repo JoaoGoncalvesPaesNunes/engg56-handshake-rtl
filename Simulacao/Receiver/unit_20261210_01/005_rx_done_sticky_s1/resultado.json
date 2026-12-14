@@ -1,0 +1,40 @@
+{
+  "bench": "receiver",
+  "label": "005_rx_done_sticky_s1",
+  "case": "rx_done_sticky",
+  "seed": 1,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:46.376601+00:00",
+    "end_utc": "2026-12-10T23:28:46.460514+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "rx_done_sticky",
+    "seed": 1,
+    "status": "PASS",
+    "received": 16,
+    "delivered": 16,
+    "completed_transactions": 1,
+    "checks": 3690,
+    "states_visited": 63,
+    "stall_checks": 59,
+    "resets": 1,
+    "transitions": 50,
+    "handshake_reset_phases": 0,
+    "output_reset_positions": 0,
+    "req_high_hold_checks": 0,
+    "extra_req_attempts": 0,
+    "req_rises": 16,
+    "handshake_cycles": 16,
+    "total_received": 16,
+    "total_delivered": 16,
+    "reset_async_checks": 1,
+    "ready_transitions": 1
+  },
+  "vcd": "005_rx_done_sticky_s1/waveform.vcd",
+  "gtkw": "005_rx_done_sticky_s1/waveform.gtkw",
+  "vcd_bytes": 23445,
+  "vcd_sha256": "cab01cd72cc9fc1a41a0bb001b85bcc4346265e12a4b1fd601c03616dc23ec3e"
+}

@@ -1,0 +1,76 @@
+% fonte: SinteseFisica/comum/tabela_comparativa.md
+% fonte: SinteseFisica/nangate45/README.md
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/logs/nangate45/handshake_top/base/*.log
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/logs/nangate45/handshake_top/base/5_2_route.json
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/logs/nangate45/handshake_top/base/6_report.json
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_bundled_max.rpt
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_bundled_min.rpt
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/cdc_recovery_removal.json
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/timing_CLK_A_max.json
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/timing_CLK_A_min.json
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/timing_CLK_B_max.json
+% fonte: SinteseFisica/nangate45/evidencias/artefatos/reports/nangate45/handshake_top/base/timing_CLK_B_min.json
+% fonte: SinteseFisica/nangate45/handshake_top.sdc
+% fonte: SinteseFisica/sky130hd/README.md
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/logs/sky130hd/handshake_top/base/*.log
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/logs/sky130hd/handshake_top/base/5_2_route.json
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/logs/sky130hd/handshake_top/base/6_report.json
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_bundled_max.rpt
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_bundled_min.rpt
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/cdc_recovery_removal.json
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/timing_CLK_A_max.json
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/timing_CLK_A_min.json
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/timing_CLK_B_max.json
+% fonte: SinteseFisica/sky130hd/evidencias/artefatos/reports/sky130hd/handshake_top/base/timing_CLK_B_min.json
+% fonte: SinteseFisica/sky130hd/handshake_top.sdc
+% Gerado por Relatorio/gerar_dados.py; não editar à mão.
+\begingroup\footnotesize\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+  \toprule
+  Grandeza & Nangate45 & Sky130HD & Razão S/N \\
+  \cmidrule(r){1-1}\cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(l){4-4}
+  \multicolumn{4}{@{}l}{\textit{Condições}} \\
+  Períodos CLK\_A / CLK\_B & \num{20} / \SI{30}{ns} & \num{20} / \SI{30}{ns} & \num{1} \\
+  Tensão média da rede VDD & \SI{1.10}{V} & \SI{1.80}{V} &  \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Área e ocupação}} \\
+  Área de células (sem fillers) & \SI{5206.68}{\micro\meter\squared} & \SI{26635.5}{\micro\meter\squared} & \num{5.12} \\
+  Área do die & \SI{22422.1}{\micro\meter\squared} & \SI{87273}{\micro\meter\squared} & \num{3.89} \\
+  Área do core & \SI{16508.5}{\micro\meter\squared} & \SI{74821.8}{\micro\meter\squared} & \num{4.53} \\
+  Utilização final & \SI{31.54}{\percent} & \SI{35.60}{\percent} & \num{1.13} \\
+  Instâncias stdcell & \num{2272} & \num{2263} & \num{1.00} \\
+  Células sequenciais & \num{587} & \num{587} & \num{1.00} \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Temporização (corner típico, ORFS f52850725)}} \\
+  Setup: pior folga global & \SI{+9.77}{ns} & \SI{+9.10}{ns} &  \\
+  Setup: pior folga em CLK\_A & \SI{+15.57}{ns} & \SI{+13.86}{ns} &  \\
+  Setup: pior folga em CLK\_B & \SI{+23.60}{ns} & \SI{+22.27}{ns} &  \\
+  Setup: DATA\_LINK (limite 10\,ns) & \SI{+9.77}{ns} & \SI{+9.10}{ns} &  \\
+  Hold de dado em CLK\_A & \SI{+30.1}{ps} & \SI{+306.9}{ps} &  \\
+  Hold de dado em CLK\_B & \SI{+30.3}{ps} & \SI{+291.3}{ps} &  \\
+  Hold: DATA\_LINK & \SI{+174.8}{ps} & \SI{+769.9}{ps} &  \\
+  Removal do reset (pior)\textsuperscript{a} & \SI{+33.8}{ps} & \SI{+342.3}{ps} &  \\
+  Recovery do reset (pior) & \SI{+19.59}{ns} & \SI{+19.07}{ns} &  \\
+  TNS de setup / hold & 0 / 0 & 0 / 0 &  \\
+  Skew de clock (setup / hold) & \num{104} / \SI{53}{ps} & \num{117} / \SI{70}{ps} &  \\
+  $f_{\max}$ CLK\_A / CLK\_B & \num{226} / \SI{156}{MHz} & \num{163} / \SI{129}{MHz} &  \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Potência (estimativa, atividade padrão do OpenSTA)}} \\
+  Potência total (fluxo ORFS)\textsuperscript{b} & \SI{0.366}{mW} & \SI{2.558}{mW} & \num{7.0} \\
+  \quad interna / chaveamento / fuga (\si{\micro\watt}) & \num[round-mode=figures,round-precision=3,group-digits=none]{219.193} / \num[round-mode=figures,round-precision=3,group-digits=none]{57.4027} / \num[round-mode=figures,round-precision=3,group-digits=none]{88.9795} & \num[round-mode=figures,round-precision=3,group-digits=none]{1894.91} / \num[round-mode=figures,round-precision=3,group-digits=none]{662.843} / \num[round-mode=figures,round-precision=3,group-digits=none]{0.00852336} &  \\
+  \midrule
+  \multicolumn{4}{@{}l}{\textit{Verificações físicas}} \\
+  DRC do roteador detalhado & \num{0} & \num{0} &  \\
+  Antenas (redes / pinos); diodos & 0 / 0; 0 & 0 / 0; 0 &  \\
+  Violações de slew / cap / fanout & 0 / 0 / 0 & 0 / 0 / 0 &  \\
+  Avisos / erros na métrica da etapa \emph{finish} & 0 / 0 & 0 / 0 &  \\
+  Avisos / erros em todos os logs do fluxo\textsuperscript{c} & 579 / 0 & 33 / 0 &  \\
+  \bottomrule
+\end{tabularx}
+\par\vspace{1pt}
+{\footnotesize\raggedright
+\textsuperscript{a}~Na Nangate45, com margem de reparo de hold de 20\,ps; sem ela, +2,1\,ps nesta versão e $-3{,}1$\,ps com OpenROAD 26Q4-2853 (Seção~\ref{sec:versao}).\par
+\textsuperscript{b}~Atividade padrão, sem VCD/SAIF; indicativa. Em reproduções, 0,366–0,369\,mW e 2,23–2,56\,mW (razão 6,1 a 7,0; Seção~\ref{sec:potencia}).\par
+\textsuperscript{c}~Todas as etapas; o 0/0 da linha anterior é só da etapa \emph{finish}. Na Nangate45, 572 são RSZ-0104 (saídas sem carga); as demais classes são informativas do fluxo.\par
+}
+\endgroup

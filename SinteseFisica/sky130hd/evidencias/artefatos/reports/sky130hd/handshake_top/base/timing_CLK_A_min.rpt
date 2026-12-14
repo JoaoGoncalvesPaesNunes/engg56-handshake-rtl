@@ -1,0 +1,794 @@
+Startpoint: u_reset_a.reset_ff1$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_reset_a.reset_ff2$_DFF_PP1_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001151    0.533004 ^ u_reset_a.reset_ff1$_DFF_PP1_/CLK (sky130_fd_sc_hd__dfstp_2)
+   0.357659    0.890663 v u_reset_a.reset_ff1$_DFF_PP1_/Q (sky130_fd_sc_hd__dfstp_2)
+   0.000099    0.890761 v u_reset_a.reset_ff2$_DFF_PP1_/D (sky130_fd_sc_hd__dfstp_2)
+               0.890761   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001165    0.533017 ^ u_reset_a.reset_ff2$_DFF_PP1_/CLK (sky130_fd_sc_hd__dfstp_2)
+   0.050000    0.583017   clock uncertainty
+   0.000000    0.583017   clock reconvergence pessimism
+   0.000865    0.583882   library hold time
+               0.583882   data required time
+-----------------------------------------------------------------
+               0.583882   data required time
+              -0.890761   data arrival time
+-----------------------------------------------------------------
+               0.306879   slack (MET)
+
+
+Startpoint: u_ack_sync.sync_ff1$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_ack_sync.sync_ff2$_DFF_PP0_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.185659    0.549435 ^ clkbuf_leaf_19_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000520    0.549955 ^ u_ack_sync.sync_ff1$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.331383    0.881339 ^ u_ack_sync.sync_ff1$_DFF_PP0_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.000113    0.881451 ^ u_ack_sync.sync_ff2$_DFF_PP0_/D (sky130_fd_sc_hd__dfrtp_1)
+               0.881451   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.185659    0.549435 ^ clkbuf_leaf_19_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000535    0.549970 ^ u_ack_sync.sync_ff2$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.599970   clock uncertainty
+   0.000000    0.599970   clock reconvergence pessimism
+  -0.031857    0.568113   library hold time
+               0.568113   data required time
+-----------------------------------------------------------------
+               0.568113   data required time
+              -0.881451   data arrival time
+-----------------------------------------------------------------
+               0.313339   slack (MET)
+
+
+Startpoint: u_sender.state[2]$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.state[5]$_DFF_PP0_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000492    0.533904 ^ u_sender.state[2]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.331399    0.865303 ^ u_sender.state[2]$_DFF_PP0_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.103120    0.968423 ^ _1074_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.000120    0.968543 ^ u_sender.state[5]$_DFF_PP0_/D (sky130_fd_sc_hd__dfrtp_1)
+               0.968543   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000819    0.534231 ^ u_sender.state[5]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.584231   clock uncertainty
+   0.000000    0.584231   clock reconvergence pessimism
+  -0.035008    0.549223   library hold time
+               0.549223   data required time
+-----------------------------------------------------------------
+               0.549223   data required time
+              -0.968543   data arrival time
+-----------------------------------------------------------------
+               0.419320   slack (MET)
+
+
+Startpoint: u_sender.capture_count[4]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.capture_count[4]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001121    0.532973 ^ u_sender.capture_count[4]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.345720    0.878692 ^ u_sender.capture_count[4]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.105199    0.983892 ^ _0851_/X (sky130_fd_sc_hd__or2_2)
+   0.000049    0.983940 ^ u_sender.capture_count[4]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               0.983940   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001121    0.532973 ^ u_sender.capture_count[4]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.582973   clock uncertainty
+   0.000000    0.582973   clock reconvergence pessimism
+  -0.029755    0.553217   library hold time
+               0.553217   data required time
+-----------------------------------------------------------------
+               0.553217   data required time
+              -0.983940   data arrival time
+-----------------------------------------------------------------
+               0.430723   slack (MET)
+
+
+Startpoint: u_sender.state[0]$_DFF_PP1_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.state[0]$_DFF_PP1_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001032    0.532884 ^ u_sender.state[0]$_DFF_PP1_/CLK (sky130_fd_sc_hd__dfstp_2)
+   0.361677    0.894561 v u_sender.state[0]$_DFF_PP1_/Q (sky130_fd_sc_hd__dfstp_2)
+   0.127375    1.021937 v _1067_/X (sky130_fd_sc_hd__and2_1)
+   0.000090    1.022027 v u_sender.state[0]$_DFF_PP1_/D (sky130_fd_sc_hd__dfstp_2)
+               1.022027   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001032    0.532884 ^ u_sender.state[0]$_DFF_PP1_/CLK (sky130_fd_sc_hd__dfstp_2)
+   0.050000    0.582884   clock uncertainty
+   0.000000    0.582884   clock reconvergence pessimism
+  -0.003569    0.579315   library hold time
+               0.579315   data required time
+-----------------------------------------------------------------
+               0.579315   data required time
+              -1.022027   data arrival time
+-----------------------------------------------------------------
+               0.442712   slack (MET)
+
+
+Startpoint: u_sender.state[2]$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.REQ$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000492    0.533904 ^ u_sender.state[2]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.331399    0.865303 ^ u_sender.state[2]$_DFF_PP0_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.135314    1.000617 ^ _0848_/X (sky130_fd_sc_hd__mux2_2)
+   0.000069    1.000686 ^ u_sender.REQ$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.000686   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000530    0.533942 ^ u_sender.REQ$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.583942   clock uncertainty
+   0.000000    0.583942   clock reconvergence pessimism
+  -0.030969    0.552973   library hold time
+               0.552973   data required time
+-----------------------------------------------------------------
+               0.552973   data required time
+              -1.000686   data arrival time
+-----------------------------------------------------------------
+               0.447713   slack (MET)
+
+
+Startpoint: u_sender.state[5]$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.state[1]$_DFF_PP0_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000819    0.534231 ^ u_sender.state[5]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.357147    0.891378 ^ u_sender.state[5]$_DFF_PP0_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.123668    1.015046 ^ _1068_/X (sky130_fd_sc_hd__o21a_1)
+   0.000072    1.015118 ^ u_sender.state[1]$_DFF_PP0_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.015118   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001267    0.534679 ^ u_sender.state[1]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.584679   clock uncertainty
+   0.000000    0.584679   clock reconvergence pessimism
+  -0.031639    0.553039   library hold time
+               0.553039   data required time
+-----------------------------------------------------------------
+               0.553039   data required time
+              -1.015118   data arrival time
+-----------------------------------------------------------------
+               0.462079   slack (MET)
+
+
+Startpoint: u_sender.transfer_count[4]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.transfer_count[4]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001834    0.535246 ^ u_sender.transfer_count[4]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.373965    0.909211 ^ u_sender.transfer_count[4]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.067311    0.976522 v _0838_/Y (sky130_fd_sc_hd__inv_1)
+   0.064752    1.041274 ^ _0846_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.000053    1.041326 ^ u_sender.transfer_count[4]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.041326   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001834    0.535246 ^ u_sender.transfer_count[4]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.585246   clock uncertainty
+   0.000000    0.585246   clock reconvergence pessimism
+  -0.036492    0.548754   library hold time
+               0.548754   data required time
+-----------------------------------------------------------------
+               0.548754   data required time
+              -1.041326   data arrival time
+-----------------------------------------------------------------
+               0.492572   slack (MET)
+
+
+Startpoint: u_sender.state[1]$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.transfer_count[0]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001267    0.534679 ^ u_sender.state[1]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.397714    0.932393 v u_sender.state[1]$_DFF_PP0_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.135889    1.068282 ^ _0615_/Y (sky130_fd_sc_hd__nand2_1)
+   0.077082    1.145364 v _0616_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.000079    1.145443 v u_sender.transfer_count[0]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.145443   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.002223    0.535635 ^ u_sender.transfer_count[0]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.585635   clock uncertainty
+   0.000000    0.585635   clock reconvergence pessimism
+  -0.040114    0.545521   library hold time
+               0.545521   data required time
+-----------------------------------------------------------------
+               0.545521   data required time
+              -1.145443   data arrival time
+-----------------------------------------------------------------
+               0.599923   slack (MET)
+
+
+Startpoint: u_sender.capture_count[0]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.capture_count[3]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000778    0.532630 ^ u_sender.capture_count[0]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.434037    0.966667 v u_sender.capture_count[0]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.111590    1.078257 ^ _0643_/Y (sky130_fd_sc_hd__nand4_1)
+   0.064890    1.143147 v _0644_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.000092    1.143238 v u_sender.capture_count[3]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.143238   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000743    0.532595 ^ u_sender.capture_count[3]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.582595   clock uncertainty
+   0.000000    0.582595   clock reconvergence pessimism
+  -0.040201    0.542395   library hold time
+               0.542395   data required time
+-----------------------------------------------------------------
+               0.542395   data required time
+              -1.143238   data arrival time
+-----------------------------------------------------------------
+               0.600844   slack (MET)
+
+
+Startpoint: u_sender.state[1]$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.transfer_count[1]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001267    0.534679 ^ u_sender.state[1]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.372974    0.907653 ^ u_sender.state[1]$_DFF_PP0_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.120708    1.028360 v _0615_/Y (sky130_fd_sc_hd__nand2_1)
+   0.087039    1.115399 ^ _0621_/Y (sky130_fd_sc_hd__nand2_1)
+   0.051383    1.166782 v _0622_/Y (sky130_fd_sc_hd__nand2_1)
+   0.000106    1.166888 v u_sender.transfer_count[1]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_2)
+               1.166888   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.002191    0.535603 ^ u_sender.transfer_count[1]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_2)
+   0.050000    0.585603   clock uncertainty
+   0.000000    0.585603   clock reconvergence pessimism
+  -0.034195    0.551408   library hold time
+               0.551408   data required time
+-----------------------------------------------------------------
+               0.551408   data required time
+              -1.166888   data arrival time
+-----------------------------------------------------------------
+               0.615480   slack (MET)
+
+
+Startpoint: u_sender.capture_count[1]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.capture_count[1]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000838    0.532690 ^ u_sender.capture_count[1]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.431706    0.964396 v u_sender.capture_count[1]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.119321    1.083717 ^ _0636_/Y (sky130_fd_sc_hd__inv_1)
+   0.087855    1.171572 v _0638_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.000048    1.171620 v u_sender.capture_count[1]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.171620   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000838    0.532690 ^ u_sender.capture_count[1]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.582690   clock uncertainty
+   0.000000    0.582690   clock reconvergence pessimism
+  -0.046086    0.536604   library hold time
+               0.536604   data required time
+-----------------------------------------------------------------
+               0.536604   data required time
+              -1.171620   data arrival time
+-----------------------------------------------------------------
+               0.635016   slack (MET)
+
+
+Startpoint: u_sender.capture_count[0]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.capture_count[0]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000778    0.532630 ^ u_sender.capture_count[0]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.434037    0.966667 v u_sender.capture_count[0]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.135973    1.102640 ^ _0631_/Y (sky130_fd_sc_hd__inv_1)
+   0.079110    1.181751 v _0635_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.000047    1.181798 v u_sender.capture_count[0]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.181798   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000778    0.532630 ^ u_sender.capture_count[0]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.582630   clock uncertainty
+   0.000000    0.582630   clock reconvergence pessimism
+  -0.039093    0.543537   library hold time
+               0.543537   data required time
+-----------------------------------------------------------------
+               0.543537   data required time
+              -1.181798   data arrival time
+-----------------------------------------------------------------
+               0.638261   slack (MET)
+
+
+Startpoint: u_sender.transfer_count[4]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.state[3]$_DFF_PP0_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001834    0.535246 ^ u_sender.transfer_count[4]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.396696    0.931942 v u_sender.transfer_count[4]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.079880    1.011822 ^ _0838_/Y (sky130_fd_sc_hd__inv_1)
+   0.158736    1.170558 ^ _1154_/COUT (sky130_fd_sc_hd__ha_1)
+   0.087698    1.258256 v _1073_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.000089    1.258346 v u_sender.state[3]$_DFF_PP0_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.258346   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.168076    0.531852 ^ clkbuf_leaf_21_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.000735    0.532587 ^ u_sender.state[3]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.582587   clock uncertainty
+   0.000000    0.582587   clock reconvergence pessimism
+  -0.043959    0.538628   library hold time
+               0.538628   data required time
+-----------------------------------------------------------------
+               0.538628   data required time
+              -1.258346   data arrival time
+-----------------------------------------------------------------
+               0.719718   slack (MET)
+
+
+Startpoint: u_sender.state[1]$_DFF_PP0_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.transfer_count[2]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001267    0.534679 ^ u_sender.state[1]$_DFF_PP0_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.397714    0.932393 v u_sender.state[1]$_DFF_PP0_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.199510    1.131902 v _0617_/X (sky130_fd_sc_hd__and2_1)
+   0.097354    1.229257 ^ _0626_/Y (sky130_fd_sc_hd__nand2_1)
+   0.055998    1.285255 v _0627_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.000046    1.285301 v u_sender.transfer_count[2]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_2)
+               1.285301   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.002112    0.535524 ^ u_sender.transfer_count[2]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_2)
+   0.050000    0.585524   clock uncertainty
+   0.000000    0.585524   clock reconvergence pessimism
+  -0.033434    0.552090   library hold time
+               0.552090   data required time
+-----------------------------------------------------------------
+               0.552090   data required time
+              -1.285301   data arrival time
+-----------------------------------------------------------------
+               0.733211   slack (MET)
+
+
+Startpoint: u_sender.transfer_count[3]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.DATA_LINK[10]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001809    0.535221 ^ u_sender.transfer_count[3]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.353341    0.888562 v u_sender.transfer_count[3]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.250900    1.139462 v place139/X (sky130_fd_sc_hd__buf_4)
+   0.177266    1.316728 ^ _0752_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.000050    1.316779 ^ u_sender.DATA_LINK[10]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.316779   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.185659    0.549435 ^ clkbuf_leaf_19_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.003217    0.552652 ^ u_sender.DATA_LINK[10]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.602652   clock uncertainty
+   0.000000    0.602652   clock reconvergence pessimism
+  -0.039692    0.562960   library hold time
+               0.562960   data required time
+-----------------------------------------------------------------
+               0.562960   data required time
+              -1.316779   data arrival time
+-----------------------------------------------------------------
+               0.753819   slack (MET)
+
+
+Startpoint: u_sender.transfer_count[3]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.DATA_LINK[13]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001809    0.535221 ^ u_sender.transfer_count[3]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.353341    0.888562 v u_sender.transfer_count[3]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.250900    1.139462 v place139/X (sky130_fd_sc_hd__buf_4)
+   0.177804    1.317266 ^ _0776_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.000083    1.317349 ^ u_sender.DATA_LINK[13]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.317349   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.185659    0.549435 ^ clkbuf_leaf_19_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001175    0.550610 ^ u_sender.DATA_LINK[13]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.600610   clock uncertainty
+   0.000000    0.600610   clock reconvergence pessimism
+  -0.041094    0.559516   library hold time
+               0.559516   data required time
+-----------------------------------------------------------------
+               0.559516   data required time
+              -1.317349   data arrival time
+-----------------------------------------------------------------
+               0.757833   slack (MET)
+
+
+Startpoint: u_sender.transfer_count[3]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.DATA_LINK[15]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001809    0.535221 ^ u_sender.transfer_count[3]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.353341    0.888562 v u_sender.transfer_count[3]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.250900    1.139462 v place139/X (sky130_fd_sc_hd__buf_4)
+   0.178603    1.318065 ^ _0859_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.000050    1.318115 ^ u_sender.DATA_LINK[15]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.318115   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.214444    0.365268 ^ clkbuf_2_3__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.181811    0.547079 ^ clkbuf_leaf_18_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.002219    0.549298 ^ u_sender.DATA_LINK[15]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.599298   clock uncertainty
+   0.000000    0.599298   clock reconvergence pessimism
+  -0.040627    0.558671   library hold time
+               0.558671   data required time
+-----------------------------------------------------------------
+               0.558671   data required time
+              -1.318115   data arrival time
+-----------------------------------------------------------------
+               0.759444   slack (MET)
+
+
+Startpoint: u_sender.transfer_count[3]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.DATA_LINK[14]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001809    0.535221 ^ u_sender.transfer_count[3]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.353341    0.888562 v u_sender.transfer_count[3]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.250900    1.139462 v place139/X (sky130_fd_sc_hd__buf_4)
+   0.182428    1.321890 ^ _0784_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.000060    1.321950 ^ u_sender.DATA_LINK[14]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.321950   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.185659    0.549435 ^ clkbuf_leaf_19_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.002174    0.551610 ^ u_sender.DATA_LINK[14]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.601610   clock uncertainty
+   0.000000    0.601610   clock reconvergence pessimism
+  -0.040779    0.560831   library hold time
+               0.560831   data required time
+-----------------------------------------------------------------
+               0.560831   data required time
+              -1.321950   data arrival time
+-----------------------------------------------------------------
+               0.761120   slack (MET)
+
+
+Startpoint: u_sender.transfer_count[3]$_DFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by CLK_A)
+Endpoint: u_sender.DATA_LINK[0]$_DFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by CLK_A)
+Path Group: CLK_A
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.212953    0.363776 ^ clkbuf_2_2__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.169636    0.533412 ^ clkbuf_leaf_20_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001809    0.535221 ^ u_sender.transfer_count[3]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.353341    0.888562 v u_sender.transfer_count[3]$_DFFE_PP0P_/Q (sky130_fd_sc_hd__dfrtp_1)
+   0.250900    1.139462 v place139/X (sky130_fd_sc_hd__buf_4)
+   0.180192    1.319654 ^ _0663_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.000049    1.319703 ^ u_sender.DATA_LINK[0]$_DFFE_PP0P_/D (sky130_fd_sc_hd__dfrtp_1)
+               1.319703   data arrival time
+
+   0.000000    0.000000   clock CLK_A (rise edge)
+   0.000000    0.000000   clock source latency
+   0.000000    0.000000 ^ CLK_A (in)
+   0.150824    0.150824 ^ clkbuf_0_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.214444    0.365268 ^ clkbuf_2_3__f_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.181811    0.547079 ^ clkbuf_leaf_18_CLK_A/X (sky130_fd_sc_hd__clkbuf_16)
+   0.001372    0.548451 ^ u_sender.DATA_LINK[0]$_DFFE_PP0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+   0.050000    0.598451   clock uncertainty
+   0.000000    0.598451   clock reconvergence pessimism
+  -0.040329    0.558122   library hold time
+               0.558122   data required time
+-----------------------------------------------------------------
+               0.558122   data required time
+              -1.319703   data arrival time
+-----------------------------------------------------------------
+               0.761580   slack (MET)
+
+

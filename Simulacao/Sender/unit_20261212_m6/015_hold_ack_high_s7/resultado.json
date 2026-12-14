@@ -1,0 +1,42 @@
+{
+  "bench": "sender",
+  "label": "015_hold_ack_high_s7",
+  "case": "hold_ack_high",
+  "seed": 7,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-12T22:16:41.759157+00:00",
+    "end_utc": "2026-12-12T22:16:41.824182+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "hold_ack_high",
+    "seed": 7,
+    "status": "PASS",
+    "accepted": 16,
+    "transferred": 16,
+    "checks": 4922,
+    "completed_transactions": 1,
+    "states_visited": 63,
+    "transitions_visited": 35204923651,
+    "total_accepted": 16,
+    "total_transferred": 16,
+    "req_rises": 16,
+    "ack_rises": 16,
+    "wait_ack_high_cycles": 32,
+    "wait_ack_low_cycles": 400,
+    "rejected_offers": 12,
+    "input_gap_cycles": 2,
+    "resets": 1,
+    "reset_transfer_phases": 0,
+    "reset_transfer_phase_mask": 0,
+    "stability_checks": 464,
+    "ack_high_delay_seen": 2,
+    "ack_low_delay_seen": 16777216
+  },
+  "vcd": "015_hold_ack_high_s7/waveform.vcd",
+  "gtkw": "015_hold_ack_high_s7/waveform.gtkw",
+  "vcd_bytes": 68309,
+  "vcd_sha256": "ae042f1f1ef0e20254e85c33d31e332e9917bdac6712aa677dc9a145826991b5"
+}

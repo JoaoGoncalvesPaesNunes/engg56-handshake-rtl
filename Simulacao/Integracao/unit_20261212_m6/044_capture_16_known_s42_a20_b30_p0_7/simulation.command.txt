@@ -1,0 +1,1 @@
+vvp /home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Integracao/unit_20261212_m6/bin/simulacao.vvp +CASE=capture_16_known +SEED=42 +VCD=waveform.vcd +A_HALF=10 +B_HALF=15 +PHASE_A=0 +PHASE_B=7

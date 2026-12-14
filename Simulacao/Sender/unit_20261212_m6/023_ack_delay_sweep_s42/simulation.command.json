@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/bin/tb_sender.vvp",
+    "+CASE=ack_delay_sweep",
+    "+SEED=42",
+    "+VCD=waveform.vcd"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/023_ack_delay_sweep_s42",
+  "utc": "2026-12-12T22:16:42.074335+00:00"
+}

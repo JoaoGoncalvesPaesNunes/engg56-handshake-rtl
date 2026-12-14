@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Scripts/executar_simulacao.py",
+    "--project-dir",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+    "--output-root",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao",
+    "--run-id",
+    "unit_20261210_01",
+    "--cases",
+    "all",
+    "--seeds",
+    "1,7,42",
+    "--iverilog",
+    "iverilog",
+    "--vvp",
+    "vvp",
+    "--timeout",
+    "120"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "utc": "2026-12-10T23:28:50.480323+00:00"
+}

@@ -1,0 +1,8 @@
+VCD=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/003_nominal_complete_s1_a20_b30_p0_7/waveform.vcd
+GTKW=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Integracao/unit_20261210_01/003_nominal_complete_s1_a20_b30_p0_7/waveform.gtkw
+OUT_DIR=/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/CapturasGTKWave/integration_03
+RUNTIME_TEMPORARIO=/tmp/pcid-gtkwave-capture.CxZekO
+BACKEND=wayland
+PS_REQUIRED=1
+PNG_OPTIONAL=1
+VISUAL_INSPECTION_REQUIRED=1

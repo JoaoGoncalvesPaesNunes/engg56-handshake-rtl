@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_sender",
+    "-o",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Sender/unit_20261212_m6/bin/tb_sender.vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/sender.sv",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/Testbenches/tb_sender.sv"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao",
+  "utc": "2026-12-12T22:16:41.203163+00:00"
+}

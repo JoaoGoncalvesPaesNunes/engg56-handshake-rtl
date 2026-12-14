@@ -1,0 +1,10 @@
+{
+  "label": "15_verificacao_smoke_01",
+  "vm": "ASIC_ETAPA1",
+  "started_utc": "2026-12-10T23:15:29.780578+00:00",
+  "finished_utc": "2026-12-10T23:15:59.824300+00:00",
+  "vboxmanage_exit": 1,
+  "output_lines": 1,
+  "credential_transport": "stdin pipe only; no password in argv/job/log files",
+  "log": "C:\\PCID\\ETAPA_4_PESSOA_A\\LOGS\\EXECUCOES\\15_verificacao_smoke_01\\stdout_stderr.log"
+}

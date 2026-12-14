@@ -1,0 +1,196 @@
+{
+  "platform": "sky130hd",
+  "run_id": "ref_sky130hd",
+  "project_dir": "/work",
+  "work_home": "/out/ref_sky130hd/sky130hd",
+  "start_utc": "2026-12-13T00:10:56.953376+00:00",
+  "inputs_before": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "c7d1ece972904c652f7736e36dc7521aff44d99c872a636ca509cb436edae2c0",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422",
+    "SinteseFisica/sky130hd/config.mk": "541815663ffa03f9c92702b69a8c003d371d675786f2ca5c04c50650a43cd849",
+    "SinteseFisica/sky130hd/handshake_top.sdc": "0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a",
+    "SinteseFisica/sky130hd/io_constraints.tcl": "8771d978fa896a1594e055b9af076ffec8c475c7f38b11743e30ef956e4246c6"
+  },
+  "stages": [
+    {
+      "stage": "synth",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "synth",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=ref_sky130hd",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:10:56.953928+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:00.527035+00:00"
+    },
+    {
+      "stage": "floorplan",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "floorplan",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=ref_sky130hd",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:00.527278+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:03.197675+00:00"
+    },
+    {
+      "stage": "place",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "place",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=ref_sky130hd",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:03.197920+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:09.127263+00:00"
+    },
+    {
+      "stage": "cts",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "cts",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=ref_sky130hd",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:09.127499+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:11.147198+00:00"
+    },
+    {
+      "stage": "grt",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "grt",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=ref_sky130hd",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:11.147579+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:27.755199+00:00"
+    },
+    {
+      "stage": "route",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "route",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=ref_sky130hd",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:27.755610+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:12:23.032118+00:00"
+    },
+    {
+      "stage": "finish",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "finish",
+        "PLATAFORMA=sky130hd",
+        "RUN_ID=ref_sky130hd",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:12:23.032751+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:12:29.116400+00:00"
+    }
+  ],
+  "status": "PASS",
+  "inputs_after": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "c7d1ece972904c652f7736e36dc7521aff44d99c872a636ca509cb436edae2c0",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422",
+    "SinteseFisica/sky130hd/config.mk": "541815663ffa03f9c92702b69a8c003d371d675786f2ca5c04c50650a43cd849",
+    "SinteseFisica/sky130hd/handshake_top.sdc": "0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a",
+    "SinteseFisica/sky130hd/io_constraints.tcl": "8771d978fa896a1594e055b9af076ffec8c475c7f38b11743e30ef956e4246c6"
+  },
+  "end_utc": "2026-12-13T00:12:29.117329+00:00",
+  "inputs_preserved": true,
+  "ambiente": {
+    "executor": "Docker",
+    "imagem": "openroad/orfs:26Q4-174-gf52850725",
+    "imagem_id": "sha256:55266bc72fd67238407fa0c60da5a7f83c25ea14123829df769437d0dd0649ed",
+    "openroad_version_impressa": "unknown",
+    "nota_versao": "Imagem openroad/orfs:26Q4-174-gf52850725 = ORFS f52850725, o commit da VM da disciplina; nela `openroad -version` imprime \"unknown\".",
+    "comando": "docker run --rm -u \"$(id -u):$(id -g)\" -e HOME=/tmp -e ORFS_HOME=/OpenROAD-flow-scripts -v \"<raiz_do_projeto>:/work:ro\" -v \"<saida>:/out\" -w /work openroad/orfs:26Q4-174-gf52850725 python3 Scripts/executar_fluxo_fisico.py --project-dir /work --platform sky130hd --run-id ref_sky130hd --work-root /out --jobs 4",
+    "caminhos": "/work = <raiz_do_projeto> montada somente leitura; /out = diretório de saída no host",
+    "sdc_sha256": {
+      "SinteseFisica/comum/restricoes_cdc.tcl": "6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422",
+      "SinteseFisica/sky130hd/handshake_top.sdc": "0f1062768dea5fecc0a1cd7096916425a06e38dba6b61b3beb558ac3ef71806a"
+    },
+    "config_mk_sha256": "541815663ffa03f9c92702b69a8c003d371d675786f2ca5c04c50650a43cd849"
+  }
+}

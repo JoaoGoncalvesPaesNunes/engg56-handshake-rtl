@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_receiver",
+    "-o",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Receiver/unit_20261212_m6/bin/tb_receiver.vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/receiver.sv",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/Testbenches/tb_receiver.sv"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao",
+  "utc": "2026-12-12T22:16:42.289543+00:00"
+}

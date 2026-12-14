@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Integracao/unit_20261212_m6/bin/simulacao.vvp",
+    "+CASE=ratio_phase_sweep",
+    "+SEED=1",
+    "+VCD=waveform.vcd",
+    "+A_HALF=11",
+    "+B_HALF=7",
+    "+PHASE_A=5",
+    "+PHASE_B=1"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Integracao/unit_20261212_m6/019_ratio_phase_sweep_s1_a22_b14_p5_1",
+  "utc": "2026-12-12T22:16:45.045837+00:00"
+}

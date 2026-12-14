@@ -1,0 +1,59 @@
+[*] ENGG56 - handshake quatro fases
+[dumpfile] "waveform.vcd"
+[timestart] 0
+[size] 1500 900
+@200
+-Clocks e reset
+@28
+tb_handshake.CLK_A
+tb_handshake.CLK_B
+tb_handshake.RESET
+tb_handshake.dut.reset_sender
+tb_handshake.dut.reset_receiver
+@200
+-Entrada e conclusao
+@28
+tb_handshake.IN_VALID
+tb_handshake.IN_READY
+tb_handshake.RX_DONE
+tb_handshake.OUT_DONE
+@200
+-Dados de entrada
+@22
+tb_handshake.DATA_IN[15:0]
+@200
+-Handshake CDC
+@28
+tb_handshake.dut.req
+tb_handshake.dut.req_sync_b
+tb_handshake.dut.ack
+tb_handshake.dut.ack_sync_a
+tb_handshake.dut.u_req_sync.sync_ff1
+tb_handshake.dut.u_req_sync.sync_ff2
+tb_handshake.dut.u_ack_sync.sync_ff1
+tb_handshake.dut.u_ack_sync.sync_ff2
+@200
+-Bundled data
+@22
+tb_handshake.dut.data_link[15:0]
+@200
+-Saida externa
+@28
+tb_handshake.OUT_VALID
+tb_handshake.OUT_READY
+@200
+-Dados de saida
+@22
+tb_handshake.DATA_OUT[15:0]
+@200
+-Sender estados e contadores
+@22
+tb_handshake.dut.u_sender.state[2:0]
+tb_handshake.dut.u_sender.capture_count[4:0]
+tb_handshake.dut.u_sender.transfer_count[4:0]
+@200
+-Receiver estados e contadores
+@22
+tb_handshake.dut.u_receiver.state[2:0]
+tb_handshake.dut.u_receiver.receive_count[4:0]
+tb_handshake.dut.u_receiver.output_count[4:0]

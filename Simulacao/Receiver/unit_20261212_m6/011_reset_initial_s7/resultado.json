@@ -1,0 +1,40 @@
+{
+  "bench": "receiver",
+  "label": "011_reset_initial_s7",
+  "case": "reset_initial",
+  "seed": 7,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-12T22:16:42.771374+00:00",
+    "end_utc": "2026-12-12T22:16:42.804132+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "reset_initial",
+    "seed": 7,
+    "status": "PASS",
+    "received": 16,
+    "delivered": 16,
+    "completed_transactions": 1,
+    "checks": 2073,
+    "states_visited": 63,
+    "stall_checks": 0,
+    "resets": 1,
+    "transitions": 50,
+    "handshake_reset_phases": 0,
+    "output_reset_positions": 0,
+    "req_high_hold_checks": 0,
+    "extra_req_attempts": 0,
+    "req_rises": 16,
+    "handshake_cycles": 16,
+    "total_received": 16,
+    "total_delivered": 16,
+    "reset_async_checks": 1,
+    "ready_transitions": 1
+  },
+  "vcd": "011_reset_initial_s7/waveform.vcd",
+  "gtkw": "011_reset_initial_s7/waveform.gtkw",
+  "vcd_bytes": 20524,
+  "vcd_sha256": "58799cd7c3e464fe7b626a26991c8609bc0423b82d59d497e6418cef466fd3df"
+}

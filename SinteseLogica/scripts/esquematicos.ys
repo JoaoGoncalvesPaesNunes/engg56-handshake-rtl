@@ -1,0 +1,42 @@
+# Esquemáticos (equivalentes aos alvos view_rtl / view_mapped do Guia de Utilização)
+# em DOT. Executado por SinteseLogica/scripts/gerar_esquematicos.sh, com a raiz do
+# repositório como diretório atual e o diretório de saída em /out.
+
+# ---- view_rtl: leitura, hierarquia, proc, opt (sem flatten: o topo fica em blocos)
+read_verilog -sv SystemVerilog/reset_sync.sv SystemVerilog/cdc_sync.sv SystemVerilog/sender.sv SystemVerilog/receiver.sv SystemVerilog/handshake_top.sv
+hierarchy -check -top handshake_top
+proc
+opt
+show -format dot -prefix /out/rtl_handshake_top handshake_top
+show -format dot -prefix /out/rtl_sender sender
+show -format dot -prefix /out/rtl_receiver receiver
+# Recorte só da FSM: registrador `state` e o cone de lógica que calcula `next_state`
+# (para nas saídas Q dos registradores e na leitura do banco storage).
+show -format dot -prefix /out/rtl_sender_fsm sender/w:next_state %ci*:-$adffe[Q]:-$memrd[DATA] sender/w:next_state %co1 %u
+show -format dot -prefix /out/rtl_receiver_fsm receiver/w:next_state %ci*:-$adffe[Q]:-$memrd[DATA] receiver/w:next_state %co1 %u
+show -format dot -prefix /out/rtl_cdc_sync cdc_sync
+show -format dot -prefix /out/rtl_reset_sync reset_sync
+
+# ---- view_mapped: síntese genérica + dfflibmap + abc com a Liberty Nangate45 (hierarquia mantida)
+design -reset
+read_liberty -lib /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_verilog -sv SystemVerilog/reset_sync.sv SystemVerilog/cdc_sync.sv SystemVerilog/sender.sv SystemVerilog/receiver.sv SystemVerilog/handshake_top.sv
+synth -top handshake_top
+dfflibmap -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+abc -liberty /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+opt_clean
+tee -o /out/mapped_nangate45_stat.txt stat
+show -format dot -prefix /out/mapped_nangate45_cdc_sync cdc_sync
+show -format dot -prefix /out/mapped_nangate45_reset_sync reset_sync
+
+# (O topo mapeado não é desenhado: só instancia os 6 submódulos e fica idêntico a rtl_handshake_top.)
+
+# ---- recorte da netlist do ORFS (achatada, 1956 células): só os 8 FFs de sincronização
+# e as redes entre eles (cadeias ff1 -> ff2 e o reset local tirado de QN do reset_ff2),
+# mais o inversor de RESET e a célula de constante 0. shortcut: os nomes _0008_/_0009_/_0052_/_1967_
+# são os desta 1_2_yosys.v; se a netlist for regenerada com outra numeração, atualizar.
+design -reset
+read_liberty -lib /OpenROAD-flow-scripts/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_verilog SinteseLogica/orfs_nangate45/1_2_yosys.v
+hierarchy -top handshake_top
+show -format dot -prefix /out/orfs_nangate45_sincronizadores c:*sync_ff* c:*reset_ff* w:*sync_ff* w:*reset_ff* w:req w:ack w:CLK_A w:CLK_B w:_0008_ w:_0009_ w:_0052_ w:_1967_ w:RESET w:_0052_ %ci1 w:_1967_ %ci1

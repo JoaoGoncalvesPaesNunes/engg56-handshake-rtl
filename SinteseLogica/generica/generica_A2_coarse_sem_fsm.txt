@@ -1,0 +1,30 @@
+
+10. Printing statistics.
+
+=== handshake_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      194 wires
+      632 wire bits
+       66 public wires
+      195 public wire bits
+       11 ports
+       41 port bits
+      137 cells
+        8   $adff
+       12   $adffe
+       10   $alu
+       10   $eq
+       14   $logic_and
+        5   $logic_not
+        2   $mem_v2
+       31   $mux
+       11   $ne
+        6   $not
+        7   $pmux
+       13   $reduce_and
+        1   $reduce_bool
+        1   $reduce_or
+        6   $scopeinfo
+

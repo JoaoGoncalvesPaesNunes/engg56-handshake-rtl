@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "vvp",
+    "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/compat_legado_20261211_01/bin/simulacao.vvp",
+    "+CASE=ratio_phase_sweep",
+    "+SEED=42",
+    "+VCD=waveform.vcd",
+    "+A_HALF=7",
+    "+B_HALF=11",
+    "+PHASE_A=3",
+    "+PHASE_B=5"
+  ],
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/compat_legado_20261211_01/051_ratio_phase_sweep_s42_a14_b22_p3_5",
+  "utc": "2026-12-11T11:17:09.972325+00:00"
+}

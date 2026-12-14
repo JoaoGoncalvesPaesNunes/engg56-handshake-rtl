@@ -1,0 +1,14 @@
+VCD info: dumpfile waveform.vcd opened for output.
+TB_START MODULE=sender CASE=capture_consecutive SEED=1 PERIOD_NS=20
+FSM_TRANSITION MODULE=sender CASE=capture_consecutive TIME_NS=410.001 from=S_CAPTURE to=S_LOAD accepted=16 transferred=0
+FSM_TRANSITION MODULE=sender CASE=capture_consecutive TIME_NS=430.001 from=S_LOAD to=S_ASSERT_REQ accepted=16 transferred=0
+FAIL MODULE=sender CASE=capture_consecutive SEED=1 TIME_NS=430.001 LOAD[0] esperado=035a obtido=035b
+DIAG_COUNTER capture_count expected=16 actual=16 transfer_count expected=0 actual=0
+DIAG_FSM state=S_ASSERT_REQ(2) next_state=S_WAIT_ACK_HIGH(3) protocol_phase=0 bus_locked=0
+DIAG_PORTS RESET_A=0 CLK_A=1 IN_VALID=0 IN_READY=0 DATA_IN=f3aa REQ=0 ACK_SYNC=0 DATA_LINK=035b
+DIAG_ACK_MODEL state=WAIT_REQ(0) remaining_cycles=0 request_index=0 high_delay=1 low_delay=1 req_rises=0 ack_rises=0
+DIAG_CAPTURE index=15 expected=f3aa actual_storage=f3aa current_input=f3aa
+DIAG_TRANSFER index=0 expected=035a actual_DATA_LINK=035b locked_data=0000 reference_valid=1 (interpret_with_FSM_and_protocol_phase)
+TB_RESULT {"case":"capture_consecutive","seed":1,"status":"FAIL","accepted":16,"transferred":0,"checks":152,"completed_transactions":0,"states_visited":7}
+FATAL: /media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/SystemVerilog/Testbenches/tb_sender.sv:116: Falha autochecavel no Sender
+       Time: 430001  Scope: tb_sender.fail

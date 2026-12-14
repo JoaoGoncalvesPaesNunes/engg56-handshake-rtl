@@ -1,0 +1,12 @@
+python3 "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Scripts/executar_verificacao.py" --project-dir "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04" --iverilog "iverilog" --vvp "vvp" --timeout "120" --run-id "receiver_smoke_04" --cases "all" --seeds "1" --bench receiver
+PASS receiver 001_reset_initial_s1
+PASS receiver 002_receive_consecutive_s1
+PASS receiver 003_req_held_high_s1
+PASS receiver 004_backpressure_varied_s1
+PASS receiver 005_rx_done_sticky_s1
+PASS receiver 006_out_done_sticky_s1
+PASS receiver 007_reject_extra_req_s1
+PASS receiver 008_reset_during_handshake_s1
+PASS receiver 009_reset_during_output_s1
+PASS receiver 010_restart_after_reset_s1
+CONSOLIDATED_RESULT {"run_id": "receiver_smoke_04", "start_utc": "2026-12-10T23:28:03.945032+00:00", "status": "PASS", "benches": {"receiver": {"status": "PASS", "passed": 10, "failed": 0, "distinct_scenarios": 10, "executions": 10, "summary": "Simulacao/Receiver/receiver_smoke_04/resumo.json"}}, "passed": 10, "failed": 0, "automatic_checks": 43787, "end_utc": "2026-12-10T23:28:06.651707+00:00"}

@@ -1,0 +1,42 @@
+{
+  "bench": "sender",
+  "label": "019_reset_initial_s42",
+  "case": "reset_initial",
+  "seed": 42,
+  "status": "PASS",
+  "execution": {
+    "start_utc": "2026-12-10T23:28:42.970871+00:00",
+    "end_utc": "2026-12-10T23:28:43.019881+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "metrics": {
+    "case": "reset_initial",
+    "seed": 42,
+    "status": "PASS",
+    "accepted": 16,
+    "transferred": 16,
+    "checks": 1609,
+    "completed_transactions": 1,
+    "states_visited": 63,
+    "transitions_visited": 35204923651,
+    "total_accepted": 16,
+    "total_transferred": 16,
+    "req_rises": 16,
+    "ack_rises": 16,
+    "wait_ack_high_cycles": 32,
+    "wait_ack_low_cycles": 32,
+    "rejected_offers": 12,
+    "input_gap_cycles": 2,
+    "resets": 1,
+    "reset_transfer_phases": 0,
+    "reset_transfer_phase_mask": 0,
+    "stability_checks": 96,
+    "ack_high_delay_seen": 2,
+    "ack_low_delay_seen": 2
+  },
+  "vcd": "019_reset_initial_s42/waveform.vcd",
+  "gtkw": "019_reset_initial_s42/waveform.gtkw",
+  "vcd_bytes": 27391,
+  "vcd_sha256": "0063c909b7a8a9e4d8c05f05536962b105c2a35694ce7a28b574bf7d9d6cdf70"
+}

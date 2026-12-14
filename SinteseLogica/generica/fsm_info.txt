@@ -1,0 +1,116 @@
+7.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\u_sender.state$411' from module `\handshake_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> -----1
+  100 -> ----1-
+  010 -> ---1--
+  001 -> --1---
+  101 -> -1----
+  011 -> 1-----
+Recoding FSM `$fsm$\u_receiver.state$418' from module `\handshake_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> -----1
+  100 -> ----1-
+  010 -> ---1--
+  001 -> --1---
+  101 -> -1----
+  011 -> 1-----
+
+7.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\u_sender.state$411' from module `handshake_top':
+-------------------------------------
+
+  Information on FSM $fsm$\u_sender.state$411 (\u_sender.state):
+
+  Number of input signals:    5
+  Number of output signals:   5
+  Number of state bits:       6
+
+  Input signals:
+    0: \u_ack_sync.sync_ff2
+    1: $flatten\u_sender.$lt$SystemVerilog/sender.sv:110$33_Y
+    2: $flatten\u_sender.$lt$SystemVerilog/sender.sv:59$16_Y
+    3: $flatten\u_sender.$eq$SystemVerilog/sender.sv:57$15_Y
+    4: $flatten\u_sender.$logic_and$SystemVerilog/sender.sv:40$12_Y
+
+  Output signals:
+    0: $flatten\u_sender.$procmux$264_CMP
+    1: $flatten\u_sender.$procmux$263_CMP
+    2: $flatten\u_sender.$procmux$256_CMP
+    3: $flatten\u_sender.$procmux$237_CMP
+    4: $flatten\u_sender.$eq$SystemVerilog/sender.sv:35$6_Y
+
+  State encoding:
+    0:   6'-----1  <RESET STATE>
+    1:   6'----1-
+    2:   6'---1--
+    3:   6'--1---
+    4:   6'-1----
+    5:   6'1-----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'0----   ->     0 5'10000
+      1:     0 5'1----   ->     3 5'10000
+      2:     1 5'----1   ->     1 5'01000
+      3:     1 5'-01-0   ->     3 5'01000
+      4:     1 5'-00-0   ->     4 5'01000
+      5:     1 5'-1--0   ->     4 5'01000
+      6:     2 5'-----   ->     5 5'00001
+      7:     3 5'---1-   ->     2 5'00100
+      8:     3 5'---0-   ->     4 5'00100
+      9:     4 5'-----   ->     4 5'00000
+     10:     5 5'----1   ->     1 5'00010
+     11:     5 5'----0   ->     5 5'00010
+
+-------------------------------------
+
+FSM `$fsm$\u_receiver.state$418' from module `handshake_top':
+-------------------------------------
+
+  Information on FSM $fsm$\u_receiver.state$418 (\u_receiver.state):
+
+  Number of input signals:    6
+  Number of output signals:   5
+  Number of state bits:       6
+
+  Input signals:
+    0: \u_req_sync.sync_ff2
+    1: $flatten\u_receiver.$logic_and$SystemVerilog/receiver.sv:115$66_Y
+    2: $flatten\u_receiver.$eq$SystemVerilog/receiver.sv:107$64_Y
+    3: $flatten\u_receiver.$logic_and$SystemVerilog/receiver.sv:62$47_Y
+    4: $flatten\u_receiver.$logic_and$SystemVerilog/receiver.sv:38$39_Y
+    5: $flatten\u_receiver.$lt$SystemVerilog/receiver.sv:38$38_Y
+
+  Output signals:
+    0: $flatten\u_receiver.$procmux$122_CMP
+    1: $flatten\u_receiver.$procmux$117_CMP
+    2: $flatten\u_receiver.$procmux$116_CMP
+    3: $flatten\u_receiver.$procmux$103_CMP
+    4: $flatten\u_receiver.$eq$SystemVerilog/receiver.sv:75$53_Y
+
+  State encoding:
+    0:   6'-----1  <RESET STATE>
+    1:   6'----1-
+    2:   6'---1--
+    3:   6'--1---
+    4:   6'-1----
+    5:   6'1-----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'-0----   ->     0 5'00001
+      1:     0 6'-1----   ->     3 5'00001
+      2:     1 6'--0---   ->     1 5'01000
+      3:     1 6'--1---   ->     4 5'01000
+      4:     2 6'---0-0   ->     0 5'00010
+      5:     2 6'-----1   ->     2 5'00010
+      6:     2 6'---1-0   ->     5 5'00010
+      7:     3 6'1-----   ->     2 5'10000
+      8:     3 6'0-----   ->     4 5'10000
+      9:     4 6'------   ->     4 5'00000
+     10:     5 6'----1-   ->     1 5'00100
+     11:     5 6'----0-   ->     4 5'00100
+
+-------------------------------------
+
+7.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).

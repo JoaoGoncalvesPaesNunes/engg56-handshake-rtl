@@ -1,0 +1,6 @@
+[controle 2FF, sem injecao] 12 execucoes, 0 FAIL; setup_ev=0 setup_old=0 hold_ev=0 hold_new=0 coinc=0 lat0=0 lat1=0 lat2=768 lat3=0 latx=0 meta_to_fsm=0
+[DUT 2FF, com injecao] 432 execucoes, 432 PASS, 0 FAIL
+  totais: setup_ev=4656 setup_old=2485 hold_ev=11701 hold_new=5985 coinc=7849 lat0=0 lat1=5985 lat2=19178 lat3=2485 latx=0 meta_to_fsm=0
+[autoteste mutante 1FF] estrito: 272/432 FAIL; so funcional/protocolo: 0/432 FAIL
+  totais (funcional): setup_ev=4374 setup_old=2211 hold_ev=12179 hold_new=5962 coinc=8056 lat0=5962 lat1=19475 lat2=2211 lat3=0 latx=0 meta_to_fsm=8125
+RESULTADO: PASS

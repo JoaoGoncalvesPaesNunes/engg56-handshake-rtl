@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "iverilog",
+    "-g2012",
+    "-Wall",
+    "-s",
+    "tb_handshake",
+    "-o",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/Simulacao/Integracao/unit_20261212_m6/bin/simulacao.vvp",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/reset_sync.sv",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/cdc_sync.sv",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/sender.sv",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/receiver.sv",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/handshake_top.sv",
+    "/home/andreojr/dev/edu/pcid/trabalho/integracao/SystemVerilog/tb_handshake.sv"
+  ],
+  "cwd": "/home/andreojr/dev/edu/pcid/trabalho/integracao",
+  "utc": "2026-12-12T22:16:43.749475+00:00"
+}

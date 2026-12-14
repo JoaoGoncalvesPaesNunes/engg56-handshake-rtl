@@ -1,0 +1,196 @@
+{
+  "platform": "nangate45",
+  "run_id": "ref_nangate45_m20",
+  "project_dir": "/work",
+  "work_home": "/out/ref_nangate45_m20/nangate45",
+  "start_utc": "2026-12-13T00:10:56.983602+00:00",
+  "inputs_before": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "c7d1ece972904c652f7736e36dc7521aff44d99c872a636ca509cb436edae2c0",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422",
+    "SinteseFisica/nangate45/config.mk": "b10f62b0b1d7ec733d9c640cdf0638415ffe03b20003de64a67b37520dad8aca",
+    "SinteseFisica/nangate45/handshake_top.sdc": "952b7fc8356262d92aae72f1e0e2fb352652af5e9ea6c50c5d1fbf0b3edddf77",
+    "SinteseFisica/nangate45/io_constraints.tcl": "6b2baab8e693c46726afd188300d16892ce4b037707559e3c0ae34e414cd81a3"
+  },
+  "stages": [
+    {
+      "stage": "synth",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "synth",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=ref_nangate45_m20",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:10:56.984263+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:00.407881+00:00"
+    },
+    {
+      "stage": "floorplan",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "floorplan",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=ref_nangate45_m20",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:00.408155+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:02.678235+00:00"
+    },
+    {
+      "stage": "place",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "place",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=ref_nangate45_m20",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:02.678634+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:08.909394+00:00"
+    },
+    {
+      "stage": "cts",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "cts",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=ref_nangate45_m20",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:08.909713+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:10.929512+00:00"
+    },
+    {
+      "stage": "grt",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "grt",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=ref_nangate45_m20",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:10.929946+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:21.773141+00:00"
+    },
+    {
+      "stage": "route",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "route",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=ref_nangate45_m20",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:21.773657+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:52.425345+00:00"
+    },
+    {
+      "stage": "finish",
+      "argv": [
+        "make",
+        "--no-print-directory",
+        "-j1",
+        "-f",
+        "Makefile.physical",
+        "finish",
+        "PLATAFORMA=nangate45",
+        "RUN_ID=ref_nangate45_m20",
+        "PHYSICAL_WORK_ROOT=/out",
+        "NUM_CORES=4"
+      ],
+      "cwd": "/work",
+      "start_utc": "2026-12-13T00:11:52.425798+00:00",
+      "exit_code": 0,
+      "timeout": false,
+      "end_utc": "2026-12-13T00:11:59.611392+00:00"
+    }
+  ],
+  "status": "PASS",
+  "inputs_after": {
+    "Makefile.physical": "468e213c4e48c3e728c31100aa1bf36aa06d5328891a1f47fd6d860fe955e21e",
+    "SystemVerilog/cdc_sync.sv": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9",
+    "SystemVerilog/handshake_top.sv": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1",
+    "SystemVerilog/receiver.sv": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34",
+    "SystemVerilog/reset_sync.sv": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402",
+    "SystemVerilog/sender.sv": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f",
+    "SystemVerilog/tb_handshake.sv": "c7d1ece972904c652f7736e36dc7521aff44d99c872a636ca509cb436edae2c0",
+    "SinteseFisica/comum/auditar_cdc_sta.tcl": "d2a4a34bcf343005a6a44b959357f9b4abf076a249684d9142efb4182e6bb1c0",
+    "SinteseFisica/comum/post_final.tcl": "163a829a5886b548826401679ae6690507e69ef8c92936f6d64eb1ea446997cc",
+    "SinteseFisica/comum/restricoes_cdc.tcl": "6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422",
+    "SinteseFisica/nangate45/config.mk": "b10f62b0b1d7ec733d9c640cdf0638415ffe03b20003de64a67b37520dad8aca",
+    "SinteseFisica/nangate45/handshake_top.sdc": "952b7fc8356262d92aae72f1e0e2fb352652af5e9ea6c50c5d1fbf0b3edddf77",
+    "SinteseFisica/nangate45/io_constraints.tcl": "6b2baab8e693c46726afd188300d16892ce4b037707559e3c0ae34e414cd81a3"
+  },
+  "end_utc": "2026-12-13T00:11:59.612519+00:00",
+  "inputs_preserved": true,
+  "ambiente": {
+    "executor": "Docker",
+    "imagem": "openroad/orfs:26Q4-174-gf52850725",
+    "imagem_id": "sha256:55266bc72fd67238407fa0c60da5a7f83c25ea14123829df769437d0dd0649ed",
+    "openroad_version_impressa": "unknown",
+    "nota_versao": "Imagem openroad/orfs:26Q4-174-gf52850725 = ORFS f52850725, o commit da VM da disciplina; nela `openroad -version` imprime \"unknown\".",
+    "comando": "docker run --rm -u \"$(id -u):$(id -g)\" -e HOME=/tmp -e ORFS_HOME=/OpenROAD-flow-scripts -v \"<raiz_do_projeto>:/work:ro\" -v \"<saida>:/out\" -w /work openroad/orfs:26Q4-174-gf52850725 python3 Scripts/executar_fluxo_fisico.py --project-dir /work --platform nangate45 --run-id ref_nangate45_m20 --work-root /out --jobs 4",
+    "caminhos": "/work = <raiz_do_projeto> montada somente leitura; /out = diretório de saída no host",
+    "sdc_sha256": {
+      "SinteseFisica/comum/restricoes_cdc.tcl": "6c0f523be23329b4cdec1b5b40707bd89b3b40b89484e9a4b3a10316a786d422",
+      "SinteseFisica/nangate45/handshake_top.sdc": "952b7fc8356262d92aae72f1e0e2fb352652af5e9ea6c50c5d1fbf0b3edddf77"
+    },
+    "config_mk_sha256": "b10f62b0b1d7ec733d9c640cdf0638415ffe03b20003de64a67b37520dad8aca"
+  }
+}

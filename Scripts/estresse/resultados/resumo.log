@@ -1,0 +1,22 @@
+configuracao                           A_HALF B_HALF  PH_A  PH_B  runs status
+A_rapido_1_20                               1     20     0     0  6/6  PASS
+B_rapido_20_1                              20      1     0     0  6/6  PASS
+A_rapido_1_20_fases                         1     20     0    13  6/6  PASS
+B_rapido_20_1_fases                        20      1    17     0  6/6  PASS
+A_rapido_2_40_borda_coincidente             2     40    40    40  6/6  PASS
+B_rapido_40_2_borda_coincidente            40      2    40    40  6/6  PASS
+razao_3_59_primos                           3     59     5    11  6/6  PASS
+razao_59_3_primos                          59      3    11     5  6/6  PASS
+quase_iguais_13_14                         13     14     0     0  6/6  PASS
+quase_iguais_14_13_fase                    14     13     7     3  6/6  PASS
+iguais_fase_oposta                         10     10     0    10  6/6  PASS
+iguais_mesma_fase                          10     10     0     0  6/6  PASS
+iguais_fase_1ns                            10     10     0     1  6/6  PASS
+multiplo_exato_5_10_alinhado                5     10     0     0  6/6  PASS
+multiplo_exato_5_10_meia_borda              5     10     5     0  6/6  PASS
+coprimos_7_11                               7     11     3     5  6/6  PASS
+coprimos_17_19_fase_grande                 17     19   100     3  6/6  PASS
+coprimos_97_101                            97    101     0    50  6/6  PASS
+rapido_1_1_borda_1ns                        1      1     0     1  6/6  PASS
+extremo_1_20_B_fase_longa                   1     20     0   400  6/6  PASS
+TOTAL configuracoes=20 execucoes=120 pass=120 fail=0

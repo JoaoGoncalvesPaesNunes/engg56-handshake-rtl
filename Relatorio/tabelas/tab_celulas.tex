@@ -1,0 +1,22 @@
+% fonte: SinteseLogica/orfs_nangate45/inventario.md
+% fonte: SinteseLogica/orfs_sky130hd/inventario.md
+% fonte: SinteseLogica/README.md
+% Gerado por Relatorio/gerar_dados.py; não editar à mão.
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X rrr rrr@{}}
+  \toprule
+   & \multicolumn{3}{c}{Nangate45} & \multicolumn{3}{c}{Sky130HD} \\
+  \cmidrule(lr){2-4}\cmidrule(l){5-7}
+  Categoria & Células & Área (\si{\micro\meter\squared}) & \% & Células & Área (\si{\micro\meter\squared}) & \% \\
+  \midrule
+  Flip-flops & \num{587} & \num{2714.3} & \num{53.8} & \num{587} & \num{17259.1} & \num{75.8} \\
+  Multiplexadores & \num{1049} & \num{1976.6} & \num{39.1} & \num{162} & \num{3245.6} & \num{14.3} \\
+  Buffers e clock & \num{168} & \num{176.9} & \num{3.5} & \num{64} & \num{310.3} & \num{1.4} \\
+  Meio-somadores & \num{13} & \num{34.6} & \num{0.7} & \num{13} & \num{162.7} & \num{0.7} \\
+  Constantes & \num{1} & \num{0.5} & \num{0.0} & \num{1} & \num{3.8} & \num{0.0} \\
+  Lógica combinacional & \num{138} & \num{146.8} & \num{2.9} & \num{332} & \num{1775.5} & \num{7.8} \\
+  \midrule
+  \textbf{Total} & \textbf{\num{1956}} & \textbf{\num{5049.7}} & \textbf{\num{100.0}} & \textbf{\num{1159}} & \textbf{\num{22756.8}} & \textbf{\num{100.0}} \\
+  \bottomrule
+\end{tabularx}
+\par\smallskip
+{\footnotesize\raggedright Síntese lógica (Yosys 0.68, netlist \texttt{1\_2\_yosys.v}): área = quantidade $\times$ área unitária da Liberty; a soma confere com o \emph{Chip area} do Yosys (5.049,744 e 22.756,826\,\si{\micro\meter\squared}). “Buffers e clock” reúne buffers e inversores; “Lógica combinacional” exclui multiplexadores e meio-somadores.\par}

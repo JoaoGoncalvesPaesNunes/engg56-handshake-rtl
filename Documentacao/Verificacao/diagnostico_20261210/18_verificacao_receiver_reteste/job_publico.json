@@ -1,0 +1,6 @@
+{
+  "label": "18_verificacao_receiver_reteste",
+  "timeout_ms": 240000,
+  "cwd": "/media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04",
+  "command": "set -e\nmake -f Makefile.simulation test_receiver RUN_ID=receiver_smoke_04 SEEDS=1\n"
+}

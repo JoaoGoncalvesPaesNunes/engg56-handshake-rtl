@@ -1,0 +1,1 @@
+vvp /media/sf_TrabalhoFinal/VERIFICACAO_20261210/projeto_04/Simulacao/Sender/unit_20261210_01/bin/tb_sender.vvp +CASE=restart_after_reset +SEED=7 +VCD=waveform.vcd

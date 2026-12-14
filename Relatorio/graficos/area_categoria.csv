@@ -1,0 +1,8 @@
+categoria,nangate45_celulas,nangate45_area_um2,sky130hd_celulas,sky130hd_area_um2
+Flip-flops,587,2714.3,587,17259.1
+Multiplexadores,1049,1976.6,162,3245.6
+Buffers e clock,168,176.9,64,310.3
+Meio-somadores,13,34.6,13,162.7
+Constantes,1,0.5,1,3.8
+Lógica combinacional,138,146.8,332,1775.5
+Total,1956,5049.7,1159,22756.8

@@ -1,0 +1,98 @@
+% Documento de teste: inclui TODAS as figuras, tabelas e gráficos do relatório.
+% Compilar a partir desta pasta:  xelatex -interaction=nonstopmode teste_visuais.tex
+% (não versionar o PDF resultante)
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\input{figuras/pacotes_figuras}
+\input{figuras/estilo}
+\usepackage{float}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\begin{document}
+\section*{Teste visual: figuras, tabelas e gráficos}
+
+\subsection*{Figuras (TikZ)}
+\begin{figure}[H]\centering
+  \input{figuras/blocos}
+  \caption{Diagrama de blocos de \texttt{handshake\_top}.}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \input{figuras/fsm_sender}
+  \caption{FSM do Sender.}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \input{figuras/fsm_receiver}
+  \caption{FSM do Receiver.}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \input{figuras/handshake_4fases}
+  \caption{Handshake de quatro fases (palavra 0, tempos do VCD).}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \input{figuras/reset_cdc}
+  \caption{Reset: assertion assíncrona e liberação síncrona por domínio.}
+\end{figure}
+
+\subsection*{Tabelas}
+\begin{table}[H]\centering\small
+  \caption{Comparação Nangate45 $\times$ Sky130HD.}
+  \input{tabelas/tab_comparativa}
+\end{table}
+
+\begin{table}[H]\centering\small
+  \caption{Células por categoria (síntese lógica).}
+  \input{tabelas/tab_celulas}
+\end{table}
+
+\begin{table}[H]\centering\small
+  \caption{Resultados de verificação.}
+  \input{tabelas/tab_verificacao}
+\end{table}
+
+\begin{table}[H]\centering\small
+  \caption{Exceções e restrições do SDC.}
+  \input{tabelas/tab_sdc}
+\end{table}
+
+\subsection*{Gráficos}
+\begin{figure}[H]\centering
+  \input{graficos/grafico_area_categoria}
+  \caption{Área por categoria de célula (síntese lógica, barras horizontais).}
+\end{figure}
+
+\begin{figure}[H]\centering
+  \input{graficos/grafico_area_utilizacao}
+  \caption{Área (células, core, die) e utilização pós-layout.}
+\end{figure}
+
+\subsection*{Layouts finais (PNG derivados dos .webp do ORFS)}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.48\linewidth]{figuras/layout_nangate45_all.png}\hfill
+  \includegraphics[width=0.48\linewidth]{figuras/layout_sky130hd_all.png}
+  \caption{Layout final completo: Nangate45 (esq.) e Sky130HD (dir.).}
+\end{figure}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.48\linewidth]{figuras/layout_nangate45_routing.png}\hfill
+  \includegraphics[width=0.48\linewidth]{figuras/layout_sky130hd_routing.png}
+  \caption{Roteamento final: Nangate45 (esq.) e Sky130HD (dir.).}
+\end{figure}
+\begin{figure}[H]\centering
+  \includegraphics[width=0.48\linewidth]{figuras/layout_nangate45_placement.png}\hfill
+  \includegraphics[width=0.48\linewidth]{figuras/layout_sky130hd_placement.png}
+  \caption{Posicionamento final: Nangate45 (esq.) e Sky130HD (dir.).}
+\end{figure}
+
+\subsection*{Formas de onda existentes (referência, sem cópia)}
+\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{../Documentacao/Figuras/onda_01_nominal_visao_geral.png}
+  \caption{Visão geral da transação completa (\texttt{Documentacao/Figuras}).}
+\end{figure}
+\begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{../Documentacao/Figuras/onda_03_handshake_quatro_fases.png}
+  \caption{Um handshake REQ/ACK com sincronizadores de 2 FF.}
+\end{figure}
+\end{document}

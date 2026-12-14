@@ -1,0 +1,241 @@
+{
+  "bench": "receiver",
+  "run_id": "smoke_03",
+  "start_utc": "2026-12-10T23:25:18.326695+00:00",
+  "seeds": [
+    1
+  ],
+  "requested_cases": [
+    "reset_initial",
+    "receive_consecutive",
+    "req_held_high",
+    "backpressure_varied",
+    "rx_done_sticky",
+    "out_done_sticky",
+    "reject_extra_req",
+    "reset_during_handshake",
+    "reset_during_output",
+    "restart_after_reset"
+  ],
+  "distinct_scenarios": 10,
+  "configuration_count": 10,
+  "expected_executions": 10,
+  "results": [
+    {
+      "bench": "receiver",
+      "label": "001_reset_initial_s1",
+      "case": "reset_initial",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:25:18.422672+00:00",
+        "end_utc": "2026-12-10T23:25:50.637992+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "001_reset_initial_s1/waveform.vcd",
+      "gtkw": "001_reset_initial_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "002_receive_consecutive_s1",
+      "case": "receive_consecutive",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:25:50.712207+00:00",
+        "end_utc": "2026-12-10T23:25:53.657838+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "002_receive_consecutive_s1/waveform.vcd",
+      "gtkw": "002_receive_consecutive_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "003_req_held_high_s1",
+      "case": "req_held_high",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:25:53.684987+00:00",
+        "end_utc": "2026-12-10T23:25:55.085450+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "003_req_held_high_s1/waveform.vcd",
+      "gtkw": "003_req_held_high_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "004_backpressure_varied_s1",
+      "case": "backpressure_varied",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:25:55.126034+00:00",
+        "end_utc": "2026-12-10T23:25:56.412708+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "004_backpressure_varied_s1/waveform.vcd",
+      "gtkw": "004_backpressure_varied_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "005_rx_done_sticky_s1",
+      "case": "rx_done_sticky",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:25:56.440531+00:00",
+        "end_utc": "2026-12-10T23:25:57.795650+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "005_rx_done_sticky_s1/waveform.vcd",
+      "gtkw": "005_rx_done_sticky_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "006_out_done_sticky_s1",
+      "case": "out_done_sticky",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:25:57.905509+00:00",
+        "end_utc": "2026-12-10T23:25:59.465790+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "006_out_done_sticky_s1/waveform.vcd",
+      "gtkw": "006_out_done_sticky_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "007_reject_extra_req_s1",
+      "case": "reject_extra_req",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:25:59.540121+00:00",
+        "end_utc": "2026-12-10T23:26:00.865132+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "007_reject_extra_req_s1/waveform.vcd",
+      "gtkw": "007_reject_extra_req_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "008_reset_during_handshake_s1",
+      "case": "reset_during_handshake",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:26:00.914081+00:00",
+        "end_utc": "2026-12-10T23:26:02.291516+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "008_reset_during_handshake_s1/waveform.vcd",
+      "gtkw": "008_reset_during_handshake_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "009_reset_during_output_s1",
+      "case": "reset_during_output",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:26:02.334971+00:00",
+        "end_utc": "2026-12-10T23:26:03.941353+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "009_reset_during_output_s1/waveform.vcd",
+      "gtkw": "009_reset_during_output_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bench": "receiver",
+      "label": "010_restart_after_reset_s1",
+      "case": "restart_after_reset",
+      "seed": 1,
+      "status": "FAIL",
+      "execution": {
+        "start_utc": "2026-12-10T23:26:03.985520+00:00",
+        "end_utc": "2026-12-10T23:26:05.271753+00:00",
+        "exit_code": -6,
+        "timeout": false
+      },
+      "metrics": null,
+      "vcd": "010_restart_after_reset_s1/waveform.vcd",
+      "gtkw": "010_restart_after_reset_s1/waveform.gtkw",
+      "vcd_bytes": 0,
+      "vcd_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "passed": 0,
+  "failed": 10,
+  "ignored": 0,
+  "rtl_sha256": {
+    "SystemVerilog/reset_sync.sv": {
+      "bytes": 744,
+      "sha256": "bdd0beb95e53b4afaa5a1212bc848f47f520008f7d1f6341684bdcb962f22402"
+    },
+    "SystemVerilog/cdc_sync.sv": {
+      "bytes": 764,
+      "sha256": "0dace0e104ce3f482a62b07d422aef032c825a1af7c5cfaceb659cec1ab06ba9"
+    },
+    "SystemVerilog/sender.sv": {
+      "bytes": 4057,
+      "sha256": "71e1f28126500fb08a216ab04cc4933354d1b343df3b58a4facf77f2c91ad43f"
+    },
+    "SystemVerilog/receiver.sv": {
+      "bytes": 5318,
+      "sha256": "b2f375481a4df1e7747072e0b5dff10f2b8551bbf275962f0e457cb41300da34"
+    },
+    "SystemVerilog/handshake_top.sv": {
+      "bytes": 1953,
+      "sha256": "5bb319c3dbe9ae0d4f12efedb1a8ae06e8629261bc13905f89bb83b268ac57d1"
+    }
+  },
+  "compile": {
+    "start_utc": "2026-12-10T23:25:18.330242+00:00",
+    "end_utc": "2026-12-10T23:25:18.399559+00:00",
+    "exit_code": 0,
+    "timeout": false
+  },
+  "sources_preserved": true,
+  "rtl_preserved": true,
+  "automatic_checks": 0,
+  "status": "FAIL",
+  "end_utc": "2026-12-10T23:26:05.363085+00:00"
+}
